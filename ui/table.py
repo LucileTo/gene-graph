@@ -4,9 +4,9 @@ import pandas as pd
 import streamlit as st
 
 
-def show_evidence(table: pd.DataFrame, key: str) -> None:
+def show_evidence(table: pd.DataFrame) -> None:
     columns = ["subject", "relation", "object", "source", "n_articles", "certainty", "outcome"]
-    selection = st.dataframe(table[columns], hide_index=True, width="stretch", key=key,
+    selection = st.dataframe(table[columns], hide_index=True, width="stretch",
                              on_select="rerun", selection_mode="single-row")
     if selection.selection.rows:
         row = table.iloc[selection.selection.rows[0]]
@@ -19,4 +19,4 @@ def show_evidence(table: pd.DataFrame, key: str) -> None:
 view = st.session_state["view"]
 st.title("Table")
 st.subheader(f"{len(view)} relations — select a row to see the evidence")
-show_evidence(view.sort_values("n_articles", ascending=False), key="relations_table")
+show_evidence(view.sort_values("n_articles", ascending=False))

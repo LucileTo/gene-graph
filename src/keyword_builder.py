@@ -1,3 +1,4 @@
+# Annotates the PubMed abstracts with PubTator3 (diseases and molecules) into data/keywords.json.
 
 import argparse
 import json
@@ -22,11 +23,11 @@ ENTITY_TYPES = {"Disease": "Disease", "Chemical": "Molecule"}
 logger = logging.getLogger("keyword_builder")
 
 
+# MESH:D010300, or TEXT:<name> when PubTator3 gives no id
 def make_id(raw_id: str, text: str) -> str:
-    """MESH:D010300, or TEXT:<name> when PubTator3 gives no id."""
     if raw_id in ("", "-", "None"):
         return "TEXT:" + re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
-    return raw_id  # already prefixed, e.g. MESH:D010300
+    return raw_id
 
 
 def parse_document(doc: dict) -> dict:
@@ -59,8 +60,8 @@ def parse_document(doc: dict) -> dict:
     return {"pmid": str(doc["id"]), **texts, "entities": list(entities.values())}
 
 
+# E.g. TEXT:the_antioxidant_edaravone -> edaravone (MESH:C...) found in the same abstract
 def merge_unnormalized(entities: dict[str, dict]) -> None:
-    """E.g. TEXT:the_antioxidant_edaravone -> edaravone (MESH:C...) found in the same abstract."""
     for text_id in [i for i in entities if i.startswith("TEXT:")]:
         texts = {m["text"].lower() for m in entities[text_id]["mentions"]}
         candidates = []
@@ -73,8 +74,8 @@ def merge_unnormalized(entities: dict[str, dict]) -> None:
             candidates[0]["mentions"] += entities.pop(text_id)["mentions"]
 
 
+# Returns only the PMIDs annotated by PubTator3
 def fetch_batch(pmids: list[str]) -> list[dict]:
-    """Returns only the PMIDs annotated by PubTator3."""
     for attempt in range(5):
         try:
             response = requests.get(API_URL, params={"pmids": ",".join(pmids)}, timeout=60)
@@ -117,7 +118,7 @@ def run(limit: int | None = None, force: bool = False) -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, help="Max number of articles")
     parser.add_argument("--force", action="store_true", help="Annotate all articles again")
     args = parser.parse_args()

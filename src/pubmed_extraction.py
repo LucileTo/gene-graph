@@ -1,3 +1,4 @@
+# Downloads the PubMed abstracts matching the query into data/abstract.json.
 
 import argparse
 import html
@@ -70,8 +71,8 @@ def parse_article(article: dict) -> dict:
     }
 
 
+# Removes the HTML tags kept by PubMed (<i>in vivo</i> -> in vivo)
 def clean_text(text) -> str:
-    """Remove HTML tags kept by PubMed (<i>in vivo</i> -> in vivo)."""
     return html.unescape(re.sub(r"</?(i|b|u|sub|sup)>", "", str(text))).strip()
 
 
@@ -101,7 +102,7 @@ def run(limit: int | None = None, force: bool = False) -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, help=f"Max number of articles (default: {MAX_ARTICLES})")
     parser.add_argument("--force", action="store_true", help="Download all articles again")
     args = parser.parse_args()

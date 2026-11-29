@@ -1,8 +1,4 @@
-"""Load data/association.json into Neo4j.
-
-    python neo4j/query_connection.py           # adds to the existing graph
-    python neo4j/query_connection.py --reset   # empties the database first
-"""
+# Loads data/association.json into Neo4j (--reset empties the database first).
 
 import argparse
 import json
@@ -25,8 +21,8 @@ NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD")
 NODE_TYPES = {"Mechanism", "Disease", "Molecule"}
 
 
+# Neo4j does not accept null inside lists
 def edge_properties(item: dict) -> dict:
-    """Neo4j does not accept null inside lists."""
     return {
         "source": item.get("source", "llm"),
         "certainty": item.get("certainty", "unknown"),
@@ -78,7 +74,7 @@ def load(path: Path, reset: bool) -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser()
     parser.add_argument("--file", type=Path, default=ASSOCIATION_FILE)
     parser.add_argument("--reset", action="store_true", help="Delete everything in Neo4j before loading")
     args = parser.parse_args()

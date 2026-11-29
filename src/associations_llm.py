@@ -1,3 +1,5 @@
+# Extracts the relations of each abstract with an LLM and merges them into data/association.json.
+
 import argparse
 import json
 import logging
@@ -105,8 +107,8 @@ class EntityRef(BaseModel):
     id: str = Field(min_length=1, description="Identifier from the provided entity list")
 
 
+# One relation, as returned by the LLM
 class ExtractedRelation(BaseModel):
-    """One relation, as returned by the LLM."""
     model_config = ConfigDict(extra="ignore")
 
     subject: EntityRef
@@ -139,12 +141,11 @@ class ExtractedRelation(BaseModel):
 
 
 class ExtractionResult(BaseModel):
-    """Full LLM answer for one abstract."""
     relations: list[ExtractedRelation]
 
 
+# A relation with its provenance
 class Triplet(ExtractedRelation):
-    """A relation with its provenance."""
     pmid: str
     subject_type: str
     object_type: str
@@ -156,8 +157,9 @@ class Triplet(ExtractedRelation):
 
 # ------------------------------------------------------------------ LLM client
 
+# Daily quota probably reached: stop and rerun later
 class QuotaExhaustedError(RuntimeError):
-    """Daily quota probably reached: stop and rerun later."""
+    pass
 
 
 class LLMClient:
@@ -170,10 +172,10 @@ class LLMClient:
         self.pause = 60 / REQUESTS_PER_MINUTE
         logger.info("LLM model: %s", self.model)
 
+    # Returns (answer, tokens used)
     def chat(self, messages: list[dict]) -> tuple[str, int]:
-        """Return (answer, tokens used)."""
         for attempt in range(MAX_RETRIES + 1):
-            time.sleep(self.pause)  # stay below the requests-per-minute limit
+            time.sleep(self.pause)
             try:
                 response = self.client.chat.completions.create(
                     model=self.model,
@@ -193,8 +195,8 @@ class LLMClient:
 
 # ------------------------------------------------------------------ extraction of one article
 
+# The 5 mechanisms of the closed list, given to the LLM with every abstract
 def mechanism_entities() -> list[dict]:
-    """The 5 mechanisms of the closed list, given to the LLM with every abstract."""
     return [{"id": mid, "type": MECHANISM, "name": name, "covers": covers}
             for mid, (name, covers) in MECHANISMS.items()]
 
@@ -208,13 +210,8 @@ def build_user_message(record: dict) -> str:
             "ENTITIES (use only these ids):\n" + "\n".join(entities))
 
 
-def has_candidate_entity(entities: list[dict]) -> bool:
-    """Mechanisms are always available: a relation needs at least one disease or molecule."""
-    return bool(entities)
-
-
+# 0-100: does the evidence sentence appear in the text?
 def evidence_score(evidence: str, text: str) -> float:
-    """0-100: does the evidence sentence appear in the text?"""
     def clean(s: str) -> str:
         s = re.sub(r"[‘’“”]", "'", s.lower())
         s = re.sub(r"[‐-―−]", "-", s)
@@ -222,8 +219,8 @@ def evidence_score(evidence: str, text: str) -> float:
     return fuzz.partial_ratio(clean(evidence), clean(text))
 
 
+# Returns (relation, rejection reason or None, evidence score)
 def check_relation(relation, entities: dict, text: str, min_score: float):
-    """Return (relation, rejection reason or None, evidence score)."""
     score = evidence_score(relation.evidence, text)
     if relation.subject.id not in entities or relation.object.id not in entities:
         return relation, "unknown_entity", score
@@ -242,8 +239,8 @@ def check_relation(relation, entities: dict, text: str, min_score: float):
     return relation, None, score
 
 
+# If the answer is invalid, the error is sent back to the LLM once
 def ask_llm(client: LLMClient, user_message: str) -> ExtractionResult:
-    """If the answer is invalid, the error is sent back to the LLM once."""
     messages = [{"role": "system", "content": PROMPT}, {"role": "user", "content": user_message}]
     for attempt in (1, 2):
         answer, _ = client.chat(messages)
@@ -280,13 +277,10 @@ def process_article(client: LLMClient, record: dict) -> dict:
 
 # ------------------------------------------------------------------ normalization of names
 
+# One node per molecule or disease, synonyms merged. Returns (names, types, aliases):
+# - names: id -> most frequent name in the corpus (PubTator gives the same id to synonyms)
+# - aliases: TEXT:<name> id -> id of a normalized entity with the same name, if any
 def normalize_entities(records: list[dict]) -> tuple[dict, dict, dict]:
-    """One node per molecule or disease, synonyms merged.
-
-    Returns (names, types, aliases):
-    - names: id -> most frequent name in the corpus (PubTator gives the same id to synonyms);
-    - aliases: TEXT:<name> id -> id of a normalized entity with the same name, if any.
-    """
     name_counts, types = defaultdict(Counter), {}
     for record in records:
         for e in record["entities"]:
@@ -309,8 +303,8 @@ def normalize_entities(records: list[dict]) -> tuple[dict, dict, dict]:
 
 # ------------------------------------------------------------------ merge into graph edges
 
+# Most frequent outcome ('inconclusive' on a tie)
 def summarize_outcome(outcomes: list) -> str | None:
-    """Most frequent outcome ('inconclusive' on a tie)."""
     ranked = Counter(o for o in outcomes if o).most_common()
     if not ranked:
         return None
@@ -319,8 +313,8 @@ def summarize_outcome(outcomes: list) -> str | None:
     return ranked[0][0]
 
 
+# One graph edge per (subject, relation, object, negated), with all its PMIDs
 def merge_triplets(triplets: list[dict], names: dict, aliases: dict, years: dict) -> list[dict]:
-    """One graph edge per (subject, relation, object, negated), with all its PMIDs."""
     groups = {}
     for t in triplets:
         subject = aliases.get(t["subject"]["id"], t["subject"]["id"])
@@ -363,8 +357,8 @@ def merge_triplets(triplets: list[dict], names: dict, aliases: dict, years: dict
     } for g in groups.values()]
 
 
+# ALS is excluded from the query: added at the very end, linked to the 5 mechanisms
 def als_edges() -> list[dict]:
-    """ALS is excluded from the query: added at the very end, linked to the 5 mechanisms."""
     return [{
         "subject_id": mid, "subject": name, "subject_type": MECHANISM,
         "relation": ALS_RELATION,
@@ -383,7 +377,7 @@ def save(articles: list[dict], keywords: dict, results: dict) -> dict:
     names, _, aliases = normalize_entities(records)
     triplets = [t for r in done for t in r["accepted"]]
     associations = merge_triplets(triplets, names, aliases, {a["pmid"]: a["year"] for a in articles})
-    associations += als_edges()  # after the graph is built
+    associations += als_edges()
 
     kept = [a for a in associations if not a["negated"]]
     nodes = {}
@@ -426,7 +420,8 @@ def run(limit: int | None = None, force: bool = False) -> None:
 
     for pmid in tqdm(todo, desc="LLM", unit="article"):
         record = keywords[pmid]
-        if not has_candidate_entity(record["entities"]):
+        # Mechanisms are always available: a relation needs at least one disease or molecule
+        if not record["entities"]:
             results[pmid] = {"status": "skipped", "accepted": [], "rejected": []}
         else:
             try:
@@ -443,7 +438,7 @@ def run(limit: int | None = None, force: bool = False) -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, help="Max number of articles")
     parser.add_argument("--force", action="store_true", help="Redo the LLM extraction of all articles")
     args = parser.parse_args()

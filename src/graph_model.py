@@ -1,6 +1,5 @@
-"""Shared definition of the knowledge graph: node types, closed list of mechanisms, relations, ALS node."""
+# Shared definition of the knowledge graph: node types, closed list of mechanisms, relations, ALS node.
 
-# Node types
 MECHANISM, DISEASE, MOLECULE = "Mechanism", "Disease", "Molecule"
 
 # Closed list of mechanisms: id -> (name, what it covers, given to the LLM to map synonyms)

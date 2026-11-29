@@ -1,5 +1,4 @@
-# Entry point of the Streamlit app: shared sidebar and CSS, then the selected page.
-#     streamlit run app.py
+# Entry point of the Streamlit app (streamlit run app.py): shared sidebar and CSS, then the selected page.
 
 import streamlit as st
 
