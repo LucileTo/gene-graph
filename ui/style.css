@@ -1,0 +1,11 @@
+/* Legend above the graph */
+.legend-dot-mechanism { color: #7b4fd6; }
+.legend-dot-disease { color: #1baf7a; }
+.legend-dot-molecule { color: #eb6834; }
+
+/* Graph page: the graph fills the whole page */
+.stMainBlockContainer:has(iframe[data-testid="stIFrame"]) { padding: 3.5rem 1rem 0; }
+iframe[data-testid="stIFrame"] { height: calc(100vh - 6.5rem) !important; }
+
+/* Page inside the graph iframe */
+.graph-frame { margin: 0; overflow: hidden; }

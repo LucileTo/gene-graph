@@ -93,9 +93,13 @@ so the two are easy to tell apart.
 - Use `--reset` to empty the database first (otherwise new data is added to the old one).
 
 ### Step 5: Explore it (`app.py`)
-- **What it does:** a **Streamlit** web app that reads Neo4j and shows an interactive map of the graph.
-  Filter by relation type, search a mechanism, disease or molecule, and click a relation to see the
-  exact sentence and the PubMed link that support it. Manual ALS edges are purple and dashed.
+- **What it does:** a **Streamlit** web app that reads Neo4j. `app.py` is only the entry point; the pages
+  are in `ui/` and the CSS in `ui/style.css`.
+  - **Graph** page: an Obsidian-like force graph (force-graph + d3-force). The fictive ALS node is not shown.
+    Click a node to highlight it and its links.
+  - **Table** page: the same relations as a table. Click a row to see the exact sentence and the
+    PubMed link that support it.
+  - The only filter (sidebar) is the publication years.
 
 ### Extra: Candidate ranking (`src/candidates.py`)
 - **The question:** *which molecules act, in the helpful direction, on mechanisms documented in ALS?*
