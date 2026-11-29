@@ -7,9 +7,6 @@ __pycache__/
 # Secrets (never commit!)
 .env
 
-# Generated data
-data/
-
 # Editors / OS
 .vscode/
 .idea/
