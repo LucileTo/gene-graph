@@ -31,6 +31,8 @@ def edge_properties(item: dict) -> dict:
         "pmids": [str(p) for p in item.get("pmids", []) if p is not None],
         "evidences": [e or "" for e in item.get("evidences", [])],
         "outcomes": [o or "" for o in item.get("outcomes", [])],
+        "evidence_level": item.get("evidence_level"),
+        "evidence_levels": [level or "" for level in item.get("evidence_levels", [])],
         "years": [int(y) if y else 0 for y in item.get("years", [])],
     }
 

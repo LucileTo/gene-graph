@@ -17,16 +17,15 @@ ROOT = Path(__file__).resolve().parent.parent
 ABSTRACT_FILE = ROOT / "data" / "abstract.json"
 load_dotenv(ROOT / ".env")
 
-# PubMed search: the 5 mechanisms x a drug effect x neurodegenerative diseases, ALS excluded
+# PubMed search: the 6 mechanisms x a drug effect x neurodegenerative diseases, ALS as major topic and reviews excluded
 QUERY = (
     '(("Autophagy"[MeSH] OR autophag*[tiab] OR "Oxidative Stress"[MeSH] OR "oxidative stress"[tiab] '
     'OR excitotoxic*[tiab] OR "Neuroinflammatory Diseases"[MeSH] OR neuroinflammat*[tiab] '
-    'OR "Axonal Transport"[MeSH] OR "axonal transport"[tiab]) '
+    'OR "Axonal Transport"[MeSH] OR "axonal transport"[tiab] OR "TDP-43"[tiab] OR TARDBP[tiab]) '
     'AND (inhibitor*[tiab] OR activator*[tiab] OR inducer*[tiab] OR agonist*[tiab] '
     'OR "drug therapy"[Subheading] OR "Drug Therapy"[MeSH]) '
     'AND ("Neurodegenerative Diseases"[MeSH] OR neurodegenerat*[tiab])) '
-    'NOT ("Amyotrophic Lateral Sclerosis"[MeSH] OR "amyotrophic lateral sclerosis"[tiab] '
-    'OR "motor neuron disease"[tiab]) '
+    'NOT "Amyotrophic Lateral Sclerosis"[Majr] NOT review[pt] '
     'AND hasabstract'
 )
 

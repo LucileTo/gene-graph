@@ -34,15 +34,16 @@ def load_data() -> pd.DataFrame:
            coalesce(r.n_articles, 0) AS n_articles,
            coalesce(r.certainty, 'established') AS certainty,
            r.outcome AS outcome, r.pmids AS pmids, r.evidences AS evidences,
-           r.outcomes AS outcomes, r.years AS years
+           r.outcomes AS outcomes, r.years AS years,
+           r.evidence_level AS evidence_level, r.evidence_levels AS evidence_levels
     """
     with get_driver().session() as session:
         rows = [record.data() for record in session.run(query)]
     columns = ["subject_id", "subject", "subject_type", "relation", "object_id", "object",
                "object_type", "source", "n_articles", "certainty", "outcome", "pmids",
-               "evidences", "outcomes", "years"]
+               "evidences", "outcomes", "years", "evidence_level", "evidence_levels"]
     data = pd.DataFrame(rows, columns=columns)
-    for column in ("pmids", "evidences", "outcomes", "years"):
+    for column in ("pmids", "evidences", "outcomes", "years", "evidence_levels"):
         data[column] = data[column].apply(lambda v: v if isinstance(v, list) else [])
     return data
 
@@ -59,6 +60,5 @@ def render_sidebar() -> None:
     st.sidebar.header("Filters")
     years = st.sidebar.slider("Publication years", 2015, 2026, (2020, 2026))
     in_years = relations["years"].apply(lambda ys: any(years[0] <= int(y) <= years[1] for y in ys if y))
-    # The manual edges (fictive ALS node) are not shown
-    filtered = relations[in_years & (relations["source"] != "manual")]
+    filtered = relations[in_years]
     st.session_state["view"] = filtered.nlargest(MAX_EDGES, "n_articles")

@@ -1,4 +1,4 @@
-# Shared definition of the knowledge graph: node types, closed list of mechanisms, relations, ALS node.
+# Shared definition of the knowledge graph: node types, closed list of mechanisms, relations, ALS id.
 
 MECHANISM, DISEASE, MOLECULE = "Mechanism", "Disease", "Molecule"
 
@@ -11,7 +11,7 @@ MECHANISMS = {
     "MECH:oxidative_stress": (
         "oxidative stress",
         "oxidative stress, reactive oxygen species (ROS), free radicals, oxidative damage, "
-        "lipid peroxidation, antioxidant defenses (Nrf2, glutathione, SOD activity)"),
+        "lipid peroxidation, loss of antioxidant defenses (Nrf2, glutathione, SOD)"),
     "MECH:excitotoxicity": (
         "excitotoxicity",
         "excitotoxicity, glutamate toxicity, overactivation of NMDA/AMPA/kainate receptors, "
@@ -24,6 +24,10 @@ MECHANISMS = {
         "axonal transport",
         "axonal transport, anterograde or retrograde transport, kinesin/dynein motors, "
         "microtubule-based transport along axons"),
+    "MECH:tdp43_proteinopathy": (
+        "TDP-43 proteinopathy",
+        "TDP-43 aggregation, cytoplasmic mislocalization of TDP-43, TDP-43 hyperphosphorylation, "
+        "loss of nuclear TDP-43 function (cryptic exon inclusion, e.g. STMN2, UNC13A), TARDBP"),
 }
 
 # Relations: name -> (subject type, object type)
@@ -31,13 +35,9 @@ RELATIONS = {
     "involved_in": (MECHANISM, DISEASE),   # the mechanism takes part in the disease
     "inhibits": (MOLECULE, MECHANISM),
     "activates": (MOLECULE, MECHANISM),
-    "induces": (MOLECULE, MECHANISM),
-    "agonist_of": (MOLECULE, MECHANISM),
     "tested": (MOLECULE, DISEASE),         # pre-clinical or clinical study
     "treatment": (MOLECULE, DISEASE),      # established treatment
 }
 
-# ALS is excluded from the PubMed query: its node is added by hand at the very end
+# ALS is excluded from the graph: relations that mention it are rejected
 ALS_ID = "MESH:D000690"
-ALS_NAME = "Amyotrophic Lateral Sclerosis"
-ALS_RELATION = "documented_in_literature"  # Mechanism -> ALS, source = "manual"

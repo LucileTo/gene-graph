@@ -17,7 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 from rapidfuzz import fuzz
 from tqdm import tqdm
 
-from graph_model import ALS_ID, ALS_NAME, ALS_RELATION, MECHANISM, MECHANISMS, RELATIONS
+from graph_model import ALS_ID, MECHANISM, MECHANISMS, RELATIONS
 
 ROOT = Path(__file__).resolve().parent.parent
 ABSTRACT_FILE = ROOT / "data" / "abstract.json"
@@ -36,24 +36,22 @@ logger = logging.getLogger("associations_llm")
 # ------------------------------------------------------------------ prompt
 
 # Change the version every time you edit the prompt: it is saved with each relation.
-PROMPT_VERSION = "v2-mechanisms"
+PROMPT_VERSION = "v3-evidence-levels"
 PROMPT = """\
 You are a biomedical curator building a knowledge graph of mechanisms of action in neurodegenerative diseases, from PubMed abstracts.
 
 You receive the title and abstract of one article, and a list of entities you may use:
 - Disease and Molecule entities already recognized in the text, each with an identifier;
-- the 5 Mechanism entities of a CLOSED list, each with a description of what it covers.
+- the Mechanism entities of a CLOSED list, each with a description of what it covers.
 
 Your task: extract the relations between these entities that are explicitly stated in the text.
 
-MECHANISMS: map any mechanism described in the text to one of the 5 Mechanism entities, using their description (e.g. "mitophagy" -> autophagy, "ROS production" -> oxidative stress, "microglial activation" -> neuroinflammation). If a mechanism fits none of the 5, ignore it.
+MECHANISMS: map any mechanism described in the text to one of the Mechanism entities, using their description (e.g. "mitophagy" -> autophagy, "ROS production" -> oxidative stress, "microglial activation" -> neuroinflammation). If a mechanism fits none of them, ignore it.
 
 ALLOWED RELATIONS (closed list, respect the direction subject -> object):
 - involved_in: Mechanism -> Disease. The mechanism takes part in the disease (its cause, progression or pathology).
 - inhibits: Molecule -> Mechanism. The molecule reduces, blocks or attenuates the mechanism (e.g. an antioxidant inhibits oxidative stress).
-- activates: Molecule -> Mechanism. The molecule enhances, restores or increases the mechanism (e.g. a drug that restores axonal transport).
-- induces: Molecule -> Mechanism. The molecule triggers or causes the mechanism (e.g. rapamycin induces autophagy, rotenone induces oxidative stress).
-- agonist_of: Molecule -> Mechanism. The molecule is described as an agonist of a receptor or pathway that belongs to the mechanism.
+- activates: Molecule -> Mechanism. The molecule enhances, restores or increases the mechanism (e.g. a drug that restores axonal transport, rapamycin induces autophagy).
 - tested: Molecule -> Disease. The molecule was tested in the disease, in a pre-clinical study (cell or animal model) or a clinical trial. Give "outcome":
     "positive" = beneficial effect shown; "negative" = no benefit or harmful;
     "inconclusive" = mixed or unclear results; "ongoing" = trial planned or in progress, no result yet.
@@ -67,18 +65,23 @@ STRICT RULES:
 5. "negated": true if the text explicitly states that the relation does NOT exist (e.g. "did not reduce oxidative stress"). Still report these relations. A failed trial is "tested" with outcome "negative" and negated false.
 6. Do not report relations that are only background knowledge not stated in this text, side effects, or adverse events.
 7. If there is no relation, return {"relations": []}.
+8. "activates" and "inhibits" always refer to the mechanism as a harmful process, as described in its "covers" field. A molecule that boosts antioxidant defenses (e.g. activates Nrf2) INHIBITS oxidative stress. An anti-inflammatory effect INHIBITS neuroinflammation. Clearing TDP-43 aggregates or restoring nuclear TDP-43 INHIBITS TDP-43 proteinopathy.
+9. Never use as a molecule a toxin or inducer used to create a disease model (e.g. rotenone, MPTP, 6-OHDA, LPS, kainate, H2O2, scopolamine), nor an endogenous molecule that is part of the mechanism itself (e.g. ROS, nitric oxide, ATP). Example: "X attenuated rotenone-induced oxidative stress" gives only "X inhibits oxidative stress".
+10. "evidence_level": the model in which THIS article shows the relation: "in_silico" (docking, network pharmacology), "in_vitro" (cell lines, primary cultures, organoids), "in_vivo" (any animal), "human" (clinical trial or observational study), "not_stated" (the text does not say). If the same relation is shown at several levels, return one relation per level, each with its own evidence sentence. Do not extract results only cited from other studies.
+11. "tested" is never "in_silico". "treatment" is always "human".
 
 OUTPUT: return only a JSON object, with no text before or after, in this exact format:
 {
   "relations": [
     {
       "subject": {"text": "<entity name>", "id": "<entity id>"},
-      "relation": "involved_in | inhibits | activates | induces | agonist_of | tested | treatment",
+      "relation": "involved_in | inhibits | activates | tested | treatment",
       "object": {"text": "<entity name>", "id": "<entity id>"},
       "evidence": "<exact sentence>",
       "certainty": "established | suggested",
       "negated": false,
-      "outcome": "positive | negative | inconclusive | ongoing | null"
+      "outcome": "positive | negative | inconclusive | ongoing | null",
+      "evidence_level": "in_silico | in_vitro | in_vivo | human | not_stated"
     }
   ]
 }
@@ -102,6 +105,15 @@ class Outcome(str, Enum):
     ONGOING = "ongoing"
 
 
+# Ordered from the strongest to the weakest
+class EvidenceLevel(str, Enum):
+    HUMAN = "human"
+    IN_VIVO = "in_vivo"
+    IN_VITRO = "in_vitro"
+    IN_SILICO = "in_silico"
+    NOT_STATED = "not_stated"
+
+
 class EntityRef(BaseModel):
     text: str = Field(min_length=1)
     id: str = Field(min_length=1, description="Identifier from the provided entity list")
@@ -118,6 +130,7 @@ class ExtractedRelation(BaseModel):
     certainty: Certainty
     negated: bool
     outcome: Outcome | None = None
+    evidence_level: EvidenceLevel
 
     @field_validator("relation", mode="before")
     @classmethod
@@ -225,7 +238,7 @@ def check_relation(relation, entities: dict, text: str, min_score: float):
     if relation.subject.id not in entities or relation.object.id not in entities:
         return relation, "unknown_entity", score
     if ALS_ID in (relation.subject.id, relation.object.id):
-        return relation, "als_is_added_manually", score
+        return relation, "als_excluded", score
     if relation.subject.id == relation.object.id:
         return relation, "self_relation", score
     types = (entities[relation.subject.id]["type"], entities[relation.object.id]["type"])
@@ -313,6 +326,12 @@ def summarize_outcome(outcomes: list) -> str | None:
     return ranked[0][0]
 
 
+# Strongest level of an edge, only used for display
+def best_evidence_level(levels: list) -> str:
+    order = [level.value for level in EvidenceLevel]
+    return min(levels, key=order.index)
+
+
 # One graph edge per (subject, relation, object, negated), with all its PMIDs
 def merge_triplets(triplets: list[dict], names: dict, aliases: dict, years: dict) -> list[dict]:
     groups = {}
@@ -325,12 +344,14 @@ def merge_triplets(triplets: list[dict], names: dict, aliases: dict, years: dict
             "object_id": obj, "object_type": t["object_type"],
             "negated": t["negated"], "pmids": [], "evidences": [], "outcomes": [],
             "certainties": [], "models": set(), "prompt_versions": set(), "extracted_at": "",
+            "evidence_levels": [],
         })
-        if t["pmid"] in group["pmids"]:
-            continue  # same relation twice in the same abstract
+        if (t["pmid"], t["evidence_level"]) in zip(group["pmids"], group["evidence_levels"]):
+            continue  # same relation at the same level in the same abstract
         group["pmids"].append(t["pmid"])
         group["evidences"].append(t["evidence"])
         group["outcomes"].append(t["outcome"])
+        group["evidence_levels"].append(t["evidence_level"])
         group["certainties"].append(t["certainty"])
         group["models"].add(t["model"])
         group["prompt_versions"].add(t["prompt_version"])
@@ -344,29 +365,19 @@ def merge_triplets(triplets: list[dict], names: dict, aliases: dict, years: dict
         "object_type": g["object_type"],
         "source": "llm",
         "negated": g["negated"],
-        "n_articles": len(g["pmids"]),
+        "n_articles": len(set(g["pmids"])),
         "certainty": "established" if "established" in g["certainties"] else "suggested",
         "outcome": summarize_outcome(g["outcomes"]),
+        "evidence_level": best_evidence_level(g["evidence_levels"]),
         "model": ";".join(sorted(g["models"])),
         "prompt_version": ";".join(sorted(g["prompt_versions"])),
         "extracted_at": g["extracted_at"],
         "pmids": g["pmids"],
         "evidences": g["evidences"],
         "outcomes": g["outcomes"],
+        "evidence_levels": g["evidence_levels"],
         "years": [years.get(p) for p in g["pmids"]],
     } for g in groups.values()]
-
-
-# ALS is excluded from the query: added at the very end, linked to the 5 mechanisms
-def als_edges() -> list[dict]:
-    return [{
-        "subject_id": mid, "subject": name, "subject_type": MECHANISM,
-        "relation": ALS_RELATION,
-        "object_id": ALS_ID, "object": ALS_NAME, "object_type": "Disease",
-        "source": "manual",
-        "negated": False, "n_articles": 0, "certainty": "established", "outcome": None,
-        "pmids": [], "evidences": [], "outcomes": [], "years": [],
-    } for mid, (name, _) in MECHANISMS.items()]
 
 
 def save(articles: list[dict], keywords: dict, results: dict) -> dict:
@@ -377,7 +388,6 @@ def save(articles: list[dict], keywords: dict, results: dict) -> dict:
     names, _, aliases = normalize_entities(records)
     triplets = [t for r in done for t in r["accepted"]]
     associations = merge_triplets(triplets, names, aliases, {a["pmid"]: a["year"] for a in articles})
-    associations += als_edges()
 
     kept = [a for a in associations if not a["negated"]]
     nodes = {}
