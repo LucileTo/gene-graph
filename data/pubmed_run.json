@@ -1,0 +1,7 @@
+{
+ "query": "((\"Autophagy\"[MeSH] OR autophag*[tiab] OR \"Oxidative Stress\"[MeSH] OR \"oxidative stress\"[tiab] OR excitotoxic*[tiab] OR neuroinflammat*[tiab] OR \"Axonal Transport\"[MeSH] OR \"axonal transport\"[tiab] OR \"TDP-43\"[tiab] OR TARDBP[tiab]) AND (inhibitor*[tiab] OR activator*[tiab] OR inducer*[tiab] OR agonist*[tiab] OR \"drug therapy\"[Subheading] OR \"Drug Therapy\"[MeSH]) AND (\"Neurodegenerative Diseases\"[MeSH] OR neurodegenerat*[tiab])) NOT \"Amyotrophic Lateral Sclerosis\"[Majr] NOT review[pt] AND hasabstract",
+ "min_date": "2005",
+ "max_date": "2026",
+ "total_count": 14888,
+ "run_date": "2026-12-03"
+}
