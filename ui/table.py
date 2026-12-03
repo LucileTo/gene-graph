@@ -3,6 +3,8 @@
 import pandas as pd
 import streamlit as st
 
+from ui.common import show_articles
+
 
 def show_evidence(table: pd.DataFrame) -> None:
     columns = ["subject", "relation", "object", "n_articles", "evidence_level", "certainty", "outcome"]
@@ -11,10 +13,7 @@ def show_evidence(table: pd.DataFrame) -> None:
     if selection.selection.rows:
         row = table.iloc[selection.selection.rows[0]]
         st.markdown(f"#### {row['subject']} → **{row['relation']}** → {row['object']}")
-        for pmid, evidence, year, outcome, level in zip(row["pmids"], row["evidences"], row["years"],
-                                                        row["outcomes"], row["evidence_levels"]):
-            extra = f" — outcome: **{outcome}**" if outcome else ""
-            st.markdown(f"- [PMID {pmid}](https://pubmed.ncbi.nlm.nih.gov/{pmid}/) ({year}, {level}){extra}\n\n  > {evidence}")
+        show_articles(row)
 
 
 view = st.session_state["view"]

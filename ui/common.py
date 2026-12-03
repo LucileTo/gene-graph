@@ -1,4 +1,4 @@
-# Shared code of the pages: Neo4j data loading and the sidebar filters.
+# Shared code of the pages: Neo4j data loading, the sidebar filters and the list of articles.
 
 import os
 from collections import Counter
@@ -71,7 +71,7 @@ def recompute_relation(relation: pd.Series, years: tuple[int, int]) -> pd.Series
 
 
 # Drawn in the entry point, so the filter stays the same on every page.
-# The relations to show are kept in st.session_state for the pages.
+# The relations of the chosen years are kept in st.session_state for the pages: all of them, and the capped view.
 def render_sidebar() -> None:
     st.sidebar.title("🧬 Mechanism Knowledge Graph")
     relations = load_data()
@@ -83,4 +83,13 @@ def render_sidebar() -> None:
     years = st.sidebar.slider("Publication years", 2005, 2026, (2005, 2026))
     recomputed = relations.apply(recompute_relation, axis=1, years=years)
     filtered = recomputed[recomputed["n_articles"] > 0]
+    st.session_state["relations"] = filtered
     st.session_state["view"] = filtered.nlargest(MAX_EDGES, "n_articles")
+
+
+# One line per article of a relation: PubMed link, year, evidence level, outcome and sentence
+def show_articles(relation: pd.Series) -> None:
+    for pmid, evidence, year, outcome, level in zip(relation["pmids"], relation["evidences"], relation["years"],
+                                                    relation["outcomes"], relation["evidence_levels"]):
+        extra = f" — outcome: **{outcome}**" if outcome else ""
+        st.markdown(f"- [PMID {pmid}](https://pubmed.ncbi.nlm.nih.gov/{pmid}/) ({year}, {level}){extra}\n\n  > {evidence}")

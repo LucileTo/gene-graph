@@ -1,4 +1,4 @@
-# Shared definition of the knowledge graph: node types, closed list of mechanisms, relations, ALS ids.
+# Shared definition of the knowledge graph: node types, closed list of mechanisms, relations, ALS ids and ALS beneficial effects.
 
 MECHANISM, DISEASE, MOLECULE = "Mechanism", "Disease", "Molecule"
 
@@ -41,3 +41,14 @@ RELATIONS = {
 
 # ALS is excluded from the graph: relations that mention it are rejected (ALS, ALS type 1, motor neuron disease)
 ALS_IDS = {"MESH:D000690", "MESH:C531617", "MESH:D016472"}
+
+# Effect a molecule must have on a mechanism to be an ALS candidate.
+# Harmful processes must be inhibited, protective ones activated.
+ALS_BENEFICIAL_EFFECT = {
+    "MECH:autophagy": "activates",
+    "MECH:oxidative_stress": "inhibits",
+    "MECH:excitotoxicity": "inhibits",
+    "MECH:neuroinflammation": "inhibits",
+    "MECH:axonal_transport": "activates",
+    "MECH:tdp43_proteinopathy": "inhibits",
+}
