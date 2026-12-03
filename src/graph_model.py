@@ -47,6 +47,7 @@ EVIDENCE_LEVELS = ["human", "in_vivo", "in_vitro", "in_silico", "not_stated"]
 
 # Strongest level of an edge, None when the edge has no article left
 def best_evidence_level(levels: list) -> str | None:
+    levels = [level for level in levels if level]
     return min(levels, key=EVIDENCE_LEVELS.index) if levels else None
 
 
