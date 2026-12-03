@@ -7,7 +7,6 @@ import os
 import re
 import time
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
 from enum import Enum
 from pathlib import Path
 
@@ -17,7 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 from rapidfuzz import fuzz
 from tqdm import tqdm
 
-from graph_model import ALS_ID, MECHANISM, MECHANISMS, RELATIONS
+from graph_model import ALS_IDS, MECHANISM, MECHANISMS, RELATIONS
 
 ROOT = Path(__file__).resolve().parent.parent
 ABSTRACT_FILE = ROOT / "data" / "abstract.json"
@@ -36,7 +35,7 @@ logger = logging.getLogger("associations_llm")
 # ------------------------------------------------------------------ prompt
 
 # Change the version every time you edit the prompt: it is saved with each relation.
-PROMPT_VERSION = "v3-evidence-levels"
+PROMPT_VERSION = "v4-mechanism-direction"
 PROMPT = """\
 You are a biomedical curator building a knowledge graph of mechanisms of action in neurodegenerative diseases, from PubMed abstracts.
 
@@ -65,7 +64,7 @@ STRICT RULES:
 5. "negated": true if the text explicitly states that the relation does NOT exist (e.g. "did not reduce oxidative stress"). Still report these relations. A failed trial is "tested" with outcome "negative" and negated false.
 6. Do not report relations that are only background knowledge not stated in this text, side effects, or adverse events.
 7. If there is no relation, return {"relations": []}.
-8. "activates" and "inhibits" always refer to the mechanism as a harmful process, as described in its "covers" field. A molecule that boosts antioxidant defenses (e.g. activates Nrf2) INHIBITS oxidative stress. An anti-inflammatory effect INHIBITS neuroinflammation. Clearing TDP-43 aggregates or restoring nuclear TDP-43 INHIBITS TDP-43 proteinopathy.
+8. "activates" and "inhibits" describe the effect on the process named by the mechanism, as described in its "covers" field. Oxidative stress, excitotoxicity, neuroinflammation and TDP-43 proteinopathy are harmful processes: a molecule that boosts antioxidant defenses (e.g. activates Nrf2) INHIBITS oxidative stress, an anti-inflammatory effect INHIBITS neuroinflammation, clearing TDP-43 aggregates or restoring nuclear TDP-43 INHIBITS TDP-43 proteinopathy. Autophagy and axonal transport are protective processes: a molecule that enhances or restores them ACTIVATES them (e.g. rapamycin activates autophagy), a molecule that impairs or blocks them INHIBITS them.
 9. Never use as a molecule a toxin or inducer used to create a disease model (e.g. rotenone, MPTP, 6-OHDA, LPS, kainate, H2O2, scopolamine), nor an endogenous molecule that is part of the mechanism itself (e.g. ROS, nitric oxide, ATP). Example: "X attenuated rotenone-induced oxidative stress" gives only "X inhibits oxidative stress".
 10. "evidence_level": the model in which THIS article shows the relation: "in_silico" (docking, network pharmacology), "in_vitro" (cell lines, primary cultures, organoids), "in_vivo" (any animal), "human" (clinical trial or observational study), "not_stated" (the text does not say). If the same relation is shown at several levels, return one relation per level, each with its own evidence sentence. Do not extract results only cited from other studies.
 11. "tested" is never "in_silico". "treatment" is always "human".
@@ -165,7 +164,6 @@ class Triplet(ExtractedRelation):
     evidence_score: float
     model: str
     prompt_version: str
-    extracted_at: str
 
 
 # ------------------------------------------------------------------ LLM client
@@ -208,7 +206,7 @@ class LLMClient:
 
 # ------------------------------------------------------------------ extraction of one article
 
-# The 5 mechanisms of the closed list, given to the LLM with every abstract
+# The mechanisms of the closed list, given to the LLM with every abstract
 def mechanism_entities() -> list[dict]:
     return [{"id": mid, "type": MECHANISM, "name": name, "covers": covers}
             for mid, (name, covers) in MECHANISMS.items()]
@@ -237,7 +235,7 @@ def check_relation(relation, entities: dict, text: str, min_score: float):
     score = evidence_score(relation.evidence, text)
     if relation.subject.id not in entities or relation.object.id not in entities:
         return relation, "unknown_entity", score
-    if ALS_ID in (relation.subject.id, relation.object.id):
+    if {relation.subject.id, relation.object.id} & ALS_IDS:
         return relation, "als_excluded", score
     if relation.subject.id == relation.object.id:
         return relation, "self_relation", score
@@ -270,7 +268,6 @@ def process_article(client: LLMClient, record: dict) -> dict:
     result = ask_llm(client, build_user_message(record))
     entities = {e["id"]: e for e in record["entities"] + mechanism_entities()}
     text = record["title"] + "\n" + record["abstract"]
-    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
     accepted, rejected = [], []
     for relation in result.relations:
@@ -283,7 +280,7 @@ def process_article(client: LLMClient, record: dict) -> dict:
                 subject_type=entities[relation.subject.id]["type"],
                 object_type=entities[relation.object.id]["type"],
                 evidence_score=score, model=client.model,
-                prompt_version=PROMPT_VERSION, extracted_at=now,
+                prompt_version=PROMPT_VERSION,
             ).model_dump(mode="json"))
     return {"status": "extracted", "accepted": accepted, "rejected": rejected}
 
@@ -343,7 +340,7 @@ def merge_triplets(triplets: list[dict], names: dict, aliases: dict, years: dict
             "relation": t["relation"],
             "object_id": obj, "object_type": t["object_type"],
             "negated": t["negated"], "pmids": [], "evidences": [], "outcomes": [],
-            "certainties": [], "models": set(), "prompt_versions": set(), "extracted_at": "",
+            "certainties": [], "models": set(), "prompt_versions": set(),
             "evidence_levels": [],
         })
         if (t["pmid"], t["evidence_level"]) in zip(group["pmids"], group["evidence_levels"]):
@@ -355,7 +352,6 @@ def merge_triplets(triplets: list[dict], names: dict, aliases: dict, years: dict
         group["certainties"].append(t["certainty"])
         group["models"].add(t["model"])
         group["prompt_versions"].add(t["prompt_version"])
-        group["extracted_at"] = max(group["extracted_at"], t["extracted_at"])
 
     return [{
         "subject_id": g["subject_id"], "subject": names.get(g["subject_id"], g["subject_id"]),
@@ -363,7 +359,6 @@ def merge_triplets(triplets: list[dict], names: dict, aliases: dict, years: dict
         "relation": g["relation"],
         "object_id": g["object_id"], "object": names.get(g["object_id"], g["object_id"]),
         "object_type": g["object_type"],
-        "source": "llm",
         "negated": g["negated"],
         "n_articles": len(set(g["pmids"])),
         "certainty": "established" if "established" in g["certainties"] else "suggested",
@@ -371,7 +366,6 @@ def merge_triplets(triplets: list[dict], names: dict, aliases: dict, years: dict
         "evidence_level": best_evidence_level(g["evidence_levels"]),
         "model": ";".join(sorted(g["models"])),
         "prompt_version": ";".join(sorted(g["prompt_versions"])),
-        "extracted_at": g["extracted_at"],
         "pmids": g["pmids"],
         "evidences": g["evidences"],
         "outcomes": g["outcomes"],

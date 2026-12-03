@@ -44,9 +44,10 @@ The list of mechanisms and the relations are defined in one place: `src/graph_mo
 | `tested` | Molecule → Disease | pre-clinical or clinical study, with an outcome (positive, negative, inconclusive, ongoing) |
 | `treatment` | Molecule → Disease | established treatment |
 
-`activates` and `inhibits` always describe the effect on the mechanism seen as a harmful process.
-A molecule that boosts antioxidant defenses *inhibits* oxidative stress; clearing TDP-43 aggregates
-*inhibits* TDP-43 proteinopathy.
+`activates` and `inhibits` describe the effect on the process itself. Oxidative stress, excitotoxicity,
+neuroinflammation and TDP-43 proteinopathy are harmful: a molecule that boosts antioxidant defenses
+*inhibits* oxidative stress; clearing TDP-43 aggregates *inhibits* TDP-43 proteinopathy. Autophagy and
+axonal transport are protective: a molecule that restores them *activates* them.
 
 **Evidence level.** Each supporting article also says in which model it shows the relation:
 `human` (clinical or observational study), `in_vivo` (animals), `in_vitro` (cells, organoids),

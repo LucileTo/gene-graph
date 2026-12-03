@@ -24,7 +24,6 @@ NODE_TYPES = {"Mechanism", "Disease", "Molecule"}
 # Neo4j does not accept null inside lists
 def edge_properties(item: dict) -> dict:
     return {
-        "source": item.get("source", "llm"),
         "certainty": item.get("certainty", "unknown"),
         "n_articles": item.get("n_articles", 0),
         "outcome": item.get("outcome"),

@@ -1,4 +1,4 @@
-# Shared definition of the knowledge graph: node types, closed list of mechanisms, relations, ALS id.
+# Shared definition of the knowledge graph: node types, closed list of mechanisms, relations, ALS ids.
 
 MECHANISM, DISEASE, MOLECULE = "Mechanism", "Disease", "Molecule"
 
@@ -39,5 +39,5 @@ RELATIONS = {
     "treatment": (MOLECULE, DISEASE),      # established treatment
 }
 
-# ALS is excluded from the graph: relations that mention it are rejected
-ALS_ID = "MESH:D000690"
+# ALS is excluded from the graph: relations that mention it are rejected (ALS, ALS type 1, motor neuron disease)
+ALS_IDS = {"MESH:D000690", "MESH:C531617", "MESH:D016472"}

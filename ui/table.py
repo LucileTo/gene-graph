@@ -5,7 +5,7 @@ import streamlit as st
 
 
 def show_evidence(table: pd.DataFrame) -> None:
-    columns = ["subject", "relation", "object", "source", "n_articles", "evidence_level", "certainty", "outcome"]
+    columns = ["subject", "relation", "object", "n_articles", "evidence_level", "certainty", "outcome"]
     selection = st.dataframe(table[columns], hide_index=True, width="stretch",
                              on_select="rerun", selection_mode="single-row")
     if selection.selection.rows:

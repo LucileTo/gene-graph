@@ -30,7 +30,6 @@ def load_data() -> pd.DataFrame:
     RETURN s.id AS subject_id, s.name AS subject, s.type AS subject_type,
            type(r) AS relation,
            o.id AS object_id, o.name AS object, o.type AS object_type,
-           coalesce(r.source, 'llm') AS source,
            coalesce(r.n_articles, 0) AS n_articles,
            coalesce(r.certainty, 'established') AS certainty,
            r.outcome AS outcome, r.pmids AS pmids, r.evidences AS evidences,
@@ -40,7 +39,7 @@ def load_data() -> pd.DataFrame:
     with get_driver().session() as session:
         rows = [record.data() for record in session.run(query)]
     columns = ["subject_id", "subject", "subject_type", "relation", "object_id", "object",
-               "object_type", "source", "n_articles", "certainty", "outcome", "pmids",
+               "object_type", "n_articles", "certainty", "outcome", "pmids",
                "evidences", "outcomes", "years", "evidence_level", "evidence_levels"]
     data = pd.DataFrame(rows, columns=columns)
     for column in ("pmids", "evidences", "outcomes", "years", "evidence_levels"):
