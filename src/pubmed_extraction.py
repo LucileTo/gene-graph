@@ -20,7 +20,7 @@ load_dotenv(ROOT / ".env")
 # PubMed search: the 6 mechanisms x a drug effect x neurodegenerative diseases, ALS as major topic and reviews excluded
 QUERY = (
     '(("Autophagy"[MeSH] OR autophag*[tiab] OR "Oxidative Stress"[MeSH] OR "oxidative stress"[tiab] '
-    'OR excitotoxic*[tiab] OR "Neuroinflammatory Diseases"[MeSH] OR neuroinflammat*[tiab] '
+    'OR excitotoxic*[tiab] OR neuroinflammat*[tiab] '
     'OR "Axonal Transport"[MeSH] OR "axonal transport"[tiab] OR "TDP-43"[tiab] OR TARDBP[tiab]) '
     'AND (inhibitor*[tiab] OR activator*[tiab] OR inducer*[tiab] OR agonist*[tiab] '
     'OR "drug therapy"[Subheading] OR "Drug Therapy"[MeSH]) '
@@ -29,8 +29,8 @@ QUERY = (
     'AND hasabstract'
 )
 
-MIN_DATE, MAX_DATE = "2020", "2026"
-MAX_ARTICLES = 500
+MIN_DATE, MAX_DATE = "2005", "2026"
+MAX_ARTICLES = 2000
 SORT = "relevance"  # or "pub_date" (very recent articles are often not yet in PubTator3)
 BATCH_SIZE = 200
 

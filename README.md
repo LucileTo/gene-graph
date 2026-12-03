@@ -72,6 +72,7 @@ mainly about ALS are not downloaded, and any relation that mentions ALS is rejec
   3. a **neurodegenerative disease**;
 
   `NOT` articles whose main topic is ALS (`[Majr]`), `NOT` reviews (`review[pt]`).
+- **Years:** 2005 to 2026, up to 2000 articles sorted by relevance. The publication-year slider of the app is used to rebuild the graph as it was before 2021 (evaluation against ClinicalTrials.gov).
 - **Output:** `data/abstract.json`
 
 ### Step 2: Find the important words (`src/keyword_builder.py`)
@@ -131,7 +132,7 @@ NEO4J_PASSWORD=...
 From the project root:
 
 ```bash
-python src/pubmed_extraction.py --limit 20   # without --limit: up to 500 articles
+python src/pubmed_extraction.py --limit 20   # without --limit: up to 2000 articles
 python src/keyword_builder.py
 python src/associations_llm.py
 python neo4j/query_connection.py --reset     # --reset empties Neo4j first
