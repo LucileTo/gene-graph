@@ -1,0 +1,167 @@
+# Writes data/validation.md: pipeline summary, LLM statistics, known ALS molecules and a sample to check by hand.
+
+import argparse
+import json
+import random
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from graph_model import ALS_BENEFICIAL_EFFECT, MECHANISM, MOLECULE
+
+# Molecules already studied in ALS: does the graph find them in articles about other diseases?
+KNOWN_ALS_MOLECULES = [
+    "riluzole", "edaravone", "sodium phenylbutyrate", "tauroursodeoxycholic acid", "masitinib",
+    "ibudilast", "sirolimus", "lithium", "ceftriaxone", "minocycline", "memantine", "coenzyme Q10",
+    "pioglitazone", "tamoxifen", "dexpramipexole", "creatine", "vitamin E", "celecoxib", "talampanel",
+    "methylcobalamin",
+]
+
+ROOT = Path(__file__).resolve().parent.parent
+PUBMED_RUN_FILE = ROOT / "data" / "pubmed_run.json"
+ABSTRACT_FILE = ROOT / "data" / "abstract.json"
+KEYWORDS_FILE = ROOT / "data" / "keywords.json"
+ASSOCIATION_FILE = ROOT / "data" / "association.json"
+VALIDATION_FILE = ROOT / "data" / "validation.md"
+
+SAMPLE_SIZE = 20
+# Fixed seed: the same association.json always gives the same sample
+SEED = 42
+
+
+# A "|" or a line break would break the Markdown table
+def cell(value) -> str:
+    return "" if value is None else str(value).replace("|", "\\|").replace("\n", " ")
+
+
+def table(header: list[str], rows: list[list]) -> str:
+    lines = ["| " + " | ".join(header) + " |", "|" + " --- |" * len(header)]
+    lines += ["| " + " | ".join(cell(value) for value in row) + " |" for row in rows]
+    return "\n".join(lines)
+
+
+def count_table(name: str, counts: Counter) -> str:
+    return table([name, "Count"], counts.most_common())
+
+
+def pipeline_section(pubmed_run: dict, n_downloaded: int, results: dict, stats: dict, triplets: list) -> str:
+    statuses = Counter(result["status"] for result in results.values())
+    rows = [
+        ["Date range", f"{pubmed_run['min_date']} to {pubmed_run['max_date']}"],
+        ["Articles matching the query on PubMed", pubmed_run["total_count"]],
+        ["Articles downloaded", n_downloaded],
+        ["Articles annotated by PubTator", stats["articles_annotated_by_pubtator"]],
+        ["Articles sent to the LLM", statuses["extracted"]],
+        ["Articles skipped (no entity)", statuses["skipped"]],
+        ["Articles in error", statuses["error"]],
+        ["LLM model", ", ".join(sorted({t["model"] for t in triplets}))],
+        ["Prompt version", ", ".join(sorted({t["prompt_version"] for t in triplets}))],
+        ["PubMed run date", pubmed_run["run_date"]],
+    ]
+    return (f"## 1. Pipeline\n\nPubMed query:\n\n```\n{pubmed_run['query']}\n```\n\n"
+            + table(["Step", "Value"], rows))
+
+
+def llm_section(results: dict, stats: dict, triplets: list) -> str:
+    rejected = Counter(relation["reason"] for result in results.values() for relation in result["rejected"])
+    totals = [["Accepted", len(triplets)], ["Rejected", rejected.total()],
+              ["Negated (accepted, not loaded in the graph)", sum(t["negated"] for t in triplets)]]
+    return "\n\n".join([
+        "## 2. LLM extraction statistics",
+        "One relation = one relation extracted by the LLM from one article. Nodes are counted in the merged graph.",
+        table(["Relations", "Count"], totals),
+        "### Rejection reasons", count_table("Reason", rejected),
+        "### Accepted relations by type", count_table("Relation", Counter(t["relation"] for t in triplets)),
+        "### Accepted relations by evidence level",
+        count_table("Evidence level", Counter(t["evidence_level"] for t in triplets)),
+        "### Accepted relations by certainty", count_table("Certainty", Counter(t["certainty"] for t in triplets)),
+        "### Nodes by type", count_table("Type", Counter(stats["nodes_by_type"])),
+    ])
+
+
+# Lowercased names of each molecule: its graph name and the mentions PubTator found for it
+def molecule_names(keywords: dict, edges: list) -> dict[str, set]:
+    names = defaultdict(set)
+    for record in keywords.values():
+        for entity in record["entities"]:
+            if entity["type"] == MOLECULE:
+                names[entity["id"]].add(entity["name"].lower())
+                names[entity["id"]].update(mention["text"].lower() for mention in entity["mentions"])
+    for edge in edges:
+        if edge["subject_type"] == MOLECULE:
+            names[edge["subject_id"]].add(edge["subject"].lower())
+    return names
+
+
+def known_molecules_section(edges: list, names: dict) -> str:
+    rows = []
+    for molecule in KNOWN_ALS_MOLECULES:
+        ids = {molecule_id for molecule_id, molecule_names in names.items() if molecule.lower() in molecule_names}
+        molecule_edges = [edge for edge in edges if edge["subject_id"] in ids]
+        effects = [edge for edge in molecule_edges if edge["object_type"] == MECHANISM]
+        rows.append([
+            molecule,
+            "yes" if molecule_edges else "no",
+            "; ".join(f"{edge['relation']} {edge['object']}" for edge in effects),
+            "; ".join("yes" if ALS_BENEFICIAL_EFFECT.get(edge["object_id"]) == edge["relation"] else "no"
+                      for edge in effects),
+            len({pmid for edge in molecule_edges for pmid in edge["pmids"]}),
+        ])
+    n_found = sum(row[1] == "yes" for row in rows)
+    header = ["Molecule", "Found", "Mechanisms", "Beneficial direction in ALS", "Articles"]
+    return "\n\n".join([
+        "## 3. Known ALS molecules",
+        "Does the graph rediscover molecules already known in ALS, from the literature on other diseases? "
+        "Searched by name, case-insensitive, including the mentions found by PubTator. "
+        "\"Beneficial direction\" follows the order of the mechanisms.",
+        table(header, rows),
+        f"**{n_found} / {len(KNOWN_ALS_MOLECULES)} found**",
+    ])
+
+
+def sample_section(triplets: list, years: dict) -> str:
+    sample = random.Random(SEED).sample(triplets, min(SAMPLE_SIZE, len(triplets)))
+    rows = [[number, f"[{t['pmid']}](https://pubmed.ncbi.nlm.nih.gov/{t['pmid']}/)", years.get(t["pmid"]),
+             t["subject"]["text"], t["relation"] + (" (negated)" if t["negated"] else ""), t["object"]["text"],
+             t["evidence_level"], t["evidence"], "", ""]
+            for number, t in enumerate(sample, 1)]
+    header = ["#", "PMID", "Year", "Subject", "Relation", "Object", "Evidence level", "Evidence sentence",
+              "Correct (yes / partly / no)", "Comment"]
+    return "\n\n".join([
+        "## 4. Manual check sample",
+        f"{len(sample)} relations drawn at random (seed {SEED}) among the relations accepted per article.",
+        table(header, rows),
+        "Correct = right entities, right relation and direction, right evidence level, "
+        "and the sentence really supports the relation.",
+    ])
+
+
+def run(force: bool) -> None:
+    if VALIDATION_FILE.exists() and not force:
+        raise SystemExit(f"{VALIDATION_FILE} already exists and may contain your answers: use --force to overwrite it.")
+    for path in (PUBMED_RUN_FILE, ABSTRACT_FILE, KEYWORDS_FILE, ASSOCIATION_FILE):
+        if not path.exists():
+            raise SystemExit(f"{path} not found: run the pipeline first.")
+
+    pubmed_run = json.loads(PUBMED_RUN_FILE.read_text("utf-8"))
+    articles = json.loads(ABSTRACT_FILE.read_text("utf-8"))
+    keywords = json.loads(KEYWORDS_FILE.read_text("utf-8"))
+    association = json.loads(ASSOCIATION_FILE.read_text("utf-8"))
+    results, stats = association["articles"], association["stats"]
+    triplets = [t for result in results.values() for t in result["accepted"]]
+    edges = [a for a in association["associations"] if not a["negated"]]
+
+    sections = [
+        pipeline_section(pubmed_run, len(articles), results, stats, triplets),
+        llm_section(results, stats, triplets),
+        known_molecules_section(edges, molecule_names(keywords, edges)),
+        sample_section(triplets, {a["pmid"]: a["year"] for a in articles}),
+    ]
+    VALIDATION_FILE.write_text("# Validation report\n\n" + "\n\n".join(sections) + "\n", encoding="utf-8")
+    print(f"Report written to {VALIDATION_FILE}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--force", action="store_true", help="Overwrite data/validation.md (your answers are lost)")
+    args = parser.parse_args()
+    run(force=args.force)

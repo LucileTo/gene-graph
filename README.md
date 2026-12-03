@@ -137,6 +137,7 @@ python src/pubmed_extraction.py --limit 20   # without --limit: up to 2000 artic
 python src/keyword_builder.py
 python src/associations_llm.py
 python neo4j/query_connection.py --reset     # --reset empties Neo4j first
+python src/validation.py                     # writes data/validation.md (--force to overwrite it)
 streamlit run app.py
 ```
 

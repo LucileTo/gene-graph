@@ -7,6 +7,7 @@ import logging
 import os
 import re
 import warnings
+from datetime import date
 from pathlib import Path
 
 from Bio import Entrez
@@ -15,6 +16,8 @@ from tqdm import tqdm
 
 ROOT = Path(__file__).resolve().parent.parent
 ABSTRACT_FILE = ROOT / "data" / "abstract.json"
+# Query, date range, number of PubMed matches and run date, read by src/validation.py
+PUBMED_RUN_FILE = ROOT / "data" / "pubmed_run.json"
 load_dotenv(ROOT / ".env")
 
 # PubMed search: the 6 mechanisms x a drug effect x neurodegenerative diseases, ALS as major topic and reviews excluded
@@ -91,6 +94,9 @@ def run(limit: int | None = None, force: bool = False) -> None:
 
     # 2. efetch: download the articles by batches
     ABSTRACT_FILE.parent.mkdir(exist_ok=True)
+    pubmed_run = {"query": QUERY, "min_date": MIN_DATE, "max_date": MAX_DATE,
+                  "total_count": int(result["Count"]), "run_date": date.today().isoformat()}
+    PUBMED_RUN_FILE.write_text(json.dumps(pubmed_run, indent=1), encoding="utf-8")
     for start in tqdm(range(0, len(to_fetch), BATCH_SIZE), desc="PubMed", unit="batch"):
         handle = Entrez.efetch(db="pubmed", id=",".join(to_fetch[start:start + BATCH_SIZE]),
                                rettype="abstract", retmode="xml")
