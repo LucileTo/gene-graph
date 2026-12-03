@@ -1,4 +1,6 @@
-# Shared definition of the knowledge graph: node types, closed list of mechanisms, relations, ALS ids, ALS beneficial effects and known ALS molecules.
+# Shared definition of the knowledge graph: node types, closed list of mechanisms, relations, evidence levels and ALS knowledge.
+
+from collections import Counter
 
 MECHANISM, DISEASE, MOLECULE = "Mechanism", "Disease", "Molecule"
 
@@ -39,6 +41,24 @@ RELATIONS = {
     "treatment": (MOLECULE, DISEASE),      # established treatment
 }
 
+# Ordered from the strongest to the weakest
+EVIDENCE_LEVELS = ["human", "in_vivo", "in_vitro", "in_silico", "not_stated"]
+
+
+# Strongest level of an edge, None when the edge has no article left
+def best_evidence_level(levels: list) -> str | None:
+    return min(levels, key=EVIDENCE_LEVELS.index) if levels else None
+
+
+# Most frequent outcome ('inconclusive' on a tie)
+def summarize_outcome(outcomes: list) -> str | None:
+    ranked = Counter(o for o in outcomes if o).most_common()
+    if not ranked:
+        return None
+    if len(ranked) > 1 and ranked[0][1] == ranked[1][1]:
+        return "inconclusive"
+    return ranked[0][0]
+
 # ALS is excluded from the graph: relations that mention it are rejected (ALS, ALS type 1, motor neuron disease)
 ALS_IDS = {"MESH:D000690", "MESH:C531617", "MESH:D016472"}
 
@@ -63,7 +83,7 @@ KNOWN_ALS_MOLECULES = {
     "masitinib": {"MESH:C526575"},
     "ibudilast": {"MESH:C038366"},
     "sirolimus": {"MESH:D020123"},  # also named rapamycin
-    "lithium": {"MESH:D008094", "MESH:D018021", "MESH:D016651", "MESH:D018020"},  # chloride, carbonate, compounds
+    "lithium": {"MESH:D008094", "MESH:D018021", "MESH:D016651"},  # Lithium, Lithium Chloride, Lithium Carbonate
     "ceftriaxone": {"MESH:D002443"},
     "minocycline": {"MESH:D008911"},
     "memantine": {"MESH:D008559"},

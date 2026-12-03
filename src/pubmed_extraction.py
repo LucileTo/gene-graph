@@ -68,7 +68,6 @@ def parse_article(article: dict) -> dict:
         "title": clean_text(art.get("ArticleTitle", "")),
         "abstract": clean_text("\n".join(parts)),
         "year": int(year) if year.isdigit() else None,
-        "journal": str(art["Journal"].get("Title", "")),
         "mesh_terms": [str(h["DescriptorName"]) for h in citation.get("MeshHeadingList", [])],
     }
 

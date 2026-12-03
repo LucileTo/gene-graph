@@ -1,13 +1,14 @@
 # Shared code of the pages: Neo4j data loading, the sidebar filters and the list of articles.
 
 import os
-from collections import Counter
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 from dotenv import load_dotenv
 from neo4j import GraphDatabase
+
+from src.graph_model import best_evidence_level, summarize_outcome
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 NEO4J_URI = os.getenv("NEO4J_URI")
@@ -17,7 +18,6 @@ NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD")
 STYLE_PATH = Path(__file__).resolve().parent / "style.css"
 COLORS = {"Mechanism": "#7b4fd6", "Disease": "#1baf7a", "Molecule": "#eb6834"}
 MAX_EDGES = 200
-EVIDENCE_LEVEL_ORDER = ["human", "in_vivo", "in_vitro", "in_silico", "not_stated"]
 
 
 @st.cache_resource
@@ -57,16 +57,8 @@ def recompute_relation(relation: pd.Series, years: tuple[int, int]) -> pd.Series
         relation[column] = [relation[column][i] for i in kept]
 
     relation["n_articles"] = len(set(relation["pmids"]))
-    levels = [level for level in relation["evidence_levels"] if level]
-    relation["evidence_level"] = min(levels, key=EVIDENCE_LEVEL_ORDER.index) if levels else None
-    # Same rule as summarize_outcome() in src/associations_llm.py
-    ranked = Counter(outcome for outcome in relation["outcomes"] if outcome).most_common()
-    if not ranked:
-        relation["outcome"] = None
-    elif len(ranked) > 1 and ranked[0][1] == ranked[1][1]:
-        relation["outcome"] = "inconclusive"
-    else:
-        relation["outcome"] = ranked[0][0]
+    relation["evidence_level"] = best_evidence_level(relation["evidence_levels"])
+    relation["outcome"] = summarize_outcome(relation["outcomes"])
     return relation
 
 

@@ -52,9 +52,7 @@ def parse_document(doc: dict) -> dict:
                     "normalized": not entity_id.startswith("TEXT:"),
                     "mentions": [],
                 })
-                for loc in annotation["locations"]:
-                    entity["mentions"].append(
-                        {"text": annotation["text"], "offset": loc["offset"], "length": loc["length"]})
+                entity["mentions"].append({"text": annotation["text"]})
 
     merge_unnormalized(entities)
     return {"pmid": str(doc["id"]), **texts, "entities": list(entities.values())}
@@ -92,7 +90,7 @@ def fetch_batch(pmids: list[str]) -> list[dict]:
 
 def run(limit: int | None = None, force: bool = False) -> None:
     if not ABSTRACT_FILE.exists():
-        raise SystemExit("No articles found: run src/pubmed_extraction.py first.")
+        raise SystemExit("No articles found: run python -m src.pubmed_extraction first.")
     pmids = [a["pmid"] for a in json.loads(ABSTRACT_FILE.read_text("utf-8"))][:limit]
     keywords = {} if force or not KEYWORDS_FILE.exists() else json.loads(KEYWORDS_FILE.read_text("utf-8"))
 

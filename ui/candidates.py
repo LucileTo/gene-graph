@@ -3,8 +3,8 @@
 import pandas as pd
 import streamlit as st
 
-from src.graph_model import ALS_BENEFICIAL_EFFECT, KNOWN_ALS_MOLECULES
-from ui.common import EVIDENCE_LEVEL_ORDER, show_articles
+from src.graph_model import ALS_BENEFICIAL_EFFECT, KNOWN_ALS_MOLECULES, best_evidence_level
+from ui.common import show_articles
 
 KNOWN_ALS_IDS = set().union(*KNOWN_ALS_MOLECULES.values())
 
@@ -27,14 +27,13 @@ def summarize_candidates(relations: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for molecule_id, group in relations.groupby("subject_id"):
         beneficial = group[group["beneficial"]]
-        levels = beneficial["evidence_level"].dropna()
         rows.append({
             "molecule_id": molecule_id,
             "molecule": group["subject"].iloc[0],
             "mechanisms": ", ".join(sorted(set(beneficial["object"]))),
             "n_articles_for": count_pmids(beneficial),
             "n_articles_against": count_pmids(group[~group["beneficial"]]),
-            "evidence_level": min(levels, key=EVIDENCE_LEVEL_ORDER.index) if len(levels) else None,
+            "evidence_level": best_evidence_level([level for levels in beneficial["evidence_levels"] for level in levels]),
             "known_in_als": "yes" if molecule_id in KNOWN_ALS_IDS else "no",
         })
     candidates = pd.DataFrame(rows, columns=["molecule_id", "molecule", "mechanisms", "n_articles_for",

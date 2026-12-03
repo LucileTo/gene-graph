@@ -1,19 +1,18 @@
-# Conventions de code
+# Code conventions
 
-## Langue
-- Code (noms de variables, fonctions, classes) et commentaires : toujours en anglais.
-- Seuls les textes affichés à l'utilisateur (`print`, messages de l'UI) suivent la langue de l'application : en français si l'appli est en français, en anglais sinon.
+## Language
+- Everything in the repository is in English: code (variable, function and class names), comments, and user-facing text (`print`, UI messages).
 
-## Commentaires
-- Uniquement des commentaires `#`. Jamais de docstrings.
-- Chaque script commence par un commentaire `#` d'une phrase qui décrit ce qu'il fait.
-- Commenter une fonction ou une variable seulement si c'est nécessaire, avec un `#` juste au-dessus.
-- Le code doit parler de lui-même : pas de commentaire qui répète ce que le code dit déjà.
-- Les commentaires sont courts, simples et clairs (de petites phrases).
+## Comments
+- Only `#` comments. Never docstrings.
+- Each script starts with a one-sentence `#` comment that describes what it does.
+- Comment a function or a variable only when needed, with a `#` just above it.
+- The code must speak for itself: no comment that repeats what the code already says.
+- Comments are short, simple and clear (short sentences).
 
-## Nommage
-- Des noms de fonctions, de classes et de variables les plus explicites possible.
-- Un bon nom vaut mieux qu'un commentaire.
+## Naming
+- Function, class and variable names as explicit as possible.
+- A good name is better than a comment.
 
 ## Code style
 - Always choose the simplest solution. Write short, readable functions.
@@ -22,7 +21,7 @@
 - Exception: if something was not in the request but the requested code needs it to work, add it anyway (e.g. a `try` that prevents a likely crash, a check for a missing value). Mention it briefly in the answer.
 - Keep the code as short as possible, but make sure what was asked actually works.
 
-## Exemple
+## Example
 ```python
 # Builds the FAISS index from the preprocessed dataset.
 
@@ -45,5 +44,5 @@ def split_into_chunks(text: str, chunk_size: int = CHUNK_SIZE) -> list[str]:
 
 if __name__ == "__main__":
     documents = load_documents(Path("dataset"))
-    print(f"{len(documents)} documents chargés")
+    print(f"{len(documents)} documents loaded")
 ```

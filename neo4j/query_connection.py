@@ -38,7 +38,7 @@ def edge_properties(item: dict) -> dict:
 
 def load(path: Path, reset: bool) -> None:
     if not path.exists():
-        raise SystemExit(f"{path} not found: run src/associations_llm.py first.")
+        raise SystemExit(f"{path} not found: run python -m src.associations_llm first.")
     associations = [a for a in json.loads(path.read_text("utf-8"))["associations"] if not a["negated"]]
 
     # Labels and relation types cannot be query parameters: one query per (relation, types)

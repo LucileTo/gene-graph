@@ -16,7 +16,8 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 from rapidfuzz import fuzz
 from tqdm import tqdm
 
-from src.graph_model import ALS_IDS, MECHANISM, MECHANISMS, RELATIONS
+from src.graph_model import (ALS_IDS, EVIDENCE_LEVELS, MECHANISM, MECHANISMS, RELATIONS, best_evidence_level,
+                             summarize_outcome)
 
 ROOT = Path(__file__).resolve().parent.parent
 ABSTRACT_FILE = ROOT / "data" / "abstract.json"
@@ -104,18 +105,12 @@ class Outcome(str, Enum):
     ONGOING = "ongoing"
 
 
-# Ordered from the strongest to the weakest
-class EvidenceLevel(str, Enum):
-    HUMAN = "human"
-    IN_VIVO = "in_vivo"
-    IN_VITRO = "in_vitro"
-    IN_SILICO = "in_silico"
-    NOT_STATED = "not_stated"
+EvidenceLevel = Enum("EvidenceLevel", {level.upper(): level for level in EVIDENCE_LEVELS}, type=str)
 
 
 class EntityRef(BaseModel):
     text: str = Field(min_length=1)
-    id: str = Field(min_length=1, description="Identifier from the provided entity list")
+    id: str = Field(min_length=1)
 
 
 # One relation, as returned by the LLM
@@ -125,7 +120,7 @@ class ExtractedRelation(BaseModel):
     subject: EntityRef
     relation: RelationType
     object: EntityRef
-    evidence: str = Field(min_length=10, description="Exact sentence from the abstract")
+    evidence: str = Field(min_length=10)
     certainty: Certainty
     negated: bool
     outcome: Outcome | None = None
@@ -313,22 +308,6 @@ def normalize_entities(records: list[dict]) -> tuple[dict, dict, dict]:
 
 # ------------------------------------------------------------------ merge into graph edges
 
-# Most frequent outcome ('inconclusive' on a tie)
-def summarize_outcome(outcomes: list) -> str | None:
-    ranked = Counter(o for o in outcomes if o).most_common()
-    if not ranked:
-        return None
-    if len(ranked) > 1 and ranked[0][1] == ranked[1][1]:
-        return "inconclusive"
-    return ranked[0][0]
-
-
-# Strongest level of an edge, only used for display
-def best_evidence_level(levels: list) -> str:
-    order = [level.value for level in EvidenceLevel]
-    return min(levels, key=order.index)
-
-
 # One graph edge per (subject, relation, object, negated), with all its PMIDs
 def merge_triplets(triplets: list[dict], names: dict, aliases: dict, years: dict) -> list[dict]:
     groups = {}
@@ -405,7 +384,7 @@ def save(articles: list[dict], keywords: dict, results: dict) -> dict:
 
 def run(limit: int | None = None, force: bool = False) -> None:
     if not KEYWORDS_FILE.exists():
-        raise SystemExit("No entities found: run src/keyword_builder.py first.")
+        raise SystemExit("No entities found: run python -m src.keyword_builder first.")
     articles = json.loads(ABSTRACT_FILE.read_text("utf-8"))[:limit]
     keywords = json.loads(KEYWORDS_FILE.read_text("utf-8"))
     results = {}
