@@ -1,4 +1,4 @@
-# Shared definition of the knowledge graph: node types, closed list of mechanisms, relations, ALS ids and ALS beneficial effects.
+# Shared definition of the knowledge graph: node types, closed list of mechanisms, relations, ALS ids, ALS beneficial effects and known ALS molecules.
 
 MECHANISM, DISEASE, MOLECULE = "Mechanism", "Disease", "Molecule"
 
@@ -51,4 +51,29 @@ ALS_BENEFICIAL_EFFECT = {
     "MECH:neuroinflammation": "inhibits",
     "MECH:axonal_transport": "activates",
     "MECH:tdp43_proteinopathy": "inhibits",
+}
+
+# Molecules already studied in ALS -> MeSH ids of the forms that count as the same drug.
+# Ids checked on NCBI (E-utilities, db=mesh) on 2026-12-03.
+KNOWN_ALS_MOLECULES = {
+    "riluzole": {"MESH:D019782"},
+    "edaravone": {"MESH:D000077553"},
+    "sodium phenylbutyrate": {"MESH:C075773", "MESH:D010654"},  # 4-phenylbutyric acid, Phenylbutyrates
+    "tauroursodeoxycholic acid": {"MESH:C031655"},
+    "masitinib": {"MESH:C526575"},
+    "ibudilast": {"MESH:C038366"},
+    "sirolimus": {"MESH:D020123"},  # also named rapamycin
+    "lithium": {"MESH:D008094", "MESH:D018021", "MESH:D016651", "MESH:D018020"},  # chloride, carbonate, compounds
+    "ceftriaxone": {"MESH:D002443"},
+    "minocycline": {"MESH:D008911"},
+    "memantine": {"MESH:D008559"},
+    "coenzyme Q10": {"MESH:C024989", "MESH:D014451"},  # Ubiquinone
+    "pioglitazone": {"MESH:D000077205"},
+    "tamoxifen": {"MESH:D013629"},
+    "dexpramipexole": {"MESH:D000097662"},
+    "creatine": {"MESH:D003401"},
+    "vitamin E": {"MESH:D014810", "MESH:D024502", "MESH:D024505"},  # alpha-Tocopherol, Tocopherols
+    "celecoxib": {"MESH:D000068579"},
+    "talampanel": {"MESH:C085266"},
+    "methylcobalamin": {"MESH:C019476"},  # also named mecobalamin
 }

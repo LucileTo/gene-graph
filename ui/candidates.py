@@ -3,8 +3,10 @@
 import pandas as pd
 import streamlit as st
 
-from src.graph_model import ALS_BENEFICIAL_EFFECT
+from src.graph_model import ALS_BENEFICIAL_EFFECT, KNOWN_ALS_MOLECULES
 from ui.common import EVIDENCE_LEVEL_ORDER, show_articles
+
+KNOWN_ALS_IDS = set().union(*KNOWN_ALS_MOLECULES.values())
 
 
 # The beneficial relations of each molecule, and its opposite ones on the same mechanisms
@@ -33,9 +35,10 @@ def summarize_candidates(relations: pd.DataFrame) -> pd.DataFrame:
             "n_articles_for": count_pmids(beneficial),
             "n_articles_against": count_pmids(group[~group["beneficial"]]),
             "evidence_level": min(levels, key=EVIDENCE_LEVEL_ORDER.index) if len(levels) else None,
+            "known_in_als": "yes" if molecule_id in KNOWN_ALS_IDS else "no",
         })
     candidates = pd.DataFrame(rows, columns=["molecule_id", "molecule", "mechanisms", "n_articles_for",
-                                             "n_articles_against", "evidence_level"])
+                                             "n_articles_against", "evidence_level", "known_in_als"])
     return candidates.sort_values(["n_articles_for", "n_articles_against"], ascending=[False, True])
 
 

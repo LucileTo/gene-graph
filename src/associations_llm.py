@@ -16,7 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 from rapidfuzz import fuzz
 from tqdm import tqdm
 
-from graph_model import ALS_IDS, MECHANISM, MECHANISMS, RELATIONS
+from src.graph_model import ALS_IDS, MECHANISM, MECHANISMS, RELATIONS
 
 ROOT = Path(__file__).resolve().parent.parent
 ABSTRACT_FILE = ROOT / "data" / "abstract.json"

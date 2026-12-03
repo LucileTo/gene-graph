@@ -1,4 +1,4 @@
-# Table page: the relations shown in the graph, with the evidence of the selected one.
+# Table page: all the relations of the selected years, with the evidence of the selected one.
 
 import pandas as pd
 import streamlit as st
@@ -16,7 +16,7 @@ def show_evidence(table: pd.DataFrame) -> None:
         show_articles(row)
 
 
-view = st.session_state["view"]
+relations = st.session_state["relations"]
 st.title("Table")
-st.subheader(f"{len(view)} relations — select a row to see the evidence")
-show_evidence(view.sort_values("n_articles", ascending=False))
+st.subheader(f"{len(relations)} relations — select a row to see the evidence")
+show_evidence(relations.sort_values("n_articles", ascending=False))

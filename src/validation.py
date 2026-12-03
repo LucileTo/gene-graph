@@ -6,15 +6,7 @@ import random
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from graph_model import ALS_BENEFICIAL_EFFECT, MECHANISM, MOLECULE
-
-# Molecules already studied in ALS: does the graph find them in articles about other diseases?
-KNOWN_ALS_MOLECULES = [
-    "riluzole", "edaravone", "sodium phenylbutyrate", "tauroursodeoxycholic acid", "masitinib",
-    "ibudilast", "sirolimus", "lithium", "ceftriaxone", "minocycline", "memantine", "coenzyme Q10",
-    "pioglitazone", "tamoxifen", "dexpramipexole", "creatine", "vitamin E", "celecoxib", "talampanel",
-    "methylcobalamin",
-]
+from src.graph_model import ALS_BENEFICIAL_EFFECT, KNOWN_ALS_MOLECULES, MECHANISM, MOLECULE
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBMED_RUN_FILE = ROOT / "data" / "pubmed_run.json"
@@ -26,6 +18,15 @@ VALIDATION_FILE = ROOT / "data" / "validation.md"
 SAMPLE_SIZE = 20
 # Fixed seed: the same association.json always gives the same sample
 SEED = 42
+
+# An article mentions ALS when one of these MeSH terms or words is in it
+ALS_MESH_TERMS = {"Amyotrophic Lateral Sclerosis", "Motor Neuron Disease"}
+ALS_WORDS = ("amyotrophic lateral sclerosis", "motor neuron disease")
+
+
+def mentions_als(article: dict) -> bool:
+    text = (article["title"] + " " + article["abstract"]).lower()
+    return bool(ALS_MESH_TERMS & set(article["mesh_terms"])) or any(word in text for word in ALS_WORDS)
 
 
 # A "|" or a line break would break the Markdown table
@@ -43,12 +44,14 @@ def count_table(name: str, counts: Counter) -> str:
     return table([name, "Count"], counts.most_common())
 
 
-def pipeline_section(pubmed_run: dict, n_downloaded: int, results: dict, stats: dict, triplets: list) -> str:
+def pipeline_section(pubmed_run: dict, n_downloaded: int, n_mentioning_als: int, results: dict, stats: dict,
+                     triplets: list) -> str:
     statuses = Counter(result["status"] for result in results.values())
     rows = [
         ["Date range", f"{pubmed_run['min_date']} to {pubmed_run['max_date']}"],
         ["Articles matching the query on PubMed", pubmed_run["total_count"]],
         ["Articles downloaded", n_downloaded],
+        ["Downloaded articles mentioning ALS", n_mentioning_als],
         ["Articles annotated by PubTator", stats["articles_annotated_by_pubtator"]],
         ["Articles sent to the LLM", statuses["extracted"]],
         ["Articles skipped (no entity)", statuses["skipped"]],
@@ -92,27 +95,41 @@ def molecule_names(keywords: dict, edges: list) -> dict[str, set]:
     return names
 
 
-def known_molecules_section(edges: list, names: dict) -> str:
+# Found by MeSH id, or else by name (graph name and PubTator mentions, case-insensitive)
+def find_molecule_edges(molecule: str, ids: set, edges: list, names: dict) -> tuple[str, list]:
+    by_id = [edge for edge in edges if edge["subject_id"] in ids]
+    if by_id:
+        return "yes", by_id
+    ids_by_name = {molecule_id for molecule_id, molecule_names in names.items() if molecule.lower() in molecule_names}
+    by_name = [edge for edge in edges if edge["subject_id"] in ids_by_name]
+    return ("found by name" if by_name else "no"), by_name
+
+
+def known_molecules_section(edges: list, names: dict, als_pmids: set) -> str:
     rows = []
-    for molecule in KNOWN_ALS_MOLECULES:
-        ids = {molecule_id for molecule_id, molecule_names in names.items() if molecule.lower() in molecule_names}
-        molecule_edges = [edge for edge in edges if edge["subject_id"] in ids]
+    for molecule, ids in KNOWN_ALS_MOLECULES.items():
+        found, molecule_edges = find_molecule_edges(molecule, ids, edges, names)
         effects = [edge for edge in molecule_edges if edge["object_type"] == MECHANISM]
+        pmids = {pmid for edge in molecule_edges for pmid in edge["pmids"]}
         rows.append([
             molecule,
-            "yes" if molecule_edges else "no",
+            found,
             "; ".join(f"{edge['relation']} {edge['object']}" for edge in effects),
             "; ".join("yes" if ALS_BENEFICIAL_EFFECT.get(edge["object_id"]) == edge["relation"] else "no"
                       for edge in effects),
-            len({pmid for edge in molecule_edges for pmid in edge["pmids"]}),
+            len(pmids),
+            len(pmids & als_pmids),
         ])
-    n_found = sum(row[1] == "yes" for row in rows)
-    header = ["Molecule", "Found", "Mechanisms", "Beneficial direction in ALS", "Articles"]
+    n_found = sum(row[1] != "no" for row in rows)
+    header = ["Molecule", "Found", "Mechanisms", "Beneficial direction in ALS", "Articles",
+              "Articles mentioning ALS"]
     return "\n\n".join([
         "## 3. Known ALS molecules",
         "Does the graph rediscover molecules already known in ALS, from the literature on other diseases? "
-        "Searched by name, case-insensitive, including the mentions found by PubTator. "
-        "\"Beneficial direction\" follows the order of the mechanisms.",
+        "Searched by MeSH id (KNOWN_ALS_MOLECULES in src/graph_model.py), or else by name, case-insensitive, "
+        "including the mentions found by PubTator. \"Beneficial direction\" follows the order of the mechanisms. "
+        "\"Articles mentioning ALS\" counts the supporting articles with ALS or motor neuron disease "
+        "in their MeSH terms, title or abstract.",
         table(header, rows),
         f"**{n_found} / {len(KNOWN_ALS_MOLECULES)} found**",
     ])
@@ -149,11 +166,12 @@ def run(force: bool) -> None:
     results, stats = association["articles"], association["stats"]
     triplets = [t for result in results.values() for t in result["accepted"]]
     edges = [a for a in association["associations"] if not a["negated"]]
+    als_pmids = {article["pmid"] for article in articles if mentions_als(article)}
 
     sections = [
-        pipeline_section(pubmed_run, len(articles), results, stats, triplets),
+        pipeline_section(pubmed_run, len(articles), len(als_pmids), results, stats, triplets),
         llm_section(results, stats, triplets),
-        known_molecules_section(edges, molecule_names(keywords, edges)),
+        known_molecules_section(edges, molecule_names(keywords, edges), als_pmids),
         sample_section(triplets, {a["pmid"]: a["year"] for a in articles}),
     ]
     VALIDATION_FILE.write_text("# Validation report\n\n" + "\n\n".join(sections) + "\n", encoding="utf-8")

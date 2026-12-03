@@ -107,7 +107,7 @@ mainly about ALS are not downloaded, and any relation that mentions ALS is rejec
   are in `ui/` and the CSS in `ui/style.css`.
   - **Graph** page: an Obsidian-like force graph (force-graph + d3-force).
     Click a node to highlight it and its links.
-  - **Table** page: the same relations as a table, with their strongest evidence level. Click a row to
+  - **Table** page: all the relations of the selected years as a table, with their strongest evidence level. Click a row to
     see, for each article, the exact sentence, its year, its evidence level and the PubMed link.
   - The only filter (sidebar) is the publication years.
 
@@ -133,11 +133,11 @@ NEO4J_PASSWORD=...
 From the project root:
 
 ```bash
-python src/pubmed_extraction.py --limit 20   # without --limit: up to 2000 articles
-python src/keyword_builder.py
-python src/associations_llm.py
+python -m src.pubmed_extraction --limit 20   # without --limit: up to 2000 articles
+python -m src.keyword_builder
+python -m src.associations_llm
 python neo4j/query_connection.py --reset     # --reset empties Neo4j first
-python src/validation.py                     # writes data/validation.md (--force to overwrite it)
+python -m src.validation                     # writes data/validation.md (--force to overwrite it)
 streamlit run app.py
 ```
 
