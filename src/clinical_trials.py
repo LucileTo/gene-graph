@@ -34,14 +34,17 @@ def search_als_trials(molecule: str) -> list[dict]:
     raise RuntimeError("ClinicalTrials.gov still failing after 5 attempts")
 
 
-# Molecule name -> its ALS trials; names already in the cache are not queried again
-def als_trials(molecules: list[str]) -> dict[str, list[dict]]:
+# Molecule -> the ALS trials found with any of its names, without duplicate NCT ids;
+# names already in the cache are not queried again
+def als_trials(names_by_molecule: dict[str, list[str]]) -> dict[str, list[dict]]:
     cache = json.loads(CLINICAL_TRIALS_FILE.read_text("utf-8")) if CLINICAL_TRIALS_FILE.exists() else {}
-    for molecule in molecules:
-        if molecule not in cache:
-            cache[molecule] = search_als_trials(molecule)
-            CLINICAL_TRIALS_FILE.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
-    return {molecule: cache[molecule] for molecule in molecules}
+    for names in names_by_molecule.values():
+        for name in names:
+            if name not in cache:
+                cache[name] = search_als_trials(name)
+                CLINICAL_TRIALS_FILE.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {molecule: list({trial["nct_id"]: trial for name in names for trial in cache[name]}.values())
+            for molecule, names in names_by_molecule.items()}
 
 
 # NCT ids of the trials started before 2021 and from 2021 (dates are "2019", "2019-05" or "2019-05-15";

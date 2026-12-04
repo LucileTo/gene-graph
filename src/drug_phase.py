@@ -50,11 +50,11 @@ def best_phase(name: str, hits: list[dict]) -> dict:
                if (hit.get("pref_name") or "").lower() == name
                or name in {synonym["molecule_synonym"].lower() for synonym in hit.get("molecule_synonyms") or []}]
     if not matches:
-        return {"chembl_id": None, "max_phase": None}
+        return {"chembl_id": None, "max_phase": None, "pref_name": None}
     # max_phase is a string ("4.0") or null in the API
     best = max(matches, key=lambda hit: float(hit["max_phase"]) if hit["max_phase"] is not None else float("-inf"))
     phase = float(best["max_phase"]) if best["max_phase"] is not None else None
-    return {"chembl_id": best["molecule_chembl_id"], "max_phase": phase}
+    return {"chembl_id": best["molecule_chembl_id"], "max_phase": phase, "pref_name": best["pref_name"]}
 
 
 def run(force: bool = False) -> None:

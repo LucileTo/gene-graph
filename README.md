@@ -153,6 +153,8 @@ streamlit run app.py
 Run `src.validation` last, after the pipeline and `src.drug_phase`. It also queries ClinicalTrials.gov
 (answers cached in `data/clinical_trials.json`) for objective 3: are the top candidates found with the
 articles published before 2021 tested in ALS clinical trials from 2021 more often than random molecules of the graph?
+Both are approved drugs (ChEMBL max_phase 4) of the pre-2021 graph. Trials are searched with the graph name and the
+ChEMBL preferred name.
 
 The LLM has no command-line option: change it with `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL` in `.env`.
 

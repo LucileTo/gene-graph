@@ -11,6 +11,7 @@ import pandas as pd
 
 from src.candidates import candidate_relations, recompute_relation, summarize_candidates
 from src.clinical_trials import als_trials, split_trials_at_2021
+from src.drug_phase import DRUG_PHASE_FILE
 from src.graph_model import ALS_BENEFICIAL_EFFECT, ALS_IDS, KNOWN_ALS_MOLECULES, MECHANISM, MECHANISMS, MOLECULE
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -173,23 +174,31 @@ def sample_section(triplets: list, years: dict) -> str:
     ])
 
 
-# Top candidates of the pre-2021 graph, and as many random molecules of this graph: lists of (id, name)
-def pre_2021_molecules(edges: list) -> tuple[list[tuple], list[tuple]]:
+# Approved drugs only (ChEMBL max_phase 4): top candidates of the pre-2021 graph, as many random molecules
+# of this graph (lists of (id, name)), and the number of approved drugs in this graph
+def pre_2021_molecules(edges: list, phases: dict) -> tuple[list[tuple], list[tuple], int]:
     relations = pd.DataFrame(edges).apply(recompute_relation, axis=1, years=PRE_2021_YEARS)
     relations = relations[relations["n_articles"] > 0]
-    top = summarize_candidates(candidate_relations(relations)).head(TOP_N)
+    approved = {molecule_id for molecule_id, phase in phases.items() if phase["max_phase"] == 4}
+    candidates = summarize_candidates(candidate_relations(relations))
+    top = candidates[candidates["molecule_id"].isin(approved)].head(TOP_N)
     # Molecules are always subjects (RELATIONS in src/graph_model.py)
-    is_molecule = relations["subject_type"] == MOLECULE
-    molecules = dict(zip(relations["subject_id"][is_molecule], relations["subject"][is_molecule]))
+    is_approved_molecule = (relations["subject_type"] == MOLECULE) & relations["subject_id"].isin(approved)
+    molecules = dict(zip(relations["subject_id"][is_approved_molecule], relations["subject"][is_approved_molecule]))
     others = sorted(set(molecules) - set(top["molecule_id"]))
     random_ids = random.Random(SEED).sample(others, min(TOP_N, len(others)))
-    return list(zip(top["molecule_id"], top["molecule"])), [(i, molecules[i]) for i in random_ids]
+    return list(zip(top["molecule_id"], top["molecule"])), [(i, molecules[i]) for i in random_ids], len(molecules)
+
+
+# Graph name, and the ChEMBL preferred name when it differs
+def trial_search_names(name: str, pref_name: str | None) -> list[str]:
+    return [name, pref_name] if pref_name and pref_name.lower() != name.lower() else [name]
 
 
 def trials_rows(molecules: list[tuple], trials: dict) -> list[list]:
     rows = []
-    for rank, (_, name) in enumerate(molecules, 1):
-        before, after = split_trials_at_2021(trials[name])
+    for rank, (molecule_id, name) in enumerate(molecules, 1):
+        before, after = split_trials_at_2021(trials[molecule_id])
         links = ", ".join(f"[{nct_id}](https://clinicaltrials.gov/study/{nct_id})" for nct_id in before + after)
         rows.append([rank, name, len(before), len(after), links])
     return rows
@@ -205,17 +214,22 @@ def share_tested_from_2021(label: str, rows: list[list]) -> str:
 
 
 def objective_3_section(edges: list) -> str:
-    top, random_molecules = pre_2021_molecules(edges)
-    trials = als_trials([name for _, name in top + random_molecules])
+    phases = json.loads(DRUG_PHASE_FILE.read_text("utf-8"))
+    top, random_molecules, n_approved = pre_2021_molecules(edges, phases)
+    trials = als_trials({molecule_id: trial_search_names(name, phases[molecule_id]["pref_name"])
+                         for molecule_id, name in top + random_molecules})
     top_rows, random_rows = trials_rows(top, trials), trials_rows(random_molecules, trials)
     header = ["Rank", "Molecule", "Trials before 2021", "Trials from 2021", "NCT ids"]
     return "\n\n".join([
         "## 5. Objective 3: pre-2021 candidates and later ALS clinical trials",
         f"Graph rebuilt from the articles published from {PRE_2021_YEARS[0]} to {PRE_2021_YEARS[1]} only. "
+        "Top candidates and random molecules are both approved drugs (ChEMBL max_phase 4) of this graph. "
         f"Top {TOP_N} candidates (same rule and ranking as the Candidates page) compared with {len(random_rows)} "
-        f"molecules drawn at random (seed {SEED}) among the other molecules of this graph. ALS trials searched on "
-        "ClinicalTrials.gov (condition: amyotrophic lateral sclerosis, intervention: molecule name) and split by "
-        "start date; trials without a start date are left out.",
+        f"molecules drawn at random (seed {SEED}) among the other approved drugs of this graph. ALS trials searched "
+        "on ClinicalTrials.gov (condition: amyotrophic lateral sclerosis, intervention: graph name and ChEMBL "
+        "preferred name, merged without duplicate NCT ids) and split by start date; trials without a start date "
+        "are left out.",
+        f"Approved drugs in the pre-2021 graph: **{n_approved}**",
         f"### Top {TOP_N} candidates", table(header, top_rows),
         "### Random molecules", table(header, random_rows),
         share_tested_from_2021(f"Top {TOP_N}", top_rows),
@@ -231,6 +245,8 @@ def run(force: bool) -> None:
     for path in (PUBMED_RUN_FILE, ABSTRACT_FILE, KEYWORDS_FILE, ASSOCIATION_FILE):
         if not path.exists():
             raise SystemExit(f"{path} not found: run the pipeline first.")
+    if not DRUG_PHASE_FILE.exists():
+        raise SystemExit(f"{DRUG_PHASE_FILE} not found: run python -m src.drug_phase first.")
 
     pubmed_run = json.loads(PUBMED_RUN_FILE.read_text("utf-8"))
     articles = json.loads(ABSTRACT_FILE.read_text("utf-8"))
