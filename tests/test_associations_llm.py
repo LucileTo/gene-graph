@@ -4,8 +4,9 @@ from src.associations_llm import EVIDENCE_MIN_SCORE, ExtractedRelation, check_re
 from src.graph_model import DISEASE, MECHANISM, MOLECULE
 
 RAPAMYCIN, AUTOPHAGY, PARKINSON, ALS = "MESH:D020123", "MECH:autophagy", "MESH:D010300", "MESH:D000690"
+PLANT_EXTRACT = "TEXT:ginkgo_extract"
 ENTITIES = {RAPAMYCIN: {"type": MOLECULE}, AUTOPHAGY: {"type": MECHANISM},
-            PARKINSON: {"type": DISEASE}, ALS: {"type": DISEASE}}
+            PARKINSON: {"type": DISEASE}, ALS: {"type": DISEASE}, PLANT_EXTRACT: {"type": MOLECULE}}
 EVIDENCE = "Rapamycin induced autophagy in dopaminergic neurons."
 TEXT = "Rapamycin in Parkinson disease\nWe treated mice. " + EVIDENCE + " It also reduced cell death."
 
@@ -26,6 +27,10 @@ def test_valid_relation_is_accepted():
 
 def test_unknown_entity_is_rejected():
     assert rejection_reason(make_relation("MESH:D999999", "activates", AUTOPHAGY)) == "unknown_entity"
+
+
+def test_unnormalized_molecule_is_rejected():
+    assert rejection_reason(make_relation(PLANT_EXTRACT, "activates", AUTOPHAGY)) == "unnormalized_entity"
 
 
 def test_als_entity_is_rejected():

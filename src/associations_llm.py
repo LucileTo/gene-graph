@@ -228,6 +228,9 @@ def check_relation(relation, entities: dict, text: str, min_score: float):
     score = evidence_score(relation.evidence, text)
     if relation.subject.id not in entities or relation.object.id not in entities:
         return relation, "unknown_entity", score
+    # Not normalized by PubTator (plant extracts, nanoformulations, compound codes, mouse models)
+    if relation.subject.id.startswith("TEXT:") or relation.object.id.startswith("TEXT:"):
+        return relation, "unnormalized_entity", score
     if {relation.subject.id, relation.object.id} & ALS_IDS:
         return relation, "als_excluded", score
     if relation.subject.id == relation.object.id:
