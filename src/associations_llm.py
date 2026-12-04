@@ -27,16 +27,9 @@ ASSOCIATION_FILE = ROOT / "data" / "association.json"
 load_dotenv(ROOT / ".env")
 
 TEMPERATURE = 0
-REQUESTS_PER_MINUTE = 20  # stay below the free-tier limit (ignored with --router)
 MAX_RETRIES = 6           # on rate-limit errors (HTTP 429)
 EVIDENCE_MIN_SCORE = 90   # minimum similarity (0-100) between the evidence sentence and the abstract
-PARALLEL_REQUESTS = 10    # articles sent at the same time with --router
-
-# Chosen with --grok or --router: (base URL, .env variable holding the API key, model)
-PROVIDERS = {
-    "groq": ("https://api.groq.com/openai/v1", "LLM_API_KEY", "openai/gpt-oss-120b"),
-    "router": ("https://openrouter.ai/api/v1", "open_router_api_key", "openai/gpt-oss-120b"),
-}
+PARALLEL_REQUESTS = 10    # articles sent to the LLM at the same time
 
 logger = logging.getLogger("associations_llm")
 
@@ -176,28 +169,18 @@ class QuotaExhaustedError(RuntimeError):
     pass
 
 
-# Returns (base URL, API key, model); without provider, the LLM_* settings of .env
-def llm_settings(provider: str | None) -> tuple[str, str, str]:
-    if provider:
-        base_url, api_key_env, model = PROVIDERS[provider]
-        return base_url, os.getenv(api_key_env, "").strip(), model
-    return (os.getenv("LLM_BASE_URL", "").strip(), os.getenv("LLM_API_KEY", "").strip(),
-            os.getenv("LLM_MODEL", "").strip())
-
-
 class LLMClient:
-    def __init__(self, provider: str | None = None):
-        base_url, api_key, self.model = llm_settings(provider)
+    def __init__(self):
+        self.model = os.getenv("LLM_MODEL", "").strip()
         # max_retries=0: we handle retries ourselves to log them clearly
-        self.client = openai.OpenAI(base_url=base_url, api_key=api_key, max_retries=0, timeout=120)
-        # No rate limit on the paid OpenRouter plan
-        self.pause = 0 if provider == "router" else 60 / REQUESTS_PER_MINUTE
+        self.client = openai.OpenAI(base_url=os.getenv("LLM_BASE_URL", "").strip(),
+                                    api_key=os.getenv("LLM_API_KEY", "").strip(),
+                                    max_retries=0, timeout=120)
         logger.info("LLM model: %s", self.model)
 
     # Returns (answer, tokens used)
     def chat(self, messages: list[dict]) -> tuple[str, int]:
         for attempt in range(MAX_RETRIES + 1):
-            time.sleep(self.pause)
             try:
                 response = self.client.chat.completions.create(
                     model=self.model,
@@ -409,7 +392,7 @@ def save(articles: list[dict], keywords: dict, results: dict) -> dict:
     return stats
 
 
-def run(limit: int | None = None, force: bool = False, provider: str | None = None) -> None:
+def run(limit: int | None = None, force: bool = False) -> None:
     if not KEYWORDS_FILE.exists():
         raise SystemExit("No entities found: run python -m src.keyword_builder first.")
     articles = json.loads(ABSTRACT_FILE.read_text("utf-8"))[:limit]
@@ -422,13 +405,12 @@ def run(limit: int | None = None, force: bool = False, provider: str | None = No
     todo = [a["pmid"] for a in articles if a["pmid"] in keywords
             and results.get(a["pmid"], {}).get("status") not in ("extracted", "skipped")]
     logger.info("%d articles to process (prompt version %s).", len(todo), PROMPT_VERSION)
-    if todo and not llm_settings(provider)[1]:
-        logger.warning("The API key is empty in .env: extraction skipped.")
+    if todo and not os.getenv("LLM_API_KEY", "").strip():
+        logger.warning("LLM_API_KEY is empty in .env: extraction skipped.")
         todo = []
-    client = LLMClient(provider) if todo else None
-    workers = PARALLEL_REQUESTS if provider == "router" else 1
+    client = LLMClient() if todo else None
 
-    with ThreadPoolExecutor(workers) as executor:
+    with ThreadPoolExecutor(PARALLEL_REQUESTS) as executor:
         futures = {executor.submit(process_record, client, keywords[pmid]): pmid for pmid in todo}
         try:
             for future in tqdm(as_completed(futures), total=len(futures), desc="LLM", unit="article"):
@@ -448,14 +430,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, help="Max number of articles")
     parser.add_argument("--force", action="store_true", help="Redo the LLM extraction of all articles")
-    provider_flags = parser.add_mutually_exclusive_group()
-    provider_flags.add_argument("--grok", dest="provider", action="store_const", const="groq",
-                                help="Use Groq (LLM_API_KEY)")
-    provider_flags.add_argument("--router", dest="provider", action="store_const", const="router",
-                                help="Use OpenRouter (open_router_api_key)")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)-7s | %(message)s",
                         datefmt="%H:%M:%S")
-    for noisy in ("httpx", "httpx2", "urllib3"):
+    for noisy in ("httpx", "urllib3"):
         logging.getLogger(noisy).setLevel(logging.WARNING)
-    run(limit=args.limit, force=args.force, provider=args.provider)
+    run(limit=args.limit, force=args.force)

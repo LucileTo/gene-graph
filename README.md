@@ -122,9 +122,9 @@ Create a `.env` file (never commit it):
 ```
 NCBI_EMAIL=...
 NCBI_API_KEY=...        # optional
-LLM_BASE_URL=...        # OpenAI-compatible endpoint, e.g. https://api.groq.com/openai/v1
-LLM_API_KEY=...
-LLM_MODEL=...           # must support JSON mode
+LLM_BASE_URL=https://openrouter.ai/api/v1
+LLM_API_KEY=...         # OpenRouter key
+LLM_MODEL=openai/gpt-oss-120b   # must support JSON mode
 NEO4J_URI=bolt://localhost:7687
 NEO4J_USER=neo4j
 NEO4J_PASSWORD=...
@@ -135,10 +135,18 @@ From the project root:
 ```bash
 python -m src.pubmed_extraction --limit 20   # without --limit: up to 2000 articles
 python -m src.keyword_builder
-python -m src.associations_llm
+python -m src.associations_llm               # LLM set in .env, 10 articles sent at a time
 python neo4j/query_connection.py --reset     # --reset empties Neo4j first
 python -m src.validation                     # writes data/validation.md (--force to overwrite it)
 streamlit run app.py
+```
+
+The LLM has no command-line option: change it with `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL` in `.env`.
+
+To run the tests (pure functions only: no network, no LLM, no Neo4j):
+
+```bash
+python -m pytest
 ```
 
 The scripts resume where they stopped. To start from scratch, move the old files out of `data/`
