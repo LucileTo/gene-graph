@@ -73,8 +73,8 @@ mainly about ALS are not downloaded, and any relation that mentions ALS is rejec
   3. a **neurodegenerative disease**;
 
   `NOT` articles whose main topic is ALS (`[Majr]`), `NOT` reviews (`review[pt]`).
-- **Equal quota:** each query keeps its 333 most relevant articles (2000 / 6 mechanisms), or all of them
-  when it has fewer. With a single query, oxidative stress and autophagy filled the corpus and the
+- **Equal quota:** each query keeps its 500 most relevant articles (3000 / 6 mechanisms), or all of them
+  when it has fewer: axonal transport has fewer matching articles (about 130), so all of them are kept. With a single query, oxidative stress and autophagy filled the corpus and the
   mechanisms that matter most in ALS (TDP-43, excitotoxicity, axonal transport) were almost absent.
   An article found by several queries is downloaded once and keeps the list of its queries (`queries`).
 - **Years:** 2005 to 2026, sorted by relevance. The publication-year slider of the app is used to rebuild the graph as it was before 2021 (evaluation against ClinicalTrials.gov).
@@ -141,7 +141,7 @@ NEO4J_PASSWORD=...
 From the project root:
 
 ```bash
-python -m src.pubmed_extraction --limit 20   # without --limit: up to 2000 articles
+python -m src.pubmed_extraction --limit 20   # without --limit: up to 3000 articles
 python -m src.keyword_builder
 python -m src.associations_llm               # LLM set in .env, 10 articles sent at a time
 python -m src.drug_phase                     # clinical phase of each molecule from ChEMBL

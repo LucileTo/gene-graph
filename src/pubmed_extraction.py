@@ -43,7 +43,7 @@ QUERY_TEMPLATE = (
 QUERIES = {mechanism_id: QUERY_TEMPLATE.format(mechanism=terms) for mechanism_id, terms in MECHANISM_TERMS.items()}
 
 MIN_DATE, MAX_DATE = "2005", "2026"
-MAX_ARTICLES = 2000  # split equally between the mechanism queries
+MAX_ARTICLES = 3000  # split equally between the mechanism queries
 SORT = "relevance"  # or "pub_date" (very recent articles are often not yet in PubTator3)
 BATCH_SIZE = 200
 
