@@ -74,6 +74,9 @@ ALS_BENEFICIAL_EFFECT = {
     "MECH:tdp43_proteinopathy": "inhibits",
 }
 
+# The mechanisms closest to ALS pathology (TDP-43 aggregates in most ALS cases, glutamate excitotoxicity targeted by riluzole, axonal transport in long motor axons)
+ALS_CORE_MECHANISMS = {"MECH:tdp43_proteinopathy", "MECH:excitotoxicity", "MECH:axonal_transport"}
+
 # Molecules already studied in ALS -> MeSH ids of the forms that count as the same drug.
 # Ids checked on NCBI (E-utilities, db=mesh) on 2026-12-03.
 KNOWN_ALS_MOLECULES = {

@@ -37,3 +37,22 @@ def test_opposite_effect_is_counted_against():
 def test_known_als_molecule_is_flagged():
     candidates = find_candidates(make_relation(RILUZOLE, "inhibits", "MECH:excitotoxicity", ["1"]))
     assert candidates.loc[RILUZOLE, "known_in_als"] == "yes"
+
+
+def test_only_in_vivo_or_human_articles_are_counted():
+    relation = make_relation("MESH:A", "inhibits", OXIDATIVE_STRESS, ["1", "2", "3"])
+    relation["evidence_levels"] = ["in_vitro", "in_vivo", "human"]
+    assert find_candidates(relation).loc["MESH:A", "n_articles_in_vivo_or_human"] == 2
+
+
+def test_core_als_mechanism_is_flagged():
+    candidates = find_candidates(make_relation("MESH:A", "inhibits", "MECH:excitotoxicity", ["1"]),
+                                 make_relation("MESH:B", "inhibits", OXIDATIVE_STRESS, ["2"]))
+    assert list(candidates["als_core_mechanism"]) == ["yes", "no"]
+
+
+def test_in_vivo_or_human_articles_rank_first():
+    in_vitro = make_relation("MESH:A", "inhibits", OXIDATIVE_STRESS, ["1", "2"])
+    in_vitro["evidence_levels"] = ["in_vitro", "in_vitro"]
+    candidates = find_candidates(in_vitro, make_relation("MESH:B", "inhibits", OXIDATIVE_STRESS, ["3"]))
+    assert list(candidates.index) == ["MESH:B", "MESH:A"]
