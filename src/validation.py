@@ -6,7 +6,7 @@ import random
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from src.graph_model import ALS_BENEFICIAL_EFFECT, ALS_IDS, KNOWN_ALS_MOLECULES, MECHANISM, MOLECULE
+from src.graph_model import ALS_BENEFICIAL_EFFECT, ALS_IDS, KNOWN_ALS_MOLECULES, MECHANISM, MECHANISMS, MOLECULE
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBMED_RUN_FILE = ROOT / "data" / "pubmed_run.json"
@@ -52,7 +52,6 @@ def pipeline_section(pubmed_run: dict, n_downloaded: int, n_mentioning_als: int,
     statuses = Counter(result["status"] for result in results.values())
     rows = [
         ["Date range", f"{pubmed_run['min_date']} to {pubmed_run['max_date']}"],
-        ["Articles matching the query on PubMed", pubmed_run["total_count"]],
         ["Articles downloaded", n_downloaded],
         ["Downloaded articles mentioning ALS", n_mentioning_als],
         ["Articles annotated by PubTator", stats["articles_annotated_by_pubtator"]],
@@ -63,8 +62,14 @@ def pipeline_section(pubmed_run: dict, n_downloaded: int, n_mentioning_als: int,
         ["Prompt version", ", ".join(sorted({t["prompt_version"] for t in triplets}))],
         ["PubMed run date", pubmed_run["run_date"]],
     ]
-    return (f"## 1. Pipeline\n\nPubMed query:\n\n```\n{pubmed_run['query']}\n```\n\n"
-            + table(["Step", "Value"], rows))
+    query_rows = [[MECHANISMS[mechanism_id][0], query["total_count"], query["kept"], f"`{query['query']}`"]
+                  for mechanism_id, query in pubmed_run["queries"].items()]
+    return "\n\n".join([
+        "## 1. Pipeline",
+        "PubMed queries, one per mechanism (an article found by several queries is downloaded once):",
+        table(["Mechanism", "Articles on PubMed", "Articles kept", "Query"], query_rows),
+        table(["Step", "Value"], rows),
+    ])
 
 
 def llm_section(results: dict, stats: dict, triplets: list) -> str:

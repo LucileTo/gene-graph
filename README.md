@@ -66,15 +66,20 @@ mainly about ALS are not downloaded, and any relation that mentions ALS is rejec
 - **Search symbols:** `AND` = both conditions; `OR` = either one; `NOT` = leave out; `*` = any ending
   (`autophag*` matches *autophagy*, *autophagic*…); `[MeSH]` = official topic label put on each paper;
   `[tiab]` = the word appears in the title or abstract; `hasabstract` = only papers with an abstract.
-- **The query** has 3 parts joined by `AND`:
-  1. one of the **6 mechanisms** (autophagy, oxidative stress, excitotoxicity, neuroinflammation,
-     axonal transport, TDP-43 / TARDBP);
+- **One query per mechanism.** Each query has 3 parts joined by `AND`:
+  1. the **mechanism** (autophagy, oxidative stress, excitotoxicity, neuroinflammation,
+     axonal transport or TDP-43 / TARDBP);
   2. a **drug effect** (inhibitor, activator, inducer, agonist, drug therapy);
   3. a **neurodegenerative disease**;
 
   `NOT` articles whose main topic is ALS (`[Majr]`), `NOT` reviews (`review[pt]`).
-- **Years:** 2005 to 2026, up to 2000 articles sorted by relevance. The publication-year slider of the app is used to rebuild the graph as it was before 2021 (evaluation against ClinicalTrials.gov).
-- **Output:** `data/abstract.json`
+- **Equal quota:** each query keeps its 333 most relevant articles (2000 / 6 mechanisms), or all of them
+  when it has fewer. With a single query, oxidative stress and autophagy filled the corpus and the
+  mechanisms that matter most in ALS (TDP-43, excitotoxicity, axonal transport) were almost absent.
+  An article found by several queries is downloaded once and keeps the list of its queries (`queries`).
+- **Years:** 2005 to 2026, sorted by relevance. The publication-year slider of the app is used to rebuild the graph as it was before 2021 (evaluation against ClinicalTrials.gov).
+- **Output:** `data/abstract.json`, and `data/pubmed_run.json` (each query, its number of PubMed matches
+  and of articles kept, shown in `data/validation.md`)
 
 ### Step 2: Find the important words (`src/keyword_builder.py`)
 - **What it does:** sends each abstract to **PubTator**, which highlights diseases and chemicals in the
@@ -89,7 +94,9 @@ mainly about ALS are not downloaded, and any relation that mentions ALS is rejec
   which evidence level.
 - **Prompt rules:** only results shown by this article (not cited from other studies); toxins used to
   build a disease model (rotenone, MPTP, LPS…) and molecules that are part of the mechanism itself
-  (ROS, ATP…) are never used as molecules.
+  (ROS, ATP…) are never used as molecules; a molecule used only as an experimental tool or a positive
+  control to switch a mechanism on or off (3-methyladenine, chloroquine, bafilomycin A1…) does not act on it:
+  only molecules studied as a potential treatment are kept.
 - **Safety checks:** every answer is verified. IDs must come from the list (so an unknown mechanism is
   rejected), the types must fit the relation (a molecule cannot be `involved_in` a disease), and the
   sentence the LLM quotes as proof must really be in the abstract. Bad answers are thrown away.

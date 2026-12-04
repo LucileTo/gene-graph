@@ -42,13 +42,15 @@ def parse_document(doc: dict) -> dict:
             infons = annotation["infons"]
             if infons.get("type") not in ENTITY_TYPES:
                 continue
+            # Some diseases are named with a bare OMIM number (e.g. "616155"): the mention text is used instead
+            name = str(infons.get("name") or "")
             # A mention can be normalized to several ids ("MESH:D1;MESH:D2")
             for raw_id in str(infons.get("identifier") or "-").split(";"):
                 entity_id = make_id(raw_id.strip(), annotation["text"])
                 entity = entities.setdefault(entity_id, {
                     "id": entity_id,
                     "type": ENTITY_TYPES[infons["type"]],
-                    "name": infons.get("name") or annotation["text"],
+                    "name": name if name and not name.isdigit() else annotation["text"],
                     "normalized": not entity_id.startswith("TEXT:"),
                     "mentions": [],
                 })
