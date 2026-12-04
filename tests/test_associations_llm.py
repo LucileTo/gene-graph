@@ -53,6 +53,6 @@ def make_triplet(pmid: str) -> dict:
 
 
 def test_same_relation_from_two_articles_is_one_edge():
-    edges = merge_triplets([make_triplet("1"), make_triplet("2")], names={}, aliases={}, years={})
+    edges = merge_triplets([make_triplet("1"), make_triplet("2")], names={}, years={})
     assert len(edges) == 1
     assert edges[0]["pmids"] == ["1", "2"]

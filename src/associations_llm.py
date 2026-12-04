@@ -130,7 +130,7 @@ class ExtractedRelation(BaseModel):
     @field_validator("relation", mode="before")
     @classmethod
     def lowercase_relation(cls, value):
-        # Some models write "INHIBITS" or "agonist of"
+        # Some models write "INHIBITS"
         return value.strip().lower().replace(" ", "_") if isinstance(value, str) else value
 
     @field_validator("outcome", mode="before")
@@ -164,7 +164,7 @@ class Triplet(ExtractedRelation):
 
 # ------------------------------------------------------------------ LLM client
 
-# Daily quota probably reached: stop and rerun later
+# The LLM still fails after the retries: stop and rerun later
 class QuotaExhaustedError(RuntimeError):
     pass
 
@@ -178,8 +178,7 @@ class LLMClient:
                                     max_retries=0, timeout=120)
         logger.info("LLM model: %s", self.model)
 
-    # Returns (answer, tokens used)
-    def chat(self, messages: list[dict]) -> tuple[str, int]:
+    def chat(self, messages: list[dict]) -> str:
         for attempt in range(MAX_RETRIES + 1):
             try:
                 response = self.client.chat.completions.create(
@@ -188,8 +187,7 @@ class LLMClient:
                     temperature=TEMPERATURE,
                     response_format={"type": "json_object"},
                 )
-                tokens = response.usage.total_tokens if response.usage else 0
-                return response.choices[0].message.content or "", tokens
+                return response.choices[0].message.content or ""
             except (openai.RateLimitError, openai.APIConnectionError, openai.InternalServerError) as error:
                 wait = 10 * 2 ** attempt
                 logger.warning("%s, waiting %d s (attempt %d/%d)",
@@ -248,7 +246,7 @@ def check_relation(relation, entities: dict, text: str, min_score: float):
 def ask_llm(client: LLMClient, user_message: str) -> ExtractionResult:
     messages = [{"role": "system", "content": PROMPT}, {"role": "user", "content": user_message}]
     for attempt in (1, 2):
-        answer, _ = client.chat(messages)
+        answer = client.chat(messages)
         try:
             return ExtractionResult.model_validate_json(answer)
         except ValidationError as error:
@@ -292,45 +290,30 @@ def process_record(client: LLMClient, record: dict) -> dict:
 
 # ------------------------------------------------------------------ normalization of names
 
-# One node per molecule or disease, synonyms merged. Returns (names, types, aliases):
-# - names: id -> most frequent name in the corpus (PubTator gives the same id to synonyms)
-# - aliases: TEXT:<name> id -> id of a normalized entity with the same name, if any
-def normalize_entities(records: list[dict]) -> tuple[dict, dict, dict]:
-    name_counts, types = defaultdict(Counter), {}
+# One node per molecule or disease: id -> most frequent name in the corpus (PubTator gives the same id to synonyms)
+def normalize_entities(records: list[dict]) -> dict:
+    name_counts = defaultdict(Counter)
     for record in records:
         for e in record["entities"]:
             name_counts[e["id"]][e["name"]] += 1
-            types.setdefault(e["id"], e["type"])
     names = {i: counts.most_common(1)[0][0] for i, counts in name_counts.items()}
-
-    by_name = {}
-    for i, counts in name_counts.items():
-        if not i.startswith("TEXT:"):
-            for name in counts:
-                by_name.setdefault((types[i], name.lower()), i)
-    aliases = {i: by_name[(types[i], names[i].lower())] for i in names
-               if i.startswith("TEXT:") and (types[i], names[i].lower()) in by_name}
-
-    for mid, (name, _) in MECHANISMS.items():
-        names[mid], types[mid] = name, MECHANISM
-    return names, types, aliases
+    names.update({mid: name for mid, (name, _) in MECHANISMS.items()})
+    return names
 
 
 # ------------------------------------------------------------------ merge into graph edges
 
 # One graph edge per (subject, relation, object, negated), with all its PMIDs
-def merge_triplets(triplets: list[dict], names: dict, aliases: dict, years: dict) -> list[dict]:
+def merge_triplets(triplets: list[dict], names: dict, years: dict) -> list[dict]:
     groups = {}
     for t in triplets:
-        subject = aliases.get(t["subject"]["id"], t["subject"]["id"])
-        obj = aliases.get(t["object"]["id"], t["object"]["id"])
+        subject, obj = t["subject"]["id"], t["object"]["id"]
         group = groups.setdefault((subject, t["relation"], obj, t["negated"]), {
             "subject_id": subject, "subject_type": t["subject_type"],
             "relation": t["relation"],
             "object_id": obj, "object_type": t["object_type"],
             "negated": t["negated"], "pmids": [], "evidences": [], "outcomes": [],
-            "certainties": [], "models": set(), "prompt_versions": set(),
-            "evidence_levels": [],
+            "certainties": [], "evidence_levels": [],
         })
         if (t["pmid"], t["evidence_level"]) in zip(group["pmids"], group["evidence_levels"]):
             continue  # same relation at the same level in the same abstract
@@ -339,8 +322,6 @@ def merge_triplets(triplets: list[dict], names: dict, aliases: dict, years: dict
         group["outcomes"].append(t["outcome"])
         group["evidence_levels"].append(t["evidence_level"])
         group["certainties"].append(t["certainty"])
-        group["models"].add(t["model"])
-        group["prompt_versions"].add(t["prompt_version"])
 
     return [{
         "subject_id": g["subject_id"], "subject": names.get(g["subject_id"], g["subject_id"]),
@@ -353,8 +334,6 @@ def merge_triplets(triplets: list[dict], names: dict, aliases: dict, years: dict
         "certainty": "established" if "established" in g["certainties"] else "suggested",
         "outcome": summarize_outcome(g["outcomes"]),
         "evidence_level": best_evidence_level(g["evidence_levels"]),
-        "model": ";".join(sorted(g["models"])),
-        "prompt_version": ";".join(sorted(g["prompt_versions"])),
         "pmids": g["pmids"],
         "evidences": g["evidences"],
         "outcomes": g["outcomes"],
@@ -368,9 +347,9 @@ def save(articles: list[dict], keywords: dict, results: dict) -> dict:
     records = [keywords[p] for p in pmids if p in keywords]
     done = [results[p] for p in pmids if p in results]
 
-    names, _, aliases = normalize_entities(records)
+    names = normalize_entities(records)
     triplets = [t for r in done for t in r["accepted"]]
-    associations = merge_triplets(triplets, names, aliases, {a["pmid"]: a["year"] for a in articles})
+    associations = merge_triplets(triplets, names, {a["pmid"]: a["year"] for a in articles})
 
     kept = [a for a in associations if not a["negated"]]
     nodes = {}
@@ -381,7 +360,6 @@ def save(articles: list[dict], keywords: dict, results: dict) -> dict:
         "articles_annotated_by_pubtator": len(records),
         "articles_sent_to_llm": sum(r["status"] == "extracted" for r in done),
         "nodes_by_type": dict(Counter(nodes.values())),
-        "synonyms_merged": len(aliases),
         "relations_by_type": dict(Counter(a["relation"] for a in kept)),
         "negated_relations": len(associations) - len(kept),
         "rejected_by_reason": dict(Counter(x["reason"] for r in done for x in r["rejected"])),
