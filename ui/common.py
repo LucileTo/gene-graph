@@ -8,7 +8,7 @@ import streamlit as st
 from dotenv import load_dotenv
 from neo4j import GraphDatabase
 
-from src.graph_model import best_evidence_level, summarize_outcome
+from src.candidates import recompute_relation
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 NEO4J_URI = os.getenv("NEO4J_URI")
@@ -47,19 +47,6 @@ def load_data() -> pd.DataFrame:
     for column in ("pmids", "evidences", "outcomes", "years", "evidence_levels"):
         data[column] = data[column].apply(lambda v: v if isinstance(v, list) else [])
     return data
-
-
-# Rebuilds a relation from the articles published in the chosen years only
-def recompute_relation(relation: pd.Series, years: tuple[int, int]) -> pd.Series:
-    kept = [i for i, year in enumerate(relation["years"]) if year and years[0] <= int(year) <= years[1]]
-    relation = relation.copy()
-    for column in ("pmids", "evidences", "outcomes", "years", "evidence_levels"):
-        relation[column] = [relation[column][i] for i in kept]
-
-    relation["n_articles"] = len(set(relation["pmids"]))
-    relation["evidence_level"] = best_evidence_level(relation["evidence_levels"])
-    relation["outcome"] = summarize_outcome(relation["outcomes"])
-    return relation
 
 
 # Drawn in the entry point, so the filter stays the same on every page.

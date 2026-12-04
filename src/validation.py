@@ -1,4 +1,5 @@
-# Writes data/validation.md: pipeline summary, LLM statistics, known ALS molecules and a sample to check by hand.
+# Writes data/validation.md: pipeline summary, LLM statistics, known ALS molecules, a sample to check by hand
+# and the later ALS clinical trials of the pre-2021 candidates (objective 3).
 
 import argparse
 import json
@@ -6,6 +7,10 @@ import random
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import pandas as pd
+
+from src.candidates import candidate_relations, recompute_relation, summarize_candidates
+from src.clinical_trials import als_trials, split_trials_at_2021
 from src.graph_model import ALS_BENEFICIAL_EFFECT, ALS_IDS, KNOWN_ALS_MOLECULES, MECHANISM, MECHANISMS, MOLECULE
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -18,6 +23,10 @@ VALIDATION_FILE = ROOT / "data" / "validation.md"
 SAMPLE_SIZE = 20
 # Fixed seed: the same association.json always gives the same sample
 SEED = 42
+
+# Objective 3: candidates found with the articles published before 2021 only
+PRE_2021_YEARS = (2005, 2020)
+TOP_N = 30
 
 # An article mentions ALS when one of these MeSH terms or words is in it, or a PubTator entity with an ALS id
 ALS_MESH_TERMS = {"Amyotrophic Lateral Sclerosis", "Motor Neuron Disease"}
@@ -164,6 +173,58 @@ def sample_section(triplets: list, years: dict) -> str:
     ])
 
 
+# Top candidates of the pre-2021 graph, and as many random molecules of this graph: lists of (id, name)
+def pre_2021_molecules(edges: list) -> tuple[list[tuple], list[tuple]]:
+    relations = pd.DataFrame(edges).apply(recompute_relation, axis=1, years=PRE_2021_YEARS)
+    relations = relations[relations["n_articles"] > 0]
+    top = summarize_candidates(candidate_relations(relations)).head(TOP_N)
+    # Molecules are always subjects (RELATIONS in src/graph_model.py)
+    is_molecule = relations["subject_type"] == MOLECULE
+    molecules = dict(zip(relations["subject_id"][is_molecule], relations["subject"][is_molecule]))
+    others = sorted(set(molecules) - set(top["molecule_id"]))
+    random_ids = random.Random(SEED).sample(others, min(TOP_N, len(others)))
+    return list(zip(top["molecule_id"], top["molecule"])), [(i, molecules[i]) for i in random_ids]
+
+
+def trials_rows(molecules: list[tuple], trials: dict) -> list[list]:
+    rows = []
+    for rank, (_, name) in enumerate(molecules, 1):
+        before, after = split_trials_at_2021(trials[name])
+        links = ", ".join(f"[{nct_id}](https://clinicaltrials.gov/study/{nct_id})" for nct_id in before + after)
+        rows.append([rank, name, len(before), len(after), links])
+    return rows
+
+
+# Among the molecules without an ALS trial before 2021, how many have one from 2021
+def share_tested_from_2021(label: str, rows: list[list]) -> str:
+    not_tested = [row for row in rows if row[2] == 0]
+    tested_later = sum(row[3] > 0 for row in not_tested)
+    share = f" ({tested_later / len(not_tested):.0%})" if not_tested else ""
+    return (f"**{label}: {tested_later} / {len(not_tested)}{share}** of the molecules not tested in ALS "
+            "before 2021 were tested from 2021.")
+
+
+def objective_3_section(edges: list) -> str:
+    top, random_molecules = pre_2021_molecules(edges)
+    trials = als_trials([name for _, name in top + random_molecules])
+    top_rows, random_rows = trials_rows(top, trials), trials_rows(random_molecules, trials)
+    header = ["Rank", "Molecule", "Trials before 2021", "Trials from 2021", "NCT ids"]
+    return "\n\n".join([
+        "## 5. Objective 3: pre-2021 candidates and later ALS clinical trials",
+        f"Graph rebuilt from the articles published from {PRE_2021_YEARS[0]} to {PRE_2021_YEARS[1]} only. "
+        f"Top {TOP_N} candidates (same rule and ranking as the Candidates page) compared with {len(random_rows)} "
+        f"molecules drawn at random (seed {SEED}) among the other molecules of this graph. ALS trials searched on "
+        "ClinicalTrials.gov (condition: amyotrophic lateral sclerosis, intervention: molecule name) and split by "
+        "start date; trials without a start date are left out.",
+        f"### Top {TOP_N} candidates", table(header, top_rows),
+        "### Random molecules", table(header, random_rows),
+        share_tested_from_2021(f"Top {TOP_N}", top_rows),
+        share_tested_from_2021("Random molecules", random_rows),
+        "The NCT ids must be checked by hand: the search by name can match a trial where the molecule is only "
+        "a comparator or part of a combination.",
+    ])
+
+
 def run(force: bool) -> None:
     if VALIDATION_FILE.exists() and not force:
         raise SystemExit(f"{VALIDATION_FILE} already exists and may contain your answers: use --force to overwrite it.")
@@ -185,6 +246,7 @@ def run(force: bool) -> None:
         llm_section(results, stats, triplets),
         known_molecules_section(edges, molecule_names(keywords, edges), als_pmids),
         sample_section(triplets, {a["pmid"]: a["year"] for a in articles}),
+        objective_3_section(edges),
     ]
     VALIDATION_FILE.write_text("# Validation report\n\n" + "\n\n".join(sections) + "\n", encoding="utf-8")
     print(f"Report written to {VALIDATION_FILE}")

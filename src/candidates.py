@@ -2,9 +2,23 @@
 
 import pandas as pd
 
-from src.graph_model import ALS_BENEFICIAL_EFFECT, ALS_CORE_MECHANISMS, KNOWN_ALS_MOLECULES, best_evidence_level
+from src.graph_model import (ALS_BENEFICIAL_EFFECT, ALS_CORE_MECHANISMS, KNOWN_ALS_MOLECULES, best_evidence_level,
+                             summarize_outcome)
 
 KNOWN_ALS_IDS = set().union(*KNOWN_ALS_MOLECULES.values())
+
+
+# Rebuilds a relation from the articles published in the chosen years only
+def recompute_relation(relation: pd.Series, years: tuple[int, int]) -> pd.Series:
+    kept = [i for i, year in enumerate(relation["years"]) if year and years[0] <= int(year) <= years[1]]
+    relation = relation.copy()
+    for column in ("pmids", "evidences", "outcomes", "years", "evidence_levels"):
+        relation[column] = [relation[column][i] for i in kept]
+
+    relation["n_articles"] = len(set(relation["pmids"]))
+    relation["evidence_level"] = best_evidence_level(relation["evidence_levels"])
+    relation["outcome"] = summarize_outcome(relation["outcomes"])
+    return relation
 
 
 # The beneficial relations of each molecule, and its opposite ones on the same mechanisms

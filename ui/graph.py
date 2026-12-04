@@ -26,7 +26,7 @@ def draw_graph(edges: pd.DataFrame) -> str:
     script = GRAPH_JS_PATH.read_text().replace("__DATA__", data)
     return f"""<!doctype html>
 <html><head><meta charset="utf-8"><style>{STYLE_PATH.read_text()}</style>
-<script src="https://unpkg.com/force-graph@1"></script></head>
+<script src="https://unpkg.com/force-graph@1.52.1"></script></head>
 <body class="graph-frame"><div id="graph"></div><script>{script}</script></body></html>"""
 
 

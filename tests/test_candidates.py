@@ -2,7 +2,7 @@
 
 import pandas as pd
 
-from src.candidates import candidate_relations, summarize_candidates
+from src.candidates import candidate_relations, recompute_relation, summarize_candidates
 
 OXIDATIVE_STRESS = "MECH:oxidative_stress"
 RILUZOLE = "MESH:D019782"
@@ -56,3 +56,23 @@ def test_in_vivo_or_human_articles_rank_first():
     in_vitro["evidence_levels"] = ["in_vitro", "in_vitro"]
     candidates = find_candidates(in_vitro, make_relation("MESH:B", "inhibits", OXIDATIVE_STRESS, ["3"]))
     assert list(candidates.index) == ["MESH:B", "MESH:A"]
+
+
+def make_tested_relation() -> pd.Series:
+    return pd.Series({"pmids": ["1", "2", "3", "4"], "evidences": ["a", "b", "c", "d"],
+                      "outcomes": ["negative", "positive", "positive", "negative"], "years": [2010, 2019, 2023, None],
+                      "evidence_levels": ["human", "in_vivo", "in_vitro", "human"]})
+
+
+def test_only_articles_of_the_selected_years_are_kept():
+    relation = recompute_relation(make_tested_relation(), (2015, 2026))
+    assert (relation["pmids"], relation["n_articles"]) == (["2", "3"], 2)
+    assert (relation["evidence_level"], relation["outcome"]) == ("in_vivo", "positive")
+
+
+def test_articles_without_a_year_are_dropped():
+    assert "4" not in recompute_relation(make_tested_relation(), (2005, 2026))["pmids"]
+
+
+def test_range_without_article_gives_no_article():
+    assert recompute_relation(make_tested_relation(), (2000, 2005))["n_articles"] == 0
