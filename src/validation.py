@@ -57,13 +57,14 @@ def count_table(name: str, counts: Counter) -> str:
     return table([name, "Count"], counts.most_common())
 
 
-def pipeline_section(pubmed_run: dict, n_downloaded: int, n_mentioning_als: int, results: dict, stats: dict,
-                     triplets: list) -> str:
+def pipeline_section(pubmed_run: dict, n_downloaded: int, n_mentioning_als: int, n_pre_2021: int, results: dict,
+                     stats: dict, triplets: list) -> str:
     statuses = Counter(result["status"] for result in results.values())
     rows = [
         ["Date range", f"{pubmed_run['min_date']} to {pubmed_run['max_date']}"],
         ["Articles downloaded", n_downloaded],
         ["Downloaded articles mentioning ALS", n_mentioning_als],
+        ["Articles published before 2021", n_pre_2021],
         ["Articles annotated by PubTator", stats["articles_annotated_by_pubtator"]],
         ["Articles sent to the LLM", statuses["extracted"]],
         ["Articles skipped (no entity)", statuses["skipped"]],
@@ -213,7 +214,7 @@ def share_tested_from_2021(label: str, rows: list[list]) -> str:
             "before 2021 were tested from 2021.")
 
 
-def objective_3_section(edges: list) -> str:
+def objective_3_section(edges: list, n_pre_2021: int) -> str:
     phases = json.loads(DRUG_PHASE_FILE.read_text("utf-8"))
     top, random_molecules, n_approved = pre_2021_molecules(edges, phases)
     trials = als_trials({molecule_id: trial_search_names(name, phases[molecule_id]["pref_name"])
@@ -229,7 +230,7 @@ def objective_3_section(edges: list) -> str:
         "on ClinicalTrials.gov (condition: amyotrophic lateral sclerosis, intervention: graph name and ChEMBL "
         "preferred name, merged without duplicate NCT ids) and split by start date; trials without a start date "
         "are left out.",
-        f"Approved drugs in the pre-2021 graph: **{n_approved}**",
+        f"Articles published before 2021: **{n_pre_2021}**. Approved drugs in the pre-2021 graph: **{n_approved}**",
         f"### Top {TOP_N} candidates", table(header, top_rows),
         "### Random molecules", table(header, random_rows),
         share_tested_from_2021(f"Top {TOP_N}", top_rows),
@@ -256,13 +257,14 @@ def run(force: bool) -> None:
     triplets = [t for result in results.values() for t in result["accepted"]]
     edges = [a for a in association["associations"] if not a["negated"]]
     als_pmids = {article["pmid"] for article in articles if mentions_als(article, keywords)}
+    n_pre_2021 = sum(article["year"] is not None and article["year"] <= PRE_2021_YEARS[1] for article in articles)
 
     sections = [
-        pipeline_section(pubmed_run, len(articles), len(als_pmids), results, stats, triplets),
+        pipeline_section(pubmed_run, len(articles), len(als_pmids), n_pre_2021, results, stats, triplets),
         llm_section(results, stats, triplets),
         known_molecules_section(edges, molecule_names(keywords, edges), als_pmids),
         sample_section(triplets, {a["pmid"]: a["year"] for a in articles}),
-        objective_3_section(edges),
+        objective_3_section(edges, n_pre_2021),
     ]
     VALIDATION_FILE.write_text("# Validation report\n\n" + "\n\n".join(sections) + "\n", encoding="utf-8")
     print(f"Report written to {VALIDATION_FILE}")

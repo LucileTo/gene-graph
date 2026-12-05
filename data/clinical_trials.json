@@ -1,0 +1,644 @@
+{
+ "Sirolimus": [
+  {
+   "nct_id": "NCT03359538",
+   "start_date": "2017-09-19"
+  }
+ ],
+ "Memantine": [
+  {
+   "nct_id": "NCT01020331",
+   "start_date": "2005-06"
+  },
+  {
+   "nct_id": "NCT04302870",
+   "start_date": "2020-02-27"
+  },
+  {
+   "nct_id": "NCT02118727",
+   "start_date": "2018-11-07"
+  },
+  {
+   "nct_id": "NCT00409721",
+   "start_date": "2007-03"
+  },
+  {
+   "nct_id": "NCT00353665",
+   "start_date": "2005-07"
+  }
+ ],
+ "Minocycline": [
+  {
+   "nct_id": "NCT00047723",
+   "start_date": "2003-01"
+  },
+  {
+   "nct_id": "NCT00355576",
+   "start_date": "2006-07"
+  }
+ ],
+ "Vitamin E": [
+  {
+   "nct_id": "NCT04140136",
+   "start_date": "2019-06-17"
+  },
+  {
+   "nct_id": "NCT04244630",
+   "start_date": "2023-11-02"
+  },
+  {
+   "nct_id": "NCT00372879",
+   "start_date": "2006-12"
+  }
+ ],
+ "Deferoxamine": [],
+ "Progesterone": [],
+ "Dexamethasone": [
+  {
+   "nct_id": "NCT07539662",
+   "start_date": "2025-12-29"
+  }
+ ],
+ "Nicotine": [],
+ "rofecoxib": [],
+ "Atorvastatin": [],
+ "Pramipexole": [
+  {
+   "nct_id": "NCT01536249",
+   "start_date": "2012-03"
+  },
+  {
+   "nct_id": "NCT01424176",
+   "start_date": "2011-07"
+  },
+  {
+   "nct_id": "NCT01449578",
+   "start_date": "2011-11"
+  },
+  {
+   "nct_id": "NCT00931944",
+   "start_date": "2009-07"
+  },
+  {
+   "nct_id": "NCT00600873",
+   "start_date": "2007-08"
+  },
+  {
+   "nct_id": "NCT00140218",
+   "start_date": "2005-08"
+  },
+  {
+   "nct_id": "NCT00596115",
+   "start_date": null
+  },
+  {
+   "nct_id": "NCT00647296",
+   "start_date": "2008-04-09"
+  },
+  {
+   "nct_id": "NCT01622088",
+   "start_date": "2012-06"
+  },
+  {
+   "nct_id": "NCT01511029",
+   "start_date": "2012-01"
+  },
+  {
+   "nct_id": "NCT01424163",
+   "start_date": "2011-08"
+  },
+  {
+   "nct_id": "NCT01281189",
+   "start_date": "2011-03"
+  }
+ ],
+ "Berberine": [],
+ "temsirolimus": [
+  {
+   "nct_id": "NCT03359538",
+   "start_date": "2017-09-19"
+  }
+ ],
+ "Edaravone": [
+  {
+   "nct_id": "NCT00424463",
+   "start_date": "2007-01-31"
+  },
+  {
+   "nct_id": "NCT04176224",
+   "start_date": "2019-04-17"
+  },
+  {
+   "nct_id": "NCT00415519",
+   "start_date": "2006-12-31"
+  },
+  {
+   "nct_id": "NCT04569084",
+   "start_date": "2020-11-13"
+  },
+  {
+   "nct_id": "NCT05568615",
+   "start_date": "2022-10-26"
+  },
+  {
+   "nct_id": "NCT04097158",
+   "start_date": "2019-10-08"
+  },
+  {
+   "nct_id": "NCT00330681",
+   "start_date": "2006-05-31"
+  },
+  {
+   "nct_id": "NCT05178810",
+   "start_date": "2021-10-18"
+  },
+  {
+   "nct_id": "NCT04254913",
+   "start_date": "2020-01-24"
+  },
+  {
+   "nct_id": "NCT07138014",
+   "start_date": "2025-10-01"
+  },
+  {
+   "nct_id": "NCT04391361",
+   "start_date": "2020-11-01"
+  },
+  {
+   "nct_id": "NCT04577404",
+   "start_date": "2020-10-29"
+  },
+  {
+   "nct_id": "NCT07467746",
+   "start_date": "2026-04"
+  },
+  {
+   "nct_id": "NCT03272802",
+   "start_date": "2017-03-16"
+  },
+  {
+   "nct_id": "NCT01492686",
+   "start_date": "2011-12-31"
+  },
+  {
+   "nct_id": "NCT04259255",
+   "start_date": "2019-10-21"
+  },
+  {
+   "nct_id": "NCT05151471",
+   "start_date": "2022-01-11"
+  }
+ ],
+ "Acetylcysteine": [
+  {
+   "nct_id": "NCT04557410",
+   "start_date": "2020-09-23"
+  },
+  {
+   "nct_id": "NCT07414212",
+   "start_date": "2025-11-25"
+  }
+ ],
+ "Metformin": [
+  {
+   "nct_id": "NCT04220021",
+   "start_date": "2020-01-10"
+  }
+ ],
+ "Probucol": [],
+ "Verapamil": [],
+ "ursodoxicoltaurine": [
+  {
+   "nct_id": "NCT03488524",
+   "start_date": "2018-03-29"
+  },
+  {
+   "nct_id": "NCT04516096",
+   "start_date": "2020-11-22"
+  },
+  {
+   "nct_id": "NCT03800524",
+   "start_date": "2019-02-22"
+  },
+  {
+   "nct_id": "NCT05021536",
+   "start_date": "2021-10-28"
+  },
+  {
+   "nct_id": "NCT05619783",
+   "start_date": "2022-12-29"
+  },
+  {
+   "nct_id": "NCT04987671",
+   "start_date": "2021-08-05"
+  },
+  {
+   "nct_id": "NCT04244630",
+   "start_date": "2023-11-02"
+  },
+  {
+   "nct_id": "NCT03127514",
+   "start_date": "2017-06-22"
+  },
+  {
+   "nct_id": "NCT00877604",
+   "start_date": "2008-06"
+  },
+  {
+   "nct_id": "NCT05753852",
+   "start_date": "2021-10-25"
+  },
+  {
+   "nct_id": "NCT05286372",
+   "start_date": null
+  }
+ ],
+ "TAURURSODIOL": [
+  {
+   "nct_id": "NCT03488524",
+   "start_date": "2018-03-29"
+  },
+  {
+   "nct_id": "NCT04516096",
+   "start_date": "2020-11-22"
+  },
+  {
+   "nct_id": "NCT03800524",
+   "start_date": "2019-02-22"
+  },
+  {
+   "nct_id": "NCT05021536",
+   "start_date": "2021-10-28"
+  },
+  {
+   "nct_id": "NCT05619783",
+   "start_date": "2022-12-29"
+  },
+  {
+   "nct_id": "NCT04987671",
+   "start_date": "2021-08-05"
+  },
+  {
+   "nct_id": "NCT04244630",
+   "start_date": "2023-11-02"
+  },
+  {
+   "nct_id": "NCT03127514",
+   "start_date": "2017-06-22"
+  },
+  {
+   "nct_id": "NCT00877604",
+   "start_date": "2008-06"
+  },
+  {
+   "nct_id": "NCT05753852",
+   "start_date": "2021-10-25"
+  },
+  {
+   "nct_id": "NCT05286372",
+   "start_date": null
+  }
+ ],
+ "Etoricoxib": [],
+ "Melatonin": [
+  {
+   "nct_id": "NCT06429059",
+   "start_date": "2024-06-12"
+  }
+ ],
+ "Testosterone": [
+  {
+   "nct_id": "NCT00004771",
+   "start_date": "1992-10"
+  }
+ ],
+ "Riluzole": [
+  {
+   "nct_id": "NCT02645461",
+   "start_date": "2014-01"
+  },
+  {
+   "nct_id": "NCT00635960",
+   "start_date": "2007-03"
+  },
+  {
+   "nct_id": "NCT00403104",
+   "start_date": "2006-11"
+  },
+  {
+   "nct_id": "NCT05508074",
+   "start_date": "2022-12-02"
+  },
+  {
+   "nct_id": "NCT00694941",
+   "start_date": "2008-06"
+  },
+  {
+   "nct_id": "NCT01709149",
+   "start_date": "2012-10"
+  },
+  {
+   "nct_id": "NCT07834450",
+   "start_date": "2026-10-01"
+  },
+  {
+   "nct_id": "NCT00818389",
+   "start_date": "2009-01"
+  },
+  {
+   "nct_id": "NCT04950933",
+   "start_date": "2020-06-01"
+  },
+  {
+   "nct_id": "NCT03679975",
+   "start_date": "2018-04-04"
+  },
+  {
+   "nct_id": "NCT03457753",
+   "start_date": "2018-03-01"
+  },
+  {
+   "nct_id": "NCT00560287",
+   "start_date": "2008-01"
+  },
+  {
+   "nct_id": "NCT01020331",
+   "start_date": "2005-06"
+  },
+  {
+   "nct_id": "NCT07174492",
+   "start_date": "2026-01-01"
+  },
+  {
+   "nct_id": "NCT00542412",
+   "start_date": "2001-01"
+  },
+  {
+   "nct_id": "NCT01378676",
+   "start_date": "2011-06"
+  },
+  {
+   "nct_id": "NCT01285583",
+   "start_date": "2010-10"
+  },
+  {
+   "nct_id": "NCT06676423",
+   "start_date": "2022-11-09"
+  },
+  {
+   "nct_id": "NCT01277315",
+   "start_date": "2011-02"
+  },
+  {
+   "nct_id": "NCT04745299",
+   "start_date": "2021-02-24"
+  },
+  {
+   "nct_id": "NCT07093268",
+   "start_date": "2025-08-15"
+  },
+  {
+   "nct_id": "NCT00876772",
+   "start_date": "2011-03"
+  },
+  {
+   "nct_id": "NCT03359538",
+   "start_date": "2017-09-19"
+  },
+  {
+   "nct_id": "NCT03127267",
+   "start_date": "2021-02-02"
+  },
+  {
+   "nct_id": "NCT07138014",
+   "start_date": "2025-10-01"
+  },
+  {
+   "nct_id": "NCT02588677",
+   "start_date": "2013-04"
+  },
+  {
+   "nct_id": "NCT07414212",
+   "start_date": "2025-11-25"
+  },
+  {
+   "nct_id": "NCT03537807",
+   "start_date": null
+  },
+  {
+   "nct_id": "NCT04326283",
+   "start_date": "2020-04-02"
+  },
+  {
+   "nct_id": "NCT01486849",
+   "start_date": "2011-11"
+  },
+  {
+   "nct_id": "NCT04518540",
+   "start_date": "2020-09-01"
+  },
+  {
+   "nct_id": "NCT04454840",
+   "start_date": "2016-05-01"
+  },
+  {
+   "nct_id": "NCT07142291",
+   "start_date": "2025-11-25"
+  },
+  {
+   "nct_id": "NCT02238626",
+   "start_date": "2014-09"
+  },
+  {
+   "nct_id": "NCT04820478",
+   "start_date": "2022-04-01"
+  },
+  {
+   "nct_id": "NCT00353665",
+   "start_date": "2005-07"
+  },
+  {
+   "nct_id": "NCT00868166",
+   "start_date": "2009-04-30"
+  },
+  {
+   "nct_id": "NCT07813858",
+   "start_date": "2026-10"
+  },
+  {
+   "nct_id": "NCT03039673",
+   "start_date": "2017-06-19"
+  },
+  {
+   "nct_id": "NCT07467746",
+   "start_date": "2026-04"
+  },
+  {
+   "nct_id": "NCT03693781",
+   "start_date": "2019-04-10"
+  },
+  {
+   "nct_id": "NCT03272802",
+   "start_date": "2017-03-16"
+  },
+  {
+   "nct_id": "NCT03520517",
+   "start_date": "2018-02-02"
+  },
+  {
+   "nct_id": "NCT00690118",
+   "start_date": "2008-05"
+  },
+  {
+   "nct_id": "NCT01879241",
+   "start_date": "2013-06"
+  },
+  {
+   "nct_id": "NCT02166944",
+   "start_date": "2014-04"
+  },
+  {
+   "nct_id": "NCT00231140",
+   "start_date": "2005-12"
+  }
+ ],
+ "Caffeine": [
+  {
+   "nct_id": "NCT02655614",
+   "start_date": "2016-05-31"
+  },
+  {
+   "nct_id": "NCT05292690",
+   "start_date": "2021-03-29"
+  },
+  {
+   "nct_id": "NCT07883590",
+   "start_date": "2026-11"
+  }
+ ],
+ "Methylene Blue": [],
+ "ibudilast": [
+  {
+   "nct_id": "NCT04057898",
+   "start_date": "2020-05-28"
+  },
+  {
+   "nct_id": "NCT02238626",
+   "start_date": "2014-09"
+  },
+  {
+   "nct_id": "NCT02714036",
+   "start_date": "2016-05-06"
+  }
+ ],
+ "Celecoxib": [
+  {
+   "nct_id": "NCT05357950",
+   "start_date": "2022-05-31"
+  },
+  {
+   "nct_id": "NCT04090684",
+   "start_date": "2019-12-09"
+  },
+  {
+   "nct_id": "NCT00355576",
+   "start_date": "2006-07"
+  },
+  {
+   "nct_id": "NCT04165850",
+   "start_date": "2019-11-25"
+  }
+ ],
+ "Fluoxetine": [],
+ "Galantamine": [],
+ "Ibuprofen": [],
+ "Pioglitazone": [
+  {
+   "nct_id": "NCT00919555",
+   "start_date": "2008-06"
+  },
+  {
+   "nct_id": "NCT00690118",
+   "start_date": "2008-05"
+  }
+ ],
+ "plerixafor": [],
+ "Cysteine": [
+  {
+   "nct_id": "NCT04557410",
+   "start_date": "2020-09-23"
+  },
+  {
+   "nct_id": "NCT04244630",
+   "start_date": "2023-11-02"
+  },
+  {
+   "nct_id": "NCT07414212",
+   "start_date": "2025-11-25"
+  }
+ ],
+ "Carbidopa": [
+  {
+   "nct_id": "NCT03929068",
+   "start_date": "2019-05-13"
+  }
+ ],
+ "Auranofin": [],
+ "Zolpidem": [],
+ "Olive Oil": [
+  {
+   "nct_id": "NCT07625605",
+   "start_date": "2023-11-20"
+  },
+  {
+   "nct_id": "NCT07178067",
+   "start_date": "2022-07-21"
+  }
+ ],
+ "Bupropion": [],
+ "Sitagliptin Phosphate": [],
+ "Piracetam": [],
+ "abacavir": [
+  {
+   "nct_id": "NCT06658977",
+   "start_date": "2024-11-15"
+  },
+  {
+   "nct_id": "NCT05193994",
+   "start_date": "2022-02-24"
+  },
+  {
+   "nct_id": "NCT02868580",
+   "start_date": "2016-10"
+  }
+ ],
+ "montelukast": [],
+ "Rituximab": [],
+ "Ascorbic Acid": [],
+ "Betaine": [],
+ "Vitamin D": [
+  {
+   "nct_id": "NCT01823380",
+   "start_date": "2012-09"
+  },
+  {
+   "nct_id": "NCT02893605",
+   "start_date": "2014-03"
+  }
+ ],
+ "ERGOCALCIFEROL": [],
+ "Sodium Benzoate": [],
+ "Allopurinol": [],
+ "Phenacetin": [],
+ "Aspirin": [],
+ "Spironolactone": [],
+ "Dantrolene": [],
+ "vinpocetine": [],
+ "Alitretinoin": [],
+ "Ketoprofen": [],
+ "Apomorphine": [],
+ "Panobinostat": [],
+ "beta Carotene": [],
+ "Rivastigmine": [],
+ "Rosiglitazone": []
+}

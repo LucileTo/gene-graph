@@ -1,7 +1,37 @@
 {
- "query": "((\"Autophagy\"[MeSH] OR autophag*[tiab] OR \"Oxidative Stress\"[MeSH] OR \"oxidative stress\"[tiab] OR excitotoxic*[tiab] OR neuroinflammat*[tiab] OR \"Axonal Transport\"[MeSH] OR \"axonal transport\"[tiab] OR \"TDP-43\"[tiab] OR TARDBP[tiab]) AND (inhibitor*[tiab] OR activator*[tiab] OR inducer*[tiab] OR agonist*[tiab] OR \"drug therapy\"[Subheading] OR \"Drug Therapy\"[MeSH]) AND (\"Neurodegenerative Diseases\"[MeSH] OR neurodegenerat*[tiab])) NOT \"Amyotrophic Lateral Sclerosis\"[Majr] NOT review[pt] AND hasabstract",
  "min_date": "2005",
  "max_date": "2026",
- "total_count": 14888,
- "run_date": "2026-12-03"
+ "run_date": "2026-12-05",
+ "queries": {
+  "MECH:autophagy": {
+   "query": "((\"Autophagy\"[MeSH] OR autophag*[tiab]) AND (inhibitor*[tiab] OR activator*[tiab] OR inducer*[tiab] OR agonist*[tiab] OR \"drug therapy\"[Subheading] OR \"Drug Therapy\"[MeSH]) AND (\"Neurodegenerative Diseases\"[MeSH] OR neurodegenerat*[tiab])) NOT \"Amyotrophic Lateral Sclerosis\"[Majr] NOT review[pt] AND hasabstract",
+   "total_count": 2414,
+   "kept": 500
+  },
+  "MECH:oxidative_stress": {
+   "query": "((\"Oxidative Stress\"[MeSH] OR \"oxidative stress\"[tiab]) AND (inhibitor*[tiab] OR activator*[tiab] OR inducer*[tiab] OR agonist*[tiab] OR \"drug therapy\"[Subheading] OR \"Drug Therapy\"[MeSH]) AND (\"Neurodegenerative Diseases\"[MeSH] OR neurodegenerat*[tiab])) NOT \"Amyotrophic Lateral Sclerosis\"[Majr] NOT review[pt] AND hasabstract",
+   "total_count": 7448,
+   "kept": 500
+  },
+  "MECH:excitotoxicity": {
+   "query": "((excitotoxic*[tiab]) AND (inhibitor*[tiab] OR activator*[tiab] OR inducer*[tiab] OR agonist*[tiab] OR \"drug therapy\"[Subheading] OR \"Drug Therapy\"[MeSH]) AND (\"Neurodegenerative Diseases\"[MeSH] OR neurodegenerat*[tiab])) NOT \"Amyotrophic Lateral Sclerosis\"[Majr] NOT review[pt] AND hasabstract",
+   "total_count": 978,
+   "kept": 500
+  },
+  "MECH:neuroinflammation": {
+   "query": "((neuroinflammat*[tiab]) AND (inhibitor*[tiab] OR activator*[tiab] OR inducer*[tiab] OR agonist*[tiab] OR \"drug therapy\"[Subheading] OR \"Drug Therapy\"[MeSH]) AND (\"Neurodegenerative Diseases\"[MeSH] OR neurodegenerat*[tiab])) NOT \"Amyotrophic Lateral Sclerosis\"[Majr] NOT review[pt] AND hasabstract",
+   "total_count": 6453,
+   "kept": 500
+  },
+  "MECH:axonal_transport": {
+   "query": "((\"Axonal Transport\"[MeSH] OR \"axonal transport\"[tiab]) AND (inhibitor*[tiab] OR activator*[tiab] OR inducer*[tiab] OR agonist*[tiab] OR \"drug therapy\"[Subheading] OR \"Drug Therapy\"[MeSH]) AND (\"Neurodegenerative Diseases\"[MeSH] OR neurodegenerat*[tiab])) NOT \"Amyotrophic Lateral Sclerosis\"[Majr] NOT review[pt] AND hasabstract",
+   "total_count": 133,
+   "kept": 133
+  },
+  "MECH:tdp43_proteinopathy": {
+   "query": "((\"TDP-43 Proteinopathies\"[MeSH] OR \"TDP-43\"[tiab] OR TARDBP[tiab]) AND (inhibitor*[tiab] OR activator*[tiab] OR inducer*[tiab] OR agonist*[tiab] OR \"drug therapy\"[Subheading] OR \"Drug Therapy\"[MeSH]) AND (\"Neurodegenerative Diseases\"[MeSH] OR neurodegenerat*[tiab])) NOT \"Amyotrophic Lateral Sclerosis\"[Majr] NOT review[pt] AND hasabstract",
+   "total_count": 606,
+   "kept": 500
+  }
+ }
 }

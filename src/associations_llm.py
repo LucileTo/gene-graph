@@ -176,7 +176,7 @@ class LLMClient:
         self.model = os.getenv("LLM_MODEL", "").strip()
         # max_retries=0: we handle retries ourselves to log them clearly
         self.client = openai.OpenAI(base_url=os.getenv("LLM_BASE_URL", "").strip(),
-                                    api_key=os.getenv("LLM_API_KEY", "").strip(),
+                                    api_key=os.getenv("open_router_api_key", "").strip(),
                                     max_retries=0, timeout=120)
         logger.info("LLM model: %s", self.model)
 
@@ -388,8 +388,8 @@ def run(limit: int | None = None, force: bool = False) -> None:
     todo = [a["pmid"] for a in articles if a["pmid"] in keywords
             and results.get(a["pmid"], {}).get("status") not in ("extracted", "skipped")]
     logger.info("%d articles to process (prompt version %s).", len(todo), PROMPT_VERSION)
-    if todo and not os.getenv("LLM_API_KEY", "").strip():
-        logger.warning("LLM_API_KEY is empty in .env: extraction skipped.")
+    if todo and not os.getenv("open_router_api_key", "").strip():
+        logger.warning("open_router_api_key is empty in .env: extraction skipped.")
         todo = []
     client = LLMClient() if todo else None
 
@@ -416,6 +416,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)-7s | %(message)s",
                         datefmt="%H:%M:%S")
-    for noisy in ("httpx", "urllib3"):
+    for noisy in ("httpx", "httpx2", "urllib3"):
         logging.getLogger(noisy).setLevel(logging.WARNING)
     run(limit=args.limit, force=args.force)

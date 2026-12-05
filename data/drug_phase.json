@@ -1,0 +1,4342 @@
+{
+ "MESH:D014199": {
+  "chembl_id": "CHEMBL1236395",
+  "max_phase": 3.0,
+  "pref_name": "TREHALOSE"
+ },
+ "MESH:D008553": {
+  "chembl_id": "CHEMBL1159652",
+  "max_phase": null,
+  "pref_name": "MELIBIOSE"
+ },
+ "MESH:D007792": {
+  "chembl_id": "CHEMBL296306",
+  "max_phase": 4.0,
+  "pref_name": "LACTULOSE"
+ },
+ "MESH:D002211": {
+  "chembl_id": "CHEMBL294199",
+  "max_phase": 4.0,
+  "pref_name": "CAPSAICIN"
+ },
+ "MESH:D015766": {
+  "chembl_id": "CHEMBL1483",
+  "max_phase": 4.0,
+  "pref_name": "ALBENDAZOLE"
+ },
+ "MESH:D008687": {
+  "chembl_id": "CHEMBL1431",
+  "max_phase": 4.0,
+  "pref_name": "METFORMIN"
+ },
+ "MESH:D003474": {
+  "chembl_id": "CHEMBL140",
+  "max_phase": 3.0,
+  "pref_name": "CURCUMIN"
+ },
+ "MESH:D020123": {
+  "chembl_id": "CHEMBL413",
+  "max_phase": 4.0,
+  "pref_name": "SIROLIMUS"
+ },
+ "MESH:D001599": {
+  "chembl_id": "CHEMBL295124",
+  "max_phase": 4.0,
+  "pref_name": "BERBERINE"
+ },
+ "MESH:C529054": {
+  "chembl_id": "CHEMBL429910",
+  "max_phase": 4.0,
+  "pref_name": "DAPAGLIFLOZIN"
+ },
+ "MESH:C025763": {
+  "chembl_id": "CHEMBL486400",
+  "max_phase": null,
+  "pref_name": "HEDERAGENIN"
+ },
+ "MESH:D015736": {
+  "chembl_id": "CHEMBL1480",
+  "max_phase": 4.0,
+  "pref_name": "FELODIPINE"
+ },
+ "MESH:C012195": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C413985": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C006552": {
+  "chembl_id": "CHEMBL150",
+  "max_phase": 1.0,
+  "pref_name": "KAEMPFEROL"
+ },
+ "MESH:C038044": {
+  "chembl_id": "CHEMBL485818",
+  "max_phase": null,
+  "pref_name": "BAICALIN"
+ },
+ "MESH:C431126": {
+  "chembl_id": "CHEMBL473518",
+  "max_phase": null,
+  "pref_name": "RHAPONTIGENIN"
+ },
+ "MESH:D008094": {
+  "chembl_id": "CHEMBL1201333",
+  "max_phase": 3.0,
+  "pref_name": "LITHIUM"
+ },
+ "MESH:C098738": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D008063": {
+  "chembl_id": "CHEMBL33864",
+  "max_phase": 3.0,
+  "pref_name": "LIPOIC ACID, ALPHA"
+ },
+ "MESH:D001622": {
+  "chembl_id": "CHEMBL95889",
+  "max_phase": 4.0,
+  "pref_name": "BETAINE"
+ },
+ "MESH:D013395": {
+  "chembl_id": "CHEMBL253582",
+  "max_phase": 3.0,
+  "pref_name": "SUCROSE"
+ },
+ "MESH:D013654": {
+  "chembl_id": "CHEMBL239243",
+  "max_phase": 3.0,
+  "pref_name": "TAURINE"
+ },
+ "MESH:D014268": {
+  "chembl_id": "CHEMBL422",
+  "max_phase": 4.0,
+  "pref_name": "TRIFLUOPERAZINE"
+ },
+ "MESH:C410732": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D009844": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000068876": {
+  "chembl_id": "CHEMBL544665",
+  "max_phase": 4.0,
+  "pref_name": "FINGOLIMOD HYDROCHLORIDE"
+ },
+ "MESH:D012643": {
+  "chembl_id": "CHEMBL6068503",
+  "max_phase": 3.0,
+  "pref_name": "SELENIUM"
+ },
+ "MESH:D000077185": {
+  "chembl_id": "CHEMBL165",
+  "max_phase": 3.0,
+  "pref_name": "RESVERATROL"
+ },
+ "MESH:D014635": {
+  "chembl_id": "CHEMBL109",
+  "max_phase": 4.0,
+  "pref_name": "VALPROIC ACID"
+ },
+ "MESH:D002185": {
+  "chembl_id": "CHEMBL190461",
+  "max_phase": 4.0,
+  "pref_name": "CANNABIDIOL"
+ },
+ "MESH:C040929": {
+  "chembl_id": "CHEMBL290814",
+  "max_phase": null,
+  "pref_name": "BAFILOMYCIN A1"
+ },
+ "MESH:D013655": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000077191": {
+  "chembl_id": "CHEMBL428496",
+  "max_phase": null,
+  "pref_name": "WORTMANNIN"
+ },
+ "MESH:D003561": {
+  "chembl_id": "CHEMBL803",
+  "max_phase": 4.0,
+  "pref_name": "CYTARABINE"
+ },
+ "MESH:C010471": {
+  "chembl_id": "CHEMBL272621",
+  "max_phase": 1.0,
+  "pref_name": "HYODEOXYCHOLIC_ACID"
+ },
+ "MESH:D012256": {
+  "chembl_id": "CHEMBL1534",
+  "max_phase": 4.0,
+  "pref_name": "RIBOFLAVIN"
+ },
+ "MESH:D000077550": {
+  "chembl_id": "CHEMBL471737",
+  "max_phase": 4.0,
+  "pref_name": "IVABRADINE"
+ },
+ "MESH:C498826": {
+  "chembl_id": "CHEMBL255863",
+  "max_phase": 4.0,
+  "pref_name": "NILOTINIB"
+ },
+ "MESH:C000592878": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C102326": {
+  "chembl_id": "CHEMBL455056",
+  "max_phase": null,
+  "pref_name": "CUCURBITACIN E"
+ },
+ "MESH:C005498": {
+  "chembl_id": "CHEMBL180920",
+  "max_phase": null,
+  "pref_name": "MAGNOLOL"
+ },
+ "MESH:C530382": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D020148": {
+  "chembl_id": "CHEMBL14227",
+  "max_phase": 2.0,
+  "pref_name": "BUTYRIC ACID"
+ },
+ "MESH:C475234": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C026105": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D005702": {
+  "chembl_id": "CHEMBL659",
+  "max_phase": 4.0,
+  "pref_name": "GALANTAMINE"
+ },
+ "MESH:D018021": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D015283": {
+  "chembl_id": "CHEMBL549",
+  "max_phase": 4.0,
+  "pref_name": "CITALOPRAM"
+ },
+ "MESH:C012589": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C028178": {
+  "chembl_id": "CHEMBL447686",
+  "max_phase": 2.0,
+  "pref_name": "GOSSYPOL ACETIC ACID"
+ },
+ "MESH:C056599": {
+  "chembl_id": "CHEMBL553204",
+  "max_phase": 3.0,
+  "pref_name": "ICARIIN"
+ },
+ "MESH:C035054": {
+  "chembl_id": "CHEMBL501637",
+  "max_phase": null,
+  "pref_name": "GINSENOSIDE RG1"
+ },
+ "MESH:D005484": {
+  "chembl_id": "CHEMBL46516",
+  "max_phase": 4.0,
+  "pref_name": "FLUSPIRILENE"
+ },
+ "MESH:D009529": {
+  "chembl_id": "CHEMBL1484",
+  "max_phase": 4.0,
+  "pref_name": "NICARDIPINE"
+ },
+ "MESH:D014700": {
+  "chembl_id": "CHEMBL6966",
+  "max_phase": 4.0,
+  "pref_name": "VERAPAMIL"
+ },
+ "MESH:D000077487": {
+  "chembl_id": "CHEMBL301265",
+  "max_phase": 4.0,
+  "pref_name": "PRAMIPEXOLE"
+ },
+ "MESH:C500528": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D002974": {
+  "chembl_id": "CHEMBL1626",
+  "max_phase": 4.0,
+  "pref_name": "CLEMASTINE"
+ },
+ "MESH:D007501": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C015330": {
+  "chembl_id": "CHEMBL400092",
+  "max_phase": null,
+  "pref_name": "LYCORINE"
+ },
+ "MESH:D003907": {
+  "chembl_id": "CHEMBL384467",
+  "max_phase": 4.0,
+  "pref_name": "DEXAMETHASONE"
+ },
+ "MESH:D011241": {
+  "chembl_id": "CHEMBL635",
+  "max_phase": 4.0,
+  "pref_name": "PREDNISONE"
+ },
+ "MESH:C010119": {
+  "chembl_id": "CHEMBL589390",
+  "max_phase": 3.0,
+  "pref_name": "LATREPIRDINE"
+ },
+ "MESH:C015423": {
+  "chembl_id": "CHEMBL4303209",
+  "max_phase": 3.0,
+  "pref_name": "PAEONIFLORIN"
+ },
+ "MESH:D002738": {
+  "chembl_id": "CHEMBL76",
+  "max_phase": 4.0,
+  "pref_name": "CHLOROQUINE"
+ },
+ "MESH:C515005": {
+  "chembl_id": "CHEMBL602899",
+  "max_phase": null,
+  "pref_name": "GANODERIC ACID A"
+ },
+ "MESH:D019833": {
+  "chembl_id": "CHEMBL44",
+  "max_phase": 2.0,
+  "pref_name": "GENISTEIN"
+ },
+ "MESH:D001623": {
+  "chembl_id": "CHEMBL632",
+  "max_phase": 4.0,
+  "pref_name": "BETAMETHASONE"
+ },
+ "MESH:D000077769": {
+  "chembl_id": "CHEMBL289480",
+  "max_phase": 4.0,
+  "pref_name": "RILMENIDINE"
+ },
+ "MESH:C550733": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D007659": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C577756": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C112485": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D002996": {
+  "chembl_id": "CHEMBL2355051",
+  "max_phase": 4.0,
+  "pref_name": "CLOMIPHENE"
+ },
+ "MESH:C076944": {
+  "chembl_id": "CHEMBL541265",
+  "max_phase": null,
+  "pref_name": "SALVIANOLIC ACID B"
+ },
+ "MESH:C471992": {
+  "chembl_id": "CHEMBL288441",
+  "max_phase": 4.0,
+  "pref_name": "BOSUTINIB"
+ },
+ "MESH:C021053": {
+  "chembl_id": "CHEMBL323197",
+  "max_phase": null,
+  "pref_name": "MANGOSTIN"
+ },
+ "MESH:C000597233": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D002220": {
+  "chembl_id": "CHEMBL108",
+  "max_phase": 4.0,
+  "pref_name": "CARBAMAZEPINE"
+ },
+ "MESH:C093642": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000597426": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D014527": {
+  "chembl_id": "CHEMBL792",
+  "max_phase": 2.0,
+  "pref_name": "URIC ACID"
+ },
+ "MESH:C026423": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000639": {
+  "chembl_id": "CHEMBL629",
+  "max_phase": 4.0,
+  "pref_name": "AMITRIPTYLINE"
+ },
+ "MESH:C515630": {
+  "chembl_id": "CHEMBL207881",
+  "max_phase": null,
+  "pref_name": "GW9508"
+ },
+ "MESH:C500894": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000630231": {
+  "chembl_id": "CHEMBL3639728",
+  "max_phase": 1.0,
+  "pref_name": "PLX-5622"
+ },
+ "MESH:D000551": {
+  "chembl_id": "CHEMBL153479",
+  "max_phase": 3.0,
+  "pref_name": "AMBROXOL"
+ },
+ "MESH:D004958": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C007836": {
+  "chembl_id": "CHEMBL25719",
+  "max_phase": null,
+  "pref_name": "GERANIOL"
+ },
+ "MESH:C477042": {
+  "chembl_id": "CHEMBL465161",
+  "max_phase": null,
+  "pref_name": "GINKGOLIDE A"
+ },
+ "MESH:C052064": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D003676": {
+  "chembl_id": "CHEMBL556",
+  "max_phase": 4.0,
+  "pref_name": "DEFEROXAMINE"
+ },
+ "MESH:D009538": {
+  "chembl_id": "CHEMBL3",
+  "max_phase": 4.0,
+  "pref_name": "NICOTINE"
+ },
+ "MESH:C000589451": {
+  "chembl_id": "CHEMBL1773261",
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C571360": {
+  "chembl_id": "CHEMBL1738699",
+  "max_phase": 3.0,
+  "pref_name": "N6022"
+ },
+ "MESH:C000605791": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C008922": {
+  "chembl_id": "CHEMBL43185",
+  "max_phase": 2.0,
+  "pref_name": "PIPERINE"
+ },
+ "MESH:C111599": {
+  "chembl_id": "CHEMBL431770",
+  "max_phase": 4.0,
+  "pref_name": "ISTRADEFYLLINE"
+ },
+ "MESH:C023717": {
+  "chembl_id": "CHEMBL243664",
+  "max_phase": null,
+  "pref_name": "ACACETIN"
+ },
+ "MESH:C027870": {
+  "chembl_id": "CHEMBL504323",
+  "max_phase": null,
+  "pref_name": "BERBAMINE"
+ },
+ "MESH:C024989": {
+  "chembl_id": "CHEMBL454801",
+  "max_phase": 3.0,
+  "pref_name": "UBIDECARENONE"
+ },
+ "MESH:C531198": {
+  "chembl_id": "CHEMBL1879463",
+  "max_phase": 3.0,
+  "pref_name": "DACTOLISIB"
+ },
+ "MESH:C052075": {
+  "chembl_id": "CHEMBL260374",
+  "max_phase": null,
+  "pref_name": "THIOPERAMIDE"
+ },
+ "MESH:C003466": {
+  "chembl_id": "CHEMBL1672002",
+  "max_phase": 2.0,
+  "pref_name": "THYMOQUINONE"
+ },
+ "MESH:C009271": {
+  "chembl_id": "CHEMBL248095",
+  "max_phase": 3.0,
+  "pref_name": "SINOMENINE"
+ },
+ "MESH:D011794": {
+  "chembl_id": "CHEMBL50",
+  "max_phase": 3.0,
+  "pref_name": "QUERCETIN"
+ },
+ "MESH:D002392": {
+  "chembl_id": "CHEMBL311498",
+  "max_phase": 4.0,
+  "pref_name": "CIANIDANOL"
+ },
+ "MESH:C000589490": {
+  "chembl_id": "CHEMBL4303525",
+  "max_phase": 4.0,
+  "pref_name": "OMAVELOXOLONE"
+ },
+ "MESH:C532370": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D020155": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D008550": {
+  "chembl_id": "CHEMBL45",
+  "max_phase": 4.0,
+  "pref_name": "MELATONIN"
+ },
+ "MESH:C011105": {
+  "chembl_id": "CHEMBL253688",
+  "max_phase": null,
+  "pref_name": "SCHIZANDRIN"
+ },
+ "MESH:C050302": {
+  "chembl_id": "CHEMBL446299",
+  "max_phase": null,
+  "pref_name": "NOOTKATONE"
+ },
+ "MESH:C469689": {
+  "chembl_id": "CHEMBL247484",
+  "max_phase": null,
+  "pref_name": "TRICETIN"
+ },
+ "MESH:C400149": {
+  "chembl_id": "CHEMBL2108955",
+  "max_phase": 3.0,
+  "pref_name": "EDRECOLOMAB"
+ },
+ "MESH:D004281": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D017275": {
+  "chembl_id": "CHEMBL1648",
+  "max_phase": 4.0,
+  "pref_name": "ISRADIPINE"
+ },
+ "MESH:C000718016": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D011433": {
+  "chembl_id": "CHEMBL27",
+  "max_phase": 4.0,
+  "pref_name": "PROPRANOLOL"
+ },
+ "MESH:D008751": {
+  "chembl_id": "CHEMBL550495",
+  "max_phase": 4.0,
+  "pref_name": "METHYLENE BLUE"
+ },
+ "MESH:C561454": {
+  "chembl_id": "CHEMBL1236962",
+  "max_phase": 2.0,
+  "pref_name": "OMIPALISIB"
+ },
+ "MESH:C071578": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000077213": {
+  "chembl_id": "CHEMBL741",
+  "max_phase": 4.0,
+  "pref_name": "LAMOTRIGINE"
+ },
+ "MESH:C045345": {
+  "chembl_id": "CHEMBL274739",
+  "max_phase": null,
+  "pref_name": "GASTRODIN"
+ },
+ "MESH:D016589": {
+  "chembl_id": "CHEMBL296419",
+  "max_phase": 4.0,
+  "pref_name": "ASTEMIZOLE"
+ },
+ "MESH:D008914": {
+  "chembl_id": "CHEMBL802",
+  "max_phase": 4.0,
+  "pref_name": "MINOXIDIL"
+ },
+ "MESH:D003000": {
+  "chembl_id": "CHEMBL134",
+  "max_phase": 4.0,
+  "pref_name": "CLONIDINE"
+ },
+ "MESH:C004446": {
+  "chembl_id": "CHEMBL1789965",
+  "max_phase": null,
+  "pref_name": "ASIATICOSIDE"
+ },
+ "MESH:C040048": {
+  "chembl_id": "CHEMBL145",
+  "max_phase": 3.0,
+  "pref_name": "CAFFEIC ACID"
+ },
+ "MESH:C404221": {
+  "chembl_id": "CHEMBL448874",
+  "max_phase": null,
+  "pref_name": "EUXANTHONE"
+ },
+ "MESH:C018945": {
+  "chembl_id": "CHEMBL1454946",
+  "max_phase": 2.0,
+  "pref_name": "FLUBENDAZOLE"
+ },
+ "MESH:D000068759": {
+  "chembl_id": "CHEMBL3989798",
+  "max_phase": 4.0,
+  "pref_name": "FORMOTEROL FUMARATE"
+ },
+ "MESH:C098657": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000588664": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D015032": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000069438": {
+  "chembl_id": "CHEMBL1138",
+  "max_phase": 4.0,
+  "pref_name": "EZETIMIBE"
+ },
+ "MESH:C515074": {
+  "chembl_id": "CHEMBL2103839",
+  "max_phase": 3.0,
+  "pref_name": "RIDAFOROLIMUS"
+ },
+ "MESH:C000630873": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C036380": {
+  "chembl_id": "CHEMBL455098",
+  "max_phase": null,
+  "pref_name": "beta-AMYRIN"
+ },
+ "MESH:C498513": {
+  "chembl_id": "CHEMBL177611",
+  "max_phase": null,
+  "pref_name": "PNU-282987"
+ },
+ "MESH:C477642": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C073710": {
+  "chembl_id": "CHEMBL133266",
+  "max_phase": null,
+  "pref_name": "BILOBALIDE"
+ },
+ "MESH:D005419": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C005466": {
+  "chembl_id": "CHEMBL169",
+  "max_phase": 2.0,
+  "pref_name": "URSOLIC ACID"
+ },
+ "MESH:D009537": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C050414": {
+  "chembl_id": "CHEMBL301982",
+  "max_phase": null,
+  "pref_name": "CELASTROL"
+ },
+ "MESH:D004298": {
+  "chembl_id": "CHEMBL59",
+  "max_phase": 4.0,
+  "pref_name": "DOPAMINE"
+ },
+ "MESH:C071656": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C522201": {
+  "chembl_id": "CHEMBL4297526",
+  "max_phase": 4.0,
+  "pref_name": "REMIMAZOLAM"
+ },
+ "MESH:C021591": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C009091": {
+  "chembl_id": "CHEMBL37537",
+  "max_phase": null,
+  "pref_name": "PROTOCATECHUIC ACID"
+ },
+ "MESH:D002518": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C030419": {
+  "chembl_id": "CHEMBL186141",
+  "max_phase": 3.0,
+  "pref_name": "ANDROGRAPHOLIDE"
+ },
+ "MESH:C032731": {
+  "chembl_id": "CHEMBL487417",
+  "max_phase": null,
+  "pref_name": "VITEXIN"
+ },
+ "MESH:C049772": {
+  "chembl_id": "CHEMBL465360",
+  "max_phase": null,
+  "pref_name": "ISOVITEXIN"
+ },
+ "MESH:C049347": {
+  "chembl_id": "CHEMBL38380",
+  "max_phase": 3.0,
+  "pref_name": "FASUDIL"
+ },
+ "MESH:C058229": {
+  "chembl_id": "CHEMBL142652",
+  "max_phase": 2.0,
+  "pref_name": "PICEID"
+ },
+ "MESH:C000631240": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C017616": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000628730": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C401859": {
+  "chembl_id": "CHEMBL1201182",
+  "max_phase": 4.0,
+  "pref_name": "TEMSIROLIMUS"
+ },
+ "MESH:D012431": {
+  "chembl_id": "CHEMBL226335",
+  "max_phase": 3.0,
+  "pref_name": "RUTIN"
+ },
+ "MESH:D019821": {
+  "chembl_id": "CHEMBL1064",
+  "max_phase": 4.0,
+  "pref_name": "SIMVASTATIN"
+ },
+ "MESH:C001899": {
+  "chembl_id": "CHEMBL463763",
+  "max_phase": 3.0,
+  "pref_name": "TRIPTOLIDE"
+ },
+ "MESH:D010693": {
+  "chembl_id": "CHEMBL45068",
+  "max_phase": null,
+  "pref_name": "PHLORETIN"
+ },
+ "MESH:C571109": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C001579": {
+  "chembl_id": "CHEMBL233930",
+  "max_phase": null,
+  "pref_name": "ASTRAGALIN"
+ },
+ "MESH:D000108": {
+  "chembl_id": "CHEMBL1697733",
+  "max_phase": 3.0,
+  "pref_name": "ACETYLCARNITINE"
+ },
+ "MESH:D018698": {
+  "chembl_id": "CHEMBL575060",
+  "max_phase": 3.0,
+  "pref_name": "GLUTAMIC ACID"
+ },
+ "MESH:D007288": {
+  "chembl_id": "CHEMBL1556",
+  "max_phase": 3.0,
+  "pref_name": "INOSINE"
+ },
+ "MESH:C578491": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C009172": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C031655": {
+  "chembl_id": "CHEMBL272427",
+  "max_phase": 4.0,
+  "pref_name": "TAURURSODIOL"
+ },
+ "MESH:C553183": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C038780": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C570240": {
+  "chembl_id": "CHEMBL2107830",
+  "max_phase": 4.0,
+  "pref_name": "EMPAGLIFLOZIN"
+ },
+ "MESH:C031389": {
+  "chembl_id": "CHEMBL24147",
+  "max_phase": -1.0,
+  "pref_name": "RESORCINOL"
+ },
+ "MESH:C009479": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000109": {
+  "chembl_id": "CHEMBL667",
+  "max_phase": 4.0,
+  "pref_name": "ACETYLCHOLINE"
+ },
+ "MESH:D019259": {
+  "chembl_id": "CHEMBL141",
+  "max_phase": 4.0,
+  "pref_name": "LAMIVUDINE"
+ },
+ "MESH:C575077": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D002110": {
+  "chembl_id": "CHEMBL113",
+  "max_phase": 4.0,
+  "pref_name": "CAFFEINE"
+ },
+ "MESH:C553921": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D002726": {
+  "chembl_id": "CHEMBL284616",
+  "max_phase": 2.0,
+  "pref_name": "CHLOROGENIC ACID"
+ },
+ "MESH:C077956": {
+  "chembl_id": "CHEMBL461910",
+  "max_phase": null,
+  "pref_name": "ASPERULOSIDE"
+ },
+ "MESH:C432744": {
+  "chembl_id": "CHEMBL389958",
+  "max_phase": null,
+  "pref_name": "ASPERULOSIDIC ACID"
+ },
+ "MESH:D000069503": {
+  "chembl_id": "CHEMBL1615374",
+  "max_phase": 4.0,
+  "pref_name": "VILAZODONE HYDROCHLORIDE"
+ },
+ "MESH:C057222": {
+  "chembl_id": "CHEMBL455560",
+  "max_phase": null,
+  "pref_name": "NEFERINE"
+ },
+ "MESH:D000432": {
+  "chembl_id": "CHEMBL14688",
+  "max_phase": -1.0,
+  "pref_name": "METHYL ALCOHOL"
+ },
+ "MESH:C008661": {
+  "chembl_id": "CHEMBL76447",
+  "max_phase": null,
+  "pref_name": "NOBILETIN"
+ },
+ "MESH:C025946": {
+  "chembl_id": "CHEMBL292268",
+  "max_phase": null,
+  "pref_name": "3-METHYLADENINE"
+ },
+ "MESH:D004642": {
+  "chembl_id": "CHEMBL289277",
+  "max_phase": null,
+  "pref_name": "EMODIN"
+ },
+ "MESH:C000612165": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D048271": {
+  "chembl_id": "CHEMBL2108133",
+  "max_phase": 3.0,
+  "pref_name": "POLIGLUSAM"
+ },
+ "MESH:D003565": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C099167": {
+  "chembl_id": "CHEMBL506768",
+  "max_phase": null,
+  "pref_name": "CONOPHYLLINE"
+ },
+ "MESH:D000069470": {
+  "chembl_id": "CHEMBL1201066",
+  "max_phase": 4.0,
+  "pref_name": "VENLAFAXINE HYDROCHLORIDE"
+ },
+ "MESH:C033342": {
+  "chembl_id": "CHEMBL469537",
+  "max_phase": null,
+  "pref_name": "PERILLALDEHYDE"
+ },
+ "MESH:C432165": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D003994": {
+  "chembl_id": "CHEMBL485980",
+  "max_phase": 2.0,
+  "pref_name": "BUCLADESINE"
+ },
+ "MESH:C011164": {
+  "chembl_id": "CHEMBL63354",
+  "max_phase": null,
+  "pref_name": "AMENTOFLAVONE"
+ },
+ "MESH:C001546": {
+  "chembl_id": "CHEMBL517449",
+  "max_phase": null,
+  "pref_name": "LIMONIN"
+ },
+ "MESH:C017160": {
+  "chembl_id": "CHEMBL373204",
+  "max_phase": -1.0,
+  "pref_name": "ALPHA-CYPERMETHRIN"
+ },
+ "MESH:C001449": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C004999": {
+  "chembl_id": "CHEMBL32749",
+  "max_phase": -1.0,
+  "pref_name": "FERULATE"
+ },
+ "MESH:C025451": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C032854": {
+  "chembl_id": "CHEMBL191881",
+  "max_phase": null,
+  "pref_name": "LEUPEPTIN"
+ },
+ "MESH:C016766": {
+  "chembl_id": "CHEMBL48802",
+  "max_phase": 3.0,
+  "pref_name": "SULFORAPHANE"
+ },
+ "MESH:D000077261": {
+  "chembl_id": "CHEMBL723",
+  "max_phase": 4.0,
+  "pref_name": "CARVEDILOL"
+ },
+ "MESH:C000633774": {
+  "chembl_id": "CHEMBL4594433",
+  "max_phase": 1.0,
+  "pref_name": "ML-246"
+ },
+ "MESH:D020280": {
+  "chembl_id": "CHEMBL809",
+  "max_phase": 4.0,
+  "pref_name": "SERTRALINE"
+ },
+ "MESH:D000078308": {
+  "chembl_id": "CHEMBL1027",
+  "max_phase": 4.0,
+  "pref_name": "TIAGABINE"
+ },
+ "MESH:C034438": {
+  "chembl_id": "CHEMBL511099",
+  "max_phase": 3.0,
+  "pref_name": "BICIFADINE"
+ },
+ "MESH:D059808": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C049864": {
+  "chembl_id": "CHEMBL510095",
+  "max_phase": 0.5,
+  "pref_name": "GINSENOSIDE RE"
+ },
+ "MESH:C004456": {
+  "chembl_id": "CHEMBL373872",
+  "max_phase": null,
+  "pref_name": "BEAUVERICIN"
+ },
+ "MESH:C585161": {
+  "chembl_id": "CHEMBL3545185",
+  "max_phase": 4.0,
+  "pref_name": "SELINEXOR"
+ },
+ "MESH:D000068338": {
+  "chembl_id": "CHEMBL1908360",
+  "max_phase": 4.0,
+  "pref_name": "EVEROLIMUS"
+ },
+ "MESH:C057620": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D008559": {
+  "chembl_id": "CHEMBL807",
+  "max_phase": 4.0,
+  "pref_name": "MEMANTINE"
+ },
+ "MESH:D010743": {
+  "chembl_id": "CHEMBL4298065",
+  "max_phase": 3.0,
+  "pref_name": "OMEGA-3 FATTY ACIDS"
+ },
+ "MESH:C474233": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C093973": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000590451": {
+  "chembl_id": "CHEMBL3301610",
+  "max_phase": 4.0,
+  "pref_name": "ABEMACICLIB"
+ },
+ "MESH:D000068877": {
+  "chembl_id": "CHEMBL1642",
+  "max_phase": 4.0,
+  "pref_name": "IMATINIB MESYLATE"
+ },
+ "MESH:D000481": {
+  "chembl_id": "CHEMBL593429",
+  "max_phase": 2.0,
+  "pref_name": "ALLANTOIN"
+ },
+ "MESH:C448659": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C113580": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D013095": {
+  "chembl_id": "CHEMBL19612",
+  "max_phase": 3.0,
+  "pref_name": "SPERMIDINE"
+ },
+ "MESH:D013629": {
+  "chembl_id": "CHEMBL83",
+  "max_phase": 4.0,
+  "pref_name": "TAMOXIFEN"
+ },
+ "MESH:D000068836": {
+  "chembl_id": "CHEMBL636",
+  "max_phase": 4.0,
+  "pref_name": "RIVASTIGMINE"
+ },
+ "MESH:D004187": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D004464": {
+  "chembl_id": "CHEMBL808",
+  "max_phase": 4.0,
+  "pref_name": "ECONAZOLE"
+ },
+ "MESH:C016601": {
+  "chembl_id": "CHEMBL489",
+  "max_phase": 3.0,
+  "pref_name": "AFIMOXIFENE"
+ },
+ "MESH:D017374": {
+  "chembl_id": "CHEMBL490",
+  "max_phase": 4.0,
+  "pref_name": "PAROXETINE"
+ },
+ "MESH:C109643": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000077582": {
+  "chembl_id": "CHEMBL243712",
+  "max_phase": 4.0,
+  "pref_name": "AMISULPRIDE"
+ },
+ "MESH:C037850": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C016552": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C039602": {
+  "chembl_id": "CHEMBL90568",
+  "max_phase": null,
+  "pref_name": "DIOSMETIN"
+ },
+ "MESH:D006859": {
+  "chembl_id": "CHEMBL4297766",
+  "max_phase": 2.0,
+  "pref_name": "HYDROGEN"
+ },
+ "MESH:C000588741": {
+  "chembl_id": "CHEMBL4297530",
+  "max_phase": 3.0,
+  "pref_name": "SAROGLITAZAR"
+ },
+ "MESH:D007328": {
+  "chembl_id": "CHEMBL1201631",
+  "max_phase": 4.0,
+  "pref_name": "INSULIN HUMAN"
+ },
+ "MESH:D000077276": {
+  "chembl_id": "CHEMBL501174",
+  "max_phase": 3.0,
+  "pref_name": "LYCOPENE"
+ },
+ "MESH:C049096": {
+  "chembl_id": "CHEMBL449392",
+  "max_phase": null,
+  "pref_name": "CORILAGIN"
+ },
+ "MESH:C525422": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C011145": {
+  "chembl_id": "CHEMBL28079",
+  "max_phase": 2.0,
+  "pref_name": "ZAPRINAST"
+ },
+ "MESH:D003583": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D007701": {
+  "chembl_id": "CHEMBL228792",
+  "max_phase": null,
+  "pref_name": "KINETIN"
+ },
+ "MESH:C507699": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C005948": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C025449": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C568537": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C060893": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C037886": {
+  "chembl_id": "CHEMBL187460",
+  "max_phase": null,
+  "pref_name": "CRYPTOTANSHINONE"
+ },
+ "MESH:C108127": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D037741": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C060988": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C013835": {
+  "chembl_id": "CHEMBL4303665",
+  "max_phase": 3.0,
+  "pref_name": "BENFOTIAMINE"
+ },
+ "MESH:C106538": {
+  "chembl_id": "CHEMBL1380",
+  "max_phase": 4.0,
+  "pref_name": "ABACAVIR"
+ },
+ "MESH:C021751": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C094809": {
+  "chembl_id": "CHEMBL149463",
+  "max_phase": null,
+  "pref_name": "3-ACETYLCOUMARIN"
+ },
+ "MESH:C027820": {
+  "chembl_id": "CHEMBL481246",
+  "max_phase": null,
+  "pref_name": "LIGUSTILIDE"
+ },
+ "MESH:C043561": {
+  "chembl_id": "CHEMBL117",
+  "max_phase": null,
+  "pref_name": "CHRYSIN"
+ },
+ "MESH:C023714": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C058899": {
+  "chembl_id": "CHEMBL2109038",
+  "max_phase": 4.0,
+  "pref_name": "IMCIROMAB PENTETATE"
+ },
+ "MESH:D000069462": {
+  "chembl_id": "CHEMBL2107333",
+  "max_phase": 4.0,
+  "pref_name": "DIMETHYL FUMARATE"
+ },
+ "MESH:D005054": {
+  "chembl_id": "CHEMBL42710",
+  "max_phase": 0.5,
+  "pref_name": "EUGENOL"
+ },
+ "MESH:C046627": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D007980": {
+  "chembl_id": "CHEMBL1009",
+  "max_phase": 4.0,
+  "pref_name": "LEVODOPA"
+ },
+ "MESH:C047508": {
+  "chembl_id": "CHEMBL1303",
+  "max_phase": 4.0,
+  "pref_name": "ROTIGOTINE"
+ },
+ "MESH:C453899": {
+  "chembl_id": "CHEMBL21241",
+  "max_phase": null,
+  "pref_name": "GW7647"
+ },
+ "MESH:D013759": {
+  "chembl_id": "CHEMBL465",
+  "max_phase": 4.0,
+  "pref_name": "DRONABINOL"
+ },
+ "MESH:D000077205": {
+  "chembl_id": "CHEMBL595",
+  "max_phase": 4.0,
+  "pref_name": "PIOGLITAZONE"
+ },
+ "MESH:C584543": {
+  "chembl_id": "CHEMBL2338329",
+  "max_phase": 4.0,
+  "pref_name": "ROXADUSTAT"
+ },
+ "MESH:C034786": {
+  "chembl_id": "CHEMBL105350",
+  "max_phase": null,
+  "pref_name": "BISDEMETHOXYCURCUMIN"
+ },
+ "MESH:D037742": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C005865": {
+  "chembl_id": "CHEMBL3182320",
+  "max_phase": 4.0,
+  "pref_name": "TROXERUTIN"
+ },
+ "MESH:D012715": {
+  "chembl_id": "CHEMBL2108113",
+  "max_phase": 3.0,
+  "pref_name": "SESAME OIL"
+ },
+ "MESH:D000077337": {
+  "chembl_id": "CHEMBL98",
+  "max_phase": 4.0,
+  "pref_name": "VORINOSTAT"
+ },
+ "MESH:C531461": {
+  "chembl_id": "CHEMBL1221517",
+  "max_phase": null,
+  "pref_name": "CYTOSPORONE B"
+ },
+ "MESH:C066229": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D004133": {
+  "chembl_id": "CHEMBL35241",
+  "max_phase": 2.0,
+  "pref_name": "DIMINAZENE"
+ },
+ "MESH:C511402": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000610644": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C050426": {
+  "chembl_id": "CHEMBL395280",
+  "max_phase": 2.0,
+  "pref_name": "HUPERZINE A"
+ },
+ "MESH:D014641": {
+  "chembl_id": "CHEMBL120568",
+  "max_phase": null,
+  "pref_name": "VANILLIC ACID"
+ },
+ "MESH:C529148": {
+  "chembl_id": "CHEMBL1083511",
+  "max_phase": null,
+  "pref_name": "ROSAVIN"
+ },
+ "MESH:C046522": {
+  "chembl_id": "CHEMBL173373",
+  "max_phase": 2.0,
+  "pref_name": "ETHYL PYRUVATE"
+ },
+ "MESH:C071192": {
+  "chembl_id": "CHEMBL953",
+  "max_phase": 4.0,
+  "pref_name": "ENTACAPONE"
+ },
+ "MESH:D000077222": {
+  "chembl_id": "CHEMBL449062",
+  "max_phase": 2.0,
+  "pref_name": "D-LIMONENE"
+ },
+ "MESH:D002331": {
+  "chembl_id": "CHEMBL172513",
+  "max_phase": 3.0,
+  "pref_name": "CARNITINE"
+ },
+ "MESH:C054597": {
+  "chembl_id": "CHEMBL502489",
+  "max_phase": null,
+  "pref_name": "GARCINOL"
+ },
+ "MESH:C076881": {
+  "chembl_id": "CHEMBL579224",
+  "max_phase": null,
+  "pref_name": "METHYSTICIN"
+ },
+ "MESH:C519387": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C015499": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C472036": {
+  "chembl_id": "CHEMBL3348861",
+  "max_phase": 2.0,
+  "pref_name": "AMPELOPSIN"
+ },
+ "MESH:C017032": {
+  "chembl_id": "CHEMBL404313",
+  "max_phase": null,
+  "pref_name": "ASIATIC ACID"
+ },
+ "MESH:C528847": {
+  "chembl_id": "CHEMBL261063",
+  "max_phase": null,
+  "pref_name": "SARGAHYDROQUINOIC ACID"
+ },
+ "MESH:D001507": {
+  "chembl_id": "CHEMBL1200500",
+  "max_phase": 4.0,
+  "pref_name": "BECLOMETHASONE DIPROPIONATE"
+ },
+ "MESH:D008775": {
+  "chembl_id": "CHEMBL650",
+  "max_phase": 4.0,
+  "pref_name": "METHYLPREDNISOLONE"
+ },
+ "MESH:C106389": {
+  "chembl_id": "CHEMBL1755",
+  "max_phase": 4.0,
+  "pref_name": "CONIVAPTAN"
+ },
+ "MESH:C013015": {
+  "chembl_id": "CHEMBL399121",
+  "max_phase": 0.5,
+  "pref_name": "HESPERETIN"
+ },
+ "MESH:C568535": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C046649": {
+  "chembl_id": "CHEMBL589",
+  "max_phase": 4.0,
+  "pref_name": "ROPINIROLE"
+ },
+ "MESH:D000111": {
+  "chembl_id": "CHEMBL600",
+  "max_phase": 4.0,
+  "pref_name": "ACETYLCYSTEINE"
+ },
+ "MESH:D001310": {
+  "chembl_id": "CHEMBL1366",
+  "max_phase": 4.0,
+  "pref_name": "AURANOFIN"
+ },
+ "MESH:D010955": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D014147": {
+  "chembl_id": "CHEMBL1237044",
+  "max_phase": 4.0,
+  "pref_name": "TRAMADOL"
+ },
+ "MESH:C000614311": {
+  "chembl_id": "CHEMBL2108927",
+  "max_phase": -1.0,
+  "pref_name": "CORIANDER OIL"
+ },
+ "MESH:D044243": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D005708": {
+  "chembl_id": "CHEMBL1201200",
+  "max_phase": 2.0,
+  "pref_name": "GALLIUM"
+ },
+ "MESH:C000621364": {
+  "chembl_id": "CHEMBL5266600",
+  "max_phase": 2.0,
+  "pref_name": "ROSOLUTAMIDE"
+ },
+ "MESH:C055669": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C007078": {
+  "chembl_id": "CHEMBL395827",
+  "max_phase": null,
+  "pref_name": "CITRONELLOL"
+ },
+ "MESH:C000592052": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D005204": {
+  "chembl_id": "CHEMBL25308",
+  "max_phase": null,
+  "pref_name": "FARNESOL"
+ },
+ "MESH:D015118": {
+  "chembl_id": "CHEMBL460026",
+  "max_phase": 3.0,
+  "pref_name": "ICOSAPENT"
+ },
+ "MESH:D013974": {
+  "chembl_id": "CHEMBL1624",
+  "max_phase": 4.0,
+  "pref_name": "LEVOTHYROXINE"
+ },
+ "MESH:C006680": {
+  "chembl_id": "CHEMBL8260",
+  "max_phase": 2.0,
+  "pref_name": "BAICALEIN"
+ },
+ "MESH:C019357": {
+  "chembl_id": "CHEMBL507001",
+  "max_phase": null,
+  "pref_name": "DIOSCIN"
+ },
+ "MESH:D000069463": {
+  "chembl_id": "CHEMBL2107910",
+  "max_phase": 4.0,
+  "pref_name": "OLIVE OIL"
+ },
+ "MESH:C005975": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D014810": {
+  "chembl_id": "CHEMBL3989727",
+  "max_phase": 4.0,
+  "pref_name": "VITAMIN E"
+ },
+ "MESH:C013983": {
+  "chembl_id": "CHEMBL71752",
+  "max_phase": 4.0,
+  "pref_name": "VINPOCETINE"
+ },
+ "MESH:C477170": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D005978": {
+  "chembl_id": "CHEMBL1543",
+  "max_phase": 3.0,
+  "pref_name": "GLUTATHIONE"
+ },
+ "MESH:C091891": {
+  "chembl_id": "CHEMBL1224875",
+  "max_phase": null,
+  "pref_name": "EPSILON-VINIFERIN"
+ },
+ "MESH:D001058": {
+  "chembl_id": "CHEMBL53",
+  "max_phase": 4.0,
+  "pref_name": "APOMORPHINE"
+ },
+ "MESH:C000627159": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000077588": {
+  "chembl_id": "CHEMBL550348",
+  "max_phase": 4.0,
+  "pref_name": "DEFERASIROX"
+ },
+ "MESH:C579035": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D011341": {
+  "chembl_id": "CHEMBL608",
+  "max_phase": 4.0,
+  "pref_name": "PROBUCOL"
+ },
+ "MESH:C041376": {
+  "chembl_id": "CHEMBL324842",
+  "max_phase": null,
+  "pref_name": "ROSMARINIC ACID"
+ },
+ "MESH:D011374": {
+  "chembl_id": "CHEMBL103",
+  "max_phase": 4.0,
+  "pref_name": "PROGESTERONE"
+ },
+ "MESH:D011284": {
+  "chembl_id": "CHEMBL2105373",
+  "max_phase": 3.0,
+  "pref_name": "PREGNENOLONE SUCCINATE"
+ },
+ "MESH:C058956": {
+  "chembl_id": "CHEMBL444478",
+  "max_phase": 2.0,
+  "pref_name": "ACETOSIDE"
+ },
+ "MESH:C078923": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C017769": {
+  "chembl_id": "CHEMBL454320",
+  "max_phase": null,
+  "pref_name": "TRICIN"
+ },
+ "MESH:D012838": {
+  "chembl_id": "CHEMBL9509",
+  "max_phase": 3.0,
+  "pref_name": "SILIBININ"
+ },
+ "MESH:C005273": {
+  "chembl_id": "CHEMBL9352",
+  "max_phase": null,
+  "pref_name": "NARINGENIN"
+ },
+ "MESH:D013442": {
+  "chembl_id": "CHEMBL832",
+  "max_phase": 4.0,
+  "pref_name": "SULFINPYRAZONE"
+ },
+ "MESH:D000493": {
+  "chembl_id": "CHEMBL1467",
+  "max_phase": 4.0,
+  "pref_name": "ALLOPURINOL"
+ },
+ "MESH:D000077265": {
+  "chembl_id": "CHEMBL502",
+  "max_phase": 4.0,
+  "pref_name": "DONEPEZIL"
+ },
+ "MESH:D013747": {
+  "chembl_id": "CHEMBL117785",
+  "max_phase": 4.0,
+  "pref_name": "TETRABENAZINE"
+ },
+ "MESH:C467209": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000627796": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D008911": {
+  "chembl_id": "CHEMBL1434",
+  "max_phase": 4.0,
+  "pref_name": "MINOCYCLINE"
+ },
+ "MESH:C000726141": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D014580": {
+  "chembl_id": "CHEMBL1551",
+  "max_phase": 4.0,
+  "pref_name": "URSODIOL"
+ },
+ "MESH:C424423": {
+  "chembl_id": "CHEMBL193240",
+  "max_phase": 4.0,
+  "pref_name": "ROFLUMILAST"
+ },
+ "MESH:D001971": {
+  "chembl_id": "CHEMBL493",
+  "max_phase": 4.0,
+  "pref_name": "BROMOCRIPTINE"
+ },
+ "MESH:C449720": {
+  "chembl_id": "CHEMBL40919",
+  "max_phase": null,
+  "pref_name": "KAEMPFERIDE"
+ },
+ "MESH:C017522": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C107773": {
+  "chembl_id": "CHEMBL83527",
+  "max_phase": 2.0,
+  "pref_name": "PTEROSTILBENE"
+ },
+ "MESH:D007464": {
+  "chembl_id": "CHEMBL497",
+  "max_phase": 4.0,
+  "pref_name": "CLIOQUINOL"
+ },
+ "MESH:D019207": {
+  "chembl_id": "CHEMBL1293",
+  "max_phase": 4.0,
+  "pref_name": "BETA CAROTENE"
+ },
+ "MESH:C000723810": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C075384": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C528548": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000094062": {
+  "chembl_id": "CHEMBL269277",
+  "max_phase": 1.0,
+  "pref_name": "BETULINIC ACID"
+ },
+ "MESH:D010718": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D010889": {
+  "chembl_id": "CHEMBL36715",
+  "max_phase": 4.0,
+  "pref_name": "PIRACETAM"
+ },
+ "MESH:C005274": {
+  "chembl_id": "CHEMBL451532",
+  "max_phase": null,
+  "pref_name": "NARINGIN"
+ },
+ "MESH:D019289": {
+  "chembl_id": "CHEMBL1162144",
+  "max_phase": 2.0,
+  "pref_name": "PYRUVATE"
+ },
+ "MESH:D009822": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C036837": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D005690": {
+  "chembl_id": "CHEMBL6067641",
+  "max_phase": 3.0,
+  "pref_name": "GALACTOSE"
+ },
+ "MESH:C000720427": {
+  "chembl_id": "CHEMBL1267",
+  "max_phase": 3.0,
+  "pref_name": "LERIGLITAZONE"
+ },
+ "MESH:C540764": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C062735": {
+  "chembl_id": "CHEMBL603",
+  "max_phase": 4.0,
+  "pref_name": "ZAFIRLUKAST"
+ },
+ "MESH:C406224": {
+  "chembl_id": "CHEMBL865",
+  "max_phase": 4.0,
+  "pref_name": "VALDECOXIB"
+ },
+ "MESH:C084711": {
+  "chembl_id": "CHEMBL10878",
+  "max_phase": 4.0,
+  "pref_name": "AGOMELATINE"
+ },
+ "MESH:D019297": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C065299": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D065260": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D003545": {
+  "chembl_id": "CHEMBL863",
+  "max_phase": 4.0,
+  "pref_name": "CYSTEINE"
+ },
+ "MESH:C120099": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000598114": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000077553": {
+  "chembl_id": "CHEMBL290916",
+  "max_phase": 4.0,
+  "pref_name": "EDARAVONE"
+ },
+ "MESH:D017308": {
+  "chembl_id": "CHEMBL622",
+  "max_phase": 4.0,
+  "pref_name": "ETODOLAC"
+ },
+ "MESH:D024502": {
+  "chembl_id": "CHEMBL3989727",
+  "max_phase": 4.0,
+  "pref_name": "VITAMIN E"
+ },
+ "MESH:C013200": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D013739": {
+  "chembl_id": "CHEMBL386630",
+  "max_phase": 4.0,
+  "pref_name": "TESTOSTERONE"
+ },
+ "MESH:C027125": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D015738": {
+  "chembl_id": "CHEMBL902",
+  "max_phase": 4.0,
+  "pref_name": "FAMOTIDINE"
+ },
+ "MESH:D000069059": {
+  "chembl_id": "CHEMBL1487",
+  "max_phase": 4.0,
+  "pref_name": "ATORVASTATIN"
+ },
+ "MESH:D003224": {
+  "chembl_id": "CHEMBL429694",
+  "max_phase": -1.0,
+  "pref_name": "CONGO RED"
+ },
+ "MESH:D006569": {
+  "chembl_id": "CHEMBL231884",
+  "max_phase": 4.0,
+  "pref_name": "DIOSMIN"
+ },
+ "MESH:C066957": {
+  "chembl_id": "CHEMBL1197905",
+  "max_phase": null,
+  "pref_name": "PELARGONIDIN"
+ },
+ "MESH:C052714": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D001241": {
+  "chembl_id": "CHEMBL25",
+  "max_phase": 4.0,
+  "pref_name": "ASPIRIN"
+ },
+ "MESH:D004610": {
+  "chembl_id": "CHEMBL6246",
+  "max_phase": 2.0,
+  "pref_name": "ELLAGIC ACID"
+ },
+ "MESH:C093443": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C577920": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C106407": {
+  "chembl_id": "CHEMBL3348861",
+  "max_phase": 2.0,
+  "pref_name": "AMPELOPSIN"
+ },
+ "MESH:D002338": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C004742": {
+  "chembl_id": "CHEMBL8145",
+  "max_phase": 2.0,
+  "pref_name": "DAIDZEIN"
+ },
+ "MESH:C035934": {
+  "chembl_id": "CHEMBL442717",
+  "max_phase": null,
+  "pref_name": "DAURICINE"
+ },
+ "MESH:D000068900": {
+  "chembl_id": "CHEMBL1201174",
+  "max_phase": 4.0,
+  "pref_name": "SITAGLIPTIN PHOSPHATE"
+ },
+ "MESH:D005395": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D006418": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D006247": {
+  "chembl_id": "CHEMBL269538",
+  "max_phase": 1.0,
+  "pref_name": "HARMINE"
+ },
+ "MESH:D000069604": {
+  "chembl_id": "CHEMBL48361",
+  "max_phase": 3.0,
+  "pref_name": "DABIGATRAN"
+ },
+ "MESH:D047310": {
+  "chembl_id": "CHEMBL28",
+  "max_phase": null,
+  "pref_name": "APIGENIN"
+ },
+ "MESH:D019328": {
+  "chembl_id": "CHEMBL1256575",
+  "max_phase": 1.0,
+  "pref_name": "BUTHIONINE SULFOXIMINE"
+ },
+ "MESH:C081643": {
+  "chembl_id": "CHEMBL1016",
+  "max_phase": 3.0,
+  "pref_name": "CANDESARTAN"
+ },
+ "MESH:C000606551": {
+  "chembl_id": "CHEMBL4065616",
+  "max_phase": 4.0,
+  "pref_name": "REMDESIVIR"
+ },
+ "MESH:C016101": {
+  "chembl_id": "CHEMBL9470",
+  "max_phase": null,
+  "pref_name": "SHIKONIN"
+ },
+ "MESH:D014975": {
+  "chembl_id": "CHEMBL173929",
+  "max_phase": 3.0,
+  "pref_name": "LUTEIN"
+ },
+ "MESH:D003566": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D005973": {
+  "chembl_id": "CHEMBL930",
+  "max_phase": 4.0,
+  "pref_name": "GLUTAMINE"
+ },
+ "MESH:D005650": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D009638": {
+  "chembl_id": "CHEMBL1437",
+  "max_phase": 4.0,
+  "pref_name": "NOREPINEPHRINE"
+ },
+ "MESH:D016666": {
+  "chembl_id": "CHEMBL814",
+  "max_phase": 4.0,
+  "pref_name": "FLUVOXAMINE"
+ },
+ "MESH:C507879": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C511179": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C526155": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C485383": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D008528": {
+  "chembl_id": "CHEMBL686",
+  "max_phase": 4.0,
+  "pref_name": "MEFENAMIC ACID"
+ },
+ "MESH:C009265": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C046498": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D007099": {
+  "chembl_id": "CHEMBL11",
+  "max_phase": 4.0,
+  "pref_name": "IMIPRAMINE"
+ },
+ "MESH:C016527": {
+  "chembl_id": "CHEMBL250450",
+  "max_phase": 2.0,
+  "pref_name": "ISOQUERCETIN"
+ },
+ "MESH:D000872": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C029036": {
+  "chembl_id": "CHEMBL446785",
+  "max_phase": 3.0,
+  "pref_name": "CROCIN"
+ },
+ "MESH:D006427": {
+  "chembl_id": "CHEMBL1200662",
+  "max_phase": 3.0,
+  "pref_name": "HEMIN"
+ },
+ "MESH:D009536": {
+  "chembl_id": "CHEMBL1140",
+  "max_phase": 4.0,
+  "pref_name": "NIACINAMIDE"
+ },
+ "MESH:D013311": {
+  "chembl_id": "CHEMBL1977579",
+  "max_phase": 4.0,
+  "pref_name": "STREPTOZOCIN"
+ },
+ "MESH:D000068677": {
+  "chembl_id": "CHEMBL1737",
+  "max_phase": 4.0,
+  "pref_name": "SILDENAFIL CITRATE"
+ },
+ "MESH:C036619": {
+  "chembl_id": "CHEMBL252556",
+  "max_phase": 4.0,
+  "pref_name": "IDEBENONE"
+ },
+ "MESH:C056165": {
+  "chembl_id": "CHEMBL346919",
+  "max_phase": 1.0,
+  "pref_name": "APOCYNIN"
+ },
+ "MESH:D000068581": {
+  "chembl_id": "CHEMBL779",
+  "max_phase": 4.0,
+  "pref_name": "TADALAFIL"
+ },
+ "MESH:D016559": {
+  "chembl_id": "CHEMBL3989887",
+  "max_phase": 4.0,
+  "pref_name": "TACROLIMUS"
+ },
+ "MESH:D020160": {
+  "chembl_id": "CHEMBL1356",
+  "max_phase": 4.0,
+  "pref_name": "SODIUM BENZOATE"
+ },
+ "MESH:C417520": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D002762": {
+  "chembl_id": "CHEMBL1042",
+  "max_phase": 4.0,
+  "pref_name": "CHOLECALCIFEROL"
+ },
+ "MESH:C495910": {
+  "chembl_id": "CHEMBL1218",
+  "max_phase": 4.0,
+  "pref_name": "RAMELTEON"
+ },
+ "MESH:D002230": {
+  "chembl_id": "CHEMBL1200748",
+  "max_phase": 4.0,
+  "pref_name": "CARBIDOPA"
+ },
+ "MESH:D015525": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C024070": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C023617": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C425564": {
+  "chembl_id": "CHEMBL466844",
+  "max_phase": null,
+  "pref_name": "GINSENOSIDE RH1"
+ },
+ "MESH:C000595939": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000613881": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C503534": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000723833": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000077154": {
+  "chembl_id": "CHEMBL121",
+  "max_phase": 4.0,
+  "pref_name": "ROSIGLITAZONE"
+ },
+ "MESH:D001205": {
+  "chembl_id": "CHEMBL196",
+  "max_phase": 4.0,
+  "pref_name": "ASCORBIC ACID"
+ },
+ "MESH:D000077332": {
+  "chembl_id": "CHEMBL361497",
+  "max_phase": 4.0,
+  "pref_name": "ARTESUNATE"
+ },
+ "MESH:C520147": {
+  "chembl_id": "CHEMBL1779057",
+  "max_phase": null,
+  "pref_name": "LICOCHALCONE E"
+ },
+ "MESH:C000179": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C521273": {
+  "chembl_id": "CHEMBL57242",
+  "max_phase": 3.0,
+  "pref_name": "AZILSARTAN"
+ },
+ "MESH:C018855": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D044945": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C071738": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C005499": {
+  "chembl_id": "CHEMBL16901",
+  "max_phase": null,
+  "pref_name": "HONOKIOL"
+ },
+ "MESH:D019782": {
+  "chembl_id": "CHEMBL744",
+  "max_phase": 4.0,
+  "pref_name": "RILUZOLE"
+ },
+ "MESH:D008345": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D011345": {
+  "chembl_id": "CHEMBL672",
+  "max_phase": 4.0,
+  "pref_name": "FENOFIBRATE"
+ },
+ "MESH:C459360": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D047311": {
+  "chembl_id": "CHEMBL151",
+  "max_phase": 2.0,
+  "pref_name": "LUTEOLIN"
+ },
+ "MESH:D000077543": {
+  "chembl_id": "CHEMBL70927",
+  "max_phase": 4.0,
+  "pref_name": "DEFERIPRONE"
+ },
+ "MESH:C044445": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C572323": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000630656": {
+  "chembl_id": "CHEMBL4206492",
+  "max_phase": 2.0,
+  "pref_name": "OSORESNONTRINE"
+ },
+ "MESH:D010984": {
+  "chembl_id": "CHEMBL1235478",
+  "max_phase": 3.0,
+  "pref_name": "PLATINUM"
+ },
+ "MESH:D008120": {
+  "chembl_id": "CHEMBL122270",
+  "max_phase": 2.0,
+  "pref_name": "LOBELINE"
+ },
+ "MESH:C011119": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D002443": {
+  "chembl_id": "CHEMBL161",
+  "max_phase": 4.0,
+  "pref_name": "CEFTRIAXONE"
+ },
+ "MESH:C059896": {
+  "chembl_id": "CHEMBL1029",
+  "max_phase": 4.0,
+  "pref_name": "MIGLUSTAT"
+ },
+ "MESH:D012970": {
+  "chembl_id": "CHEMBL2107256",
+  "max_phase": -1.0,
+  "pref_name": "SODIUM GLUTAMATE"
+ },
+ "MESH:D016202": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D001552": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000705888": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C551441": {
+  "chembl_id": "CHEMBL1214124",
+  "max_phase": 4.0,
+  "pref_name": "PERAMPANEL"
+ },
+ "MESH:D000658": {
+  "chembl_id": "CHEMBL1082",
+  "max_phase": 4.0,
+  "pref_name": "AMOXICILLIN"
+ },
+ "MESH:D000255": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D010423": {
+  "chembl_id": "CHEMBL100116",
+  "max_phase": 4.0,
+  "pref_name": "PENTAZOCINE"
+ },
+ "MESH:D003367": {
+  "chembl_id": "CHEMBL578211",
+  "max_phase": 2.0,
+  "pref_name": "COTININE"
+ },
+ "MESH:D000077610": {
+  "chembl_id": "CHEMBL1023",
+  "max_phase": 4.0,
+  "pref_name": "BEXAROTENE"
+ },
+ "MESH:C027513": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C494553": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C529376": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D004318": {
+  "chembl_id": "CHEMBL1200699",
+  "max_phase": 4.0,
+  "pref_name": "DOXYCYCLINE"
+ },
+ "MESH:C533411": {
+  "chembl_id": "CHEMBL2108041",
+  "max_phase": 4.0,
+  "pref_name": "OCRELIZUMAB"
+ },
+ "MESH:D003401": {
+  "chembl_id": "CHEMBL283800",
+  "max_phase": 3.0,
+  "pref_name": "CREATINE"
+ },
+ "MESH:D010696": {
+  "chembl_id": "CHEMBL473159",
+  "max_phase": 3.0,
+  "pref_name": "PHLOROGLUCINOL"
+ },
+ "MESH:D006862": {
+  "chembl_id": "CHEMBL1200739",
+  "max_phase": null,
+  "pref_name": "HYDROGEN SULFIDE"
+ },
+ "MESH:D007649": {
+  "chembl_id": "CHEMBL742",
+  "max_phase": 4.0,
+  "pref_name": "KETAMINE"
+ },
+ "MESH:C025473": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C009684": {
+  "chembl_id": "CHEMBL517080",
+  "max_phase": 1.0,
+  "pref_name": "WITHAFERIN A"
+ },
+ "MESH:C433551": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000630668": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C010376": {
+  "chembl_id": "CHEMBL4288984",
+  "max_phase": 3.0,
+  "pref_name": "WITHANOLIDE D"
+ },
+ "MESH:D007736": {
+  "chembl_id": "CHEMBL299155",
+  "max_phase": 1.0,
+  "pref_name": "TRANSTORINE"
+ },
+ "MESH:C519683": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C104536": {
+  "chembl_id": "CHEMBL253896",
+  "max_phase": 2.0,
+  "pref_name": "XANTHOHUMOL"
+ },
+ "MESH:C121465": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C079694": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C097299": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C114785": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D003620": {
+  "chembl_id": "CHEMBL1201288",
+  "max_phase": 4.0,
+  "pref_name": "DANTROLENE"
+ },
+ "MESH:C483720": {
+  "chembl_id": "CHEMBL596802",
+  "max_phase": 3.0,
+  "pref_name": "PRIDOPIDINE"
+ },
+ "MESH:C010739": {
+  "chembl_id": "CHEMBL305187",
+  "max_phase": 2.0,
+  "pref_name": "IFENPRODIL"
+ },
+ "MESH:C006952": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C090034": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D011339": {
+  "chembl_id": "CHEMBL897",
+  "max_phase": 4.0,
+  "pref_name": "PROBENECID"
+ },
+ "MESH:D000077341": {
+  "chembl_id": "CHEMBL554",
+  "max_phase": 4.0,
+  "pref_name": "LAPATINIB"
+ },
+ "MESH:C010643": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C060262": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D002186": {
+  "chembl_id": "CHEMBL3833333",
+  "max_phase": 3.0,
+  "pref_name": "NABIXIMOLS"
+ },
+ "MESH:C058808": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C109453": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C582899": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D008717": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C560597": {
+  "chembl_id": "CHEMBL516703",
+  "max_phase": null,
+  "pref_name": "WITHANONE"
+ },
+ "MESH:C061305": {
+  "chembl_id": "CHEMBL513957",
+  "max_phase": null,
+  "pref_name": "ACROVESTONE"
+ },
+ "MESH:C578989": {
+  "chembl_id": "CHEMBL2336071",
+  "max_phase": 4.0,
+  "pref_name": "SIPONIMOD"
+ },
+ "MESH:C018584": {
+  "chembl_id": "CHEMBL25306",
+  "max_phase": null,
+  "pref_name": "LINALOOL"
+ },
+ "MESH:D014807": {
+  "chembl_id": "CHEMBL1536",
+  "max_phase": 4.0,
+  "pref_name": "ERGOCALCIFEROL"
+ },
+ "MESH:D012978": {
+  "chembl_id": "CHEMBL1200682",
+  "max_phase": 4.0,
+  "pref_name": "SODIUM OXYBATE"
+ },
+ "MESH:D003981": {
+  "chembl_id": "CHEMBL181",
+  "max_phase": 4.0,
+  "pref_name": "DIAZOXIDE"
+ },
+ "MESH:D015244": {
+  "chembl_id": "CHEMBL10247",
+  "max_phase": -1.0,
+  "pref_name": "THIORPHAN"
+ },
+ "MESH:D047188": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000588575": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C083076": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D015774": {
+  "chembl_id": "CHEMBL182",
+  "max_phase": 4.0,
+  "pref_name": "GANCICLOVIR"
+ },
+ "MESH:D017378": {
+  "chembl_id": "CHEMBL286204",
+  "max_phase": null,
+  "pref_name": "QUINOLINIC ACID"
+ },
+ "MESH:C104949": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D019900": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D005905": {
+  "chembl_id": "CHEMBL472",
+  "max_phase": 4.0,
+  "pref_name": "GLYBURIDE"
+ },
+ "MESH:D015232": {
+  "chembl_id": "CHEMBL548",
+  "max_phase": 4.0,
+  "pref_name": "DINOPROSTONE"
+ },
+ "MESH:C048491": {
+  "chembl_id": "CHEMBL271896",
+  "max_phase": 2.0,
+  "pref_name": "BUTAPROST"
+ },
+ "MESH:D005576": {
+  "chembl_id": "CHEMBL52606",
+  "max_phase": 2.0,
+  "pref_name": "COLFORSIN"
+ },
+ "MESH:C049649": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000547": {
+  "chembl_id": "CHEMBL660",
+  "max_phase": 4.0,
+  "pref_name": "AMANTADINE"
+ },
+ "MESH:D008942": {
+  "chembl_id": "CHEMBL58",
+  "max_phase": 4.0,
+  "pref_name": "MITOXANTRONE"
+ },
+ "MESH:D000069286": {
+  "chembl_id": "CHEMBL325041",
+  "max_phase": 4.0,
+  "pref_name": "BORTEZOMIB"
+ },
+ "MESH:C100292": {
+  "chembl_id": "CHEMBL528271",
+  "max_phase": 2.0,
+  "pref_name": "PARBENDAZOLE"
+ },
+ "MESH:D000077547": {
+  "chembl_id": "CHEMBL601719",
+  "max_phase": 4.0,
+  "pref_name": "CRIZOTINIB"
+ },
+ "MESH:D016291": {
+  "chembl_id": "CHEMBL344151",
+  "max_phase": -1.0,
+  "pref_name": "DIZOCILPINE MALEATE"
+ },
+ "MESH:C000712808": {
+  "chembl_id": "CHEMBL4298172",
+  "max_phase": 3.0,
+  "pref_name": "SOTICLESTAT"
+ },
+ "MESH:D020889": {
+  "chembl_id": "CHEMBL63",
+  "max_phase": 2.0,
+  "pref_name": "ROLIPRAM"
+ },
+ "MESH:C001824": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C505036": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C020733": {
+  "chembl_id": "CHEMBL339385",
+  "max_phase": null,
+  "pref_name": "DIADENOSINE TETRAPHOSPHATE"
+ },
+ "MESH:C095106": {
+  "chembl_id": "CHEMBL3989673",
+  "max_phase": -1.0,
+  "pref_name": "TRAXOPRODIL MESYLATE"
+ },
+ "MESH:D009568": {
+  "chembl_id": "CHEMBL475534",
+  "max_phase": 3.0,
+  "pref_name": "NITRENDIPINE"
+ },
+ "MESH:D015737": {
+  "chembl_id": "CHEMBL1726",
+  "max_phase": 4.0,
+  "pref_name": "NISOLDIPINE"
+ },
+ "MESH:D000077206": {
+  "chembl_id": "CHEMBL940",
+  "max_phase": 4.0,
+  "pref_name": "GABAPENTIN"
+ },
+ "MESH:D004095": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C018613": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000615234": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C529769": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D007608": {
+  "chembl_id": "CHEMBL275040",
+  "max_phase": 2.0,
+  "pref_name": "KAINIC ACID"
+ },
+ "MESH:D000077212": {
+  "chembl_id": "CHEMBL1077896",
+  "max_phase": 4.0,
+  "pref_name": "ROPIVACAINE"
+ },
+ "MESH:D006918": {
+  "chembl_id": "CHEMBL467",
+  "max_phase": 4.0,
+  "pref_name": "HYDROXYUREA"
+ },
+ "MESH:D000077270": {
+  "chembl_id": "CHEMBL414357",
+  "max_phase": 4.0,
+  "pref_name": "EXENATIDE"
+ },
+ "MESH:C028797": {
+  "chembl_id": "CHEMBL1420",
+  "max_phase": 4.0,
+  "pref_name": "PRALIDOXIME"
+ },
+ "MESH:D003300": {
+  "chembl_id": "CHEMBL55643",
+  "max_phase": 4.0,
+  "pref_name": "COPPER"
+ },
+ "MESH:C494356": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D013265": {
+  "chembl_id": "CHEMBL400247",
+  "max_phase": null,
+  "pref_name": "STIGMASTEROL"
+ },
+ "MESH:C570894": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C024235": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000620": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C070417": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C006504": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D012460": {
+  "chembl_id": "CHEMBL421",
+  "max_phase": 4.0,
+  "pref_name": "SULFASALAZINE"
+ },
+ "MESH:C094503": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C077990": {
+  "chembl_id": "CHEMBL428690",
+  "max_phase": 3.0,
+  "pref_name": "ALVOCIDIB"
+ },
+ "MESH:C042405": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D008148": {
+  "chembl_id": "CHEMBL503",
+  "max_phase": 4.0,
+  "pref_name": "LOVASTATIN"
+ },
+ "MESH:C104127": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D007052": {
+  "chembl_id": "CHEMBL521",
+  "max_phase": 4.0,
+  "pref_name": "IBUPROFEN"
+ },
+ "MESH:D014284": {
+  "chembl_id": "CHEMBL1201119",
+  "max_phase": 4.0,
+  "pref_name": "LIOTHYRONINE SODIUM"
+ },
+ "MESH:C105832": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C461443": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C552732": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C088327": {
+  "chembl_id": "CHEMBL18442",
+  "max_phase": 4.0,
+  "pref_name": "PLERIXAFOR"
+ },
+ "MESH:D019344": {
+  "chembl_id": "CHEMBL1200559",
+  "max_phase": 4.0,
+  "pref_name": "LACTIC ACID"
+ },
+ "MESH:D003915": {
+  "chembl_id": "CHEMBL52440",
+  "max_phase": 4.0,
+  "pref_name": "DEXTROMETHORPHAN"
+ },
+ "MESH:D000078330": {
+  "chembl_id": "CHEMBL1068",
+  "max_phase": 4.0,
+  "pref_name": "OXCARBAZEPINE"
+ },
+ "MESH:C586919": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C033686": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000376": {
+  "chembl_id": "CHEMBL58343",
+  "max_phase": null,
+  "pref_name": "AGMATINE"
+ },
+ "MESH:C062916": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C121565": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D030421": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D011453": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C080710": {
+  "chembl_id": "CHEMBL3707352",
+  "max_phase": 3.0,
+  "pref_name": "POLICOSANOL"
+ },
+ "MESH:C054125": {
+  "chembl_id": "CHEMBL252915",
+  "max_phase": null,
+  "pref_name": "SESAMIN"
+ },
+ "MESH:C062018": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C055987": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000708209": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D005473": {
+  "chembl_id": "CHEMBL41",
+  "max_phase": 4.0,
+  "pref_name": "FLUOXETINE"
+ },
+ "MESH:D003891": {
+  "chembl_id": "CHEMBL72",
+  "max_phase": 4.0,
+  "pref_name": "DESIPRAMINE"
+ },
+ "MESH:D001418": {
+  "chembl_id": "CHEMBL701",
+  "max_phase": 4.0,
+  "pref_name": "BACLOFEN"
+ },
+ "MESH:C041246": {
+  "chembl_id": "CHEMBL507237",
+  "max_phase": null,
+  "pref_name": "CUCURBITACIN B"
+ },
+ "MESH:D000068438": {
+  "chembl_id": "CHEMBL1200389",
+  "max_phase": 4.0,
+  "pref_name": "BRIMONIDINE TARTRATE"
+ },
+ "MESH:C118218": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C031327": {
+  "chembl_id": "CHEMBL269671",
+  "max_phase": 3.0,
+  "pref_name": "ARTEMISININ"
+ },
+ "MESH:C501142": {
+  "chembl_id": "CHEMBL481437",
+  "max_phase": null,
+  "pref_name": "PSAMMAPLYSENE A"
+ },
+ "MESH:C513036": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C111221": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C097188": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C043482": {
+  "chembl_id": "CHEMBL19236",
+  "max_phase": 4.0,
+  "pref_name": "MOXONIDINE"
+ },
+ "MESH:C105826": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C121754": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D006710": {
+  "chembl_id": "CHEMBL310604",
+  "max_phase": null,
+  "pref_name": "HOMOCYSTEINE"
+ },
+ "MESH:C414205": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C104753": {
+  "chembl_id": "CHEMBL8759",
+  "max_phase": 2.0,
+  "pref_name": "EGLUMETAD"
+ },
+ "MESH:C060506": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C093875": {
+  "chembl_id": "CHEMBL787",
+  "max_phase": 4.0,
+  "pref_name": "MONTELUKAST"
+ },
+ "MESH:D063388": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C534333": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D011122": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C061282": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C108242": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C507346": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C587536": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C551006": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C515233": {
+  "chembl_id": "CHEMBL217092",
+  "max_phase": 3.0,
+  "pref_name": "SARACATINIB"
+ },
+ "MESH:D002243": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C010262": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C012301": {
+  "chembl_id": "CHEMBL1232313",
+  "max_phase": null,
+  "pref_name": "DOMOIC ACID"
+ },
+ "MESH:D004110": {
+  "chembl_id": "CHEMBL23",
+  "max_phase": 4.0,
+  "pref_name": "DILTIAZEM"
+ },
+ "MESH:C000626285": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C116926": {
+  "chembl_id": "CHEMBL122",
+  "max_phase": 4.0,
+  "pref_name": "ROFECOXIB"
+ },
+ "MESH:C402107": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C098534": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C119325": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C080122": {
+  "chembl_id": "CHEMBL247378",
+  "max_phase": null,
+  "pref_name": "7-NITROINDAZOLE"
+ },
+ "MESH:C008548": {
+  "chembl_id": "CHEMBL28626",
+  "max_phase": null,
+  "pref_name": "MORIN"
+ },
+ "MESH:C057491": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D008070": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D001629": {
+  "chembl_id": "CHEMBL264374",
+  "max_phase": 3.0,
+  "pref_name": "BEZAFIBRATE"
+ },
+ "MESH:D010758": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000706668": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000625403": {
+  "chembl_id": "CHEMBL1743020",
+  "max_phase": 2.0,
+  "pref_name": "FORALUMAB"
+ },
+ "MESH:D009841": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C558517": {
+  "chembl_id": "CHEMBL271220",
+  "max_phase": 1.0,
+  "pref_name": "CORT 108297"
+ },
+ "MESH:C000623379": {
+  "chembl_id": "CHEMBL3734774",
+  "max_phase": 2.0,
+  "pref_name": "DAZUCORILANT"
+ },
+ "MESH:D015735": {
+  "chembl_id": "CHEMBL1276308",
+  "max_phase": 4.0,
+  "pref_name": "MIFEPRISTONE"
+ },
+ "MESH:C011010": {
+  "chembl_id": "CHEMBL549963",
+  "max_phase": 3.0,
+  "pref_name": "HYDROMETHYLTHIONINE"
+ },
+ "MESH:D000068579": {
+  "chembl_id": "CHEMBL118",
+  "max_phase": 4.0,
+  "pref_name": "CELECOXIB"
+ },
+ "MESH:D007660": {
+  "chembl_id": "CHEMBL571",
+  "max_phase": 4.0,
+  "pref_name": "KETOPROFEN"
+ },
+ "MESH:D036381": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000595869": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D001120": {
+  "chembl_id": "CHEMBL1485",
+  "max_phase": 3.0,
+  "pref_name": "ARGININE"
+ },
+ "MESH:D002084": {
+  "chembl_id": "CHEMBL146",
+  "max_phase": 2.0,
+  "pref_name": "BUTYLATED HYDROXYTOLUENE"
+ },
+ "MESH:D005480": {
+  "chembl_id": "CHEMBL563",
+  "max_phase": 4.0,
+  "pref_name": "FLURBIPROFEN"
+ },
+ "MESH:C432747": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000077556": {
+  "chembl_id": "CHEMBL705",
+  "max_phase": 4.0,
+  "pref_name": "ALITRETINOIN"
+ },
+ "MESH:C000627877": {
+  "chembl_id": "CHEMBL3989943",
+  "max_phase": 2.0,
+  "pref_name": "DAPANSUTRILE"
+ },
+ "MESH:D016376": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D014364": {
+  "chembl_id": "CHEMBL54976",
+  "max_phase": 4.0,
+  "pref_name": "TRYPTOPHAN"
+ },
+ "MESH:C585113": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C522865": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000719508": {
+  "chembl_id": "CHEMBL4650230",
+  "max_phase": 3.0,
+  "pref_name": "SIMUFILAM"
+ },
+ "MESH:C097240": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000040": {
+  "chembl_id": "CHEMBL379808",
+  "max_phase": null,
+  "pref_name": "ABSCISIC ACID"
+ },
+ "MESH:D014978": {
+  "chembl_id": "CHEMBL1236802",
+  "max_phase": 4.0,
+  "pref_name": "XENON"
+ },
+ "MESH:C510790": {
+  "chembl_id": "CHEMBL1095777",
+  "max_phase": 4.0,
+  "pref_name": "INDACATEROL"
+ },
+ "MESH:D000077408": {
+  "chembl_id": "CHEMBL1373",
+  "max_phase": 4.0,
+  "pref_name": "MODAFINIL"
+ },
+ "MESH:C090840": {
+  "chembl_id": "CHEMBL1110",
+  "max_phase": 4.0,
+  "pref_name": "ALOSETRON"
+ },
+ "MESH:C423915": {
+  "chembl_id": "CHEMBL62136",
+  "max_phase": null,
+  "pref_name": "T091317"
+ },
+ "MESH:D019808": {
+  "chembl_id": "CHEMBL191",
+  "max_phase": 4.0,
+  "pref_name": "LOSARTAN"
+ },
+ "MESH:D000069283": {
+  "chembl_id": "CHEMBL1201576",
+  "max_phase": 4.0,
+  "pref_name": "RITUXIMAB"
+ },
+ "MESH:C516667": {
+  "chembl_id": "CHEMBL477772",
+  "max_phase": 4.0,
+  "pref_name": "PAZOPANIB"
+ },
+ "MESH:C551540": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D006034": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C011890": {
+  "chembl_id": "CHEMBL287556",
+  "max_phase": null,
+  "pref_name": "KOJIC ACID"
+ },
+ "MESH:C370242": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D002065": {
+  "chembl_id": "CHEMBL49",
+  "max_phase": 4.0,
+  "pref_name": "BUSPIRONE"
+ },
+ "MESH:C045651": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C005413": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C078098": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C040548": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C524106": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000600266": {
+  "chembl_id": "CHEMBL3039540",
+  "max_phase": 4.0,
+  "pref_name": "ADUCANUMAB"
+ },
+ "MESH:C529890": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D014805": {
+  "chembl_id": "CHEMBL2110563",
+  "max_phase": 4.0,
+  "pref_name": "CYANOCOBALAMIN"
+ },
+ "MESH:C020160": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D004144": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D011324": {
+  "chembl_id": "CHEMBL856",
+  "max_phase": 4.0,
+  "pref_name": "PRIMIDONE"
+ },
+ "MESH:C507035": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D013148": {
+  "chembl_id": "CHEMBL1393",
+  "max_phase": 4.0,
+  "pref_name": "SPIRONOLACTONE"
+ },
+ "MESH:D000077545": {
+  "chembl_id": "CHEMBL1095097",
+  "max_phase": 4.0,
+  "pref_name": "EPLERENONE"
+ },
+ "MESH:D009665": {
+  "chembl_id": "CHEMBL364713",
+  "max_phase": 4.0,
+  "pref_name": "NOSCAPINE"
+ },
+ "MESH:D000212": {
+  "chembl_id": "CHEMBL184",
+  "max_phase": 4.0,
+  "pref_name": "ACYCLOVIR"
+ },
+ "MESH:D015122": {
+  "chembl_id": "CHEMBL1200751",
+  "max_phase": 4.0,
+  "pref_name": "MERCAPTOPURINE"
+ },
+ "MESH:C582670": {
+  "chembl_id": "CHEMBL1738797",
+  "max_phase": 4.0,
+  "pref_name": "ALECTINIB"
+ },
+ "MESH:C021304": {
+  "chembl_id": "CHEMBL251254",
+  "max_phase": null,
+  "pref_name": "HYPEROSIDE"
+ },
+ "MESH:C024714": {
+  "chembl_id": "CHEMBL445740",
+  "max_phase": 1.0,
+  "pref_name": "BETA-CARYOPHYLLENE"
+ },
+ "MESH:C418062": {
+  "chembl_id": "CHEMBL1908306",
+  "max_phase": 2.0,
+  "pref_name": "EFLUCIMIBE"
+ },
+ "MESH:D014191": {
+  "chembl_id": "CHEMBL3989843",
+  "max_phase": 4.0,
+  "pref_name": "TRANYLCYPROMINE"
+ },
+ "MESH:C517975": {
+  "chembl_id": "CHEMBL1614701",
+  "max_phase": 4.0,
+  "pref_name": "SELUMETINIB"
+ },
+ "MESH:C042743": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D008353": {
+  "chembl_id": "CHEMBL689",
+  "max_phase": 4.0,
+  "pref_name": "MANNITOL"
+ },
+ "MESH:C401835": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000077613": {
+  "chembl_id": "CHEMBL416146",
+  "max_phase": 4.0,
+  "pref_name": "ETORICOXIB"
+ },
+ "MESH:D010615": {
+  "chembl_id": "CHEMBL16073",
+  "max_phase": 4.0,
+  "pref_name": "PHENACETIN"
+ },
+ "MESH:D013792": {
+  "chembl_id": "CHEMBL468",
+  "max_phase": 4.0,
+  "pref_name": "THALIDOMIDE"
+ },
+ "MESH:C514463": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C059006": {
+  "chembl_id": "CHEMBL73930",
+  "max_phase": null,
+  "pref_name": "TANGERETIN"
+ },
+ "MESH:C059294": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C065380": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D001285": {
+  "chembl_id": "CHEMBL517712",
+  "max_phase": 4.0,
+  "pref_name": "ATROPINE"
+ },
+ "MESH:D008874": {
+  "chembl_id": "CHEMBL655",
+  "max_phase": 4.0,
+  "pref_name": "MIDAZOLAM"
+ },
+ "MESH:C514135": {
+  "chembl_id": "CHEMBL500826",
+  "max_phase": 2.0,
+  "pref_name": "SODIUM PROPIONATE"
+ },
+ "MESH:D002087": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000085": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000068299": {
+  "chembl_id": "CHEMBL1082607",
+  "max_phase": 4.0,
+  "pref_name": "SALMETEROL XINAFOATE"
+ },
+ "MESH:C120642": {
+  "chembl_id": "CHEMBL486626",
+  "max_phase": null,
+  "pref_name": "SOPHORICOSIDE"
+ },
+ "MESH:D000077405": {
+  "chembl_id": "CHEMBL1513",
+  "max_phase": 4.0,
+  "pref_name": "IRBESARTAN"
+ },
+ "MESH:D019386": {
+  "chembl_id": "CHEMBL870",
+  "max_phase": 4.0,
+  "pref_name": "ALENDRONIC ACID"
+ },
+ "MESH:D002229": {
+  "chembl_id": "CHEMBL499915",
+  "max_phase": 4.0,
+  "pref_name": "CARBENOXOLONE"
+ },
+ "MESH:D000077333": {
+  "chembl_id": "CHEMBL1017",
+  "max_phase": 4.0,
+  "pref_name": "TELMISARTAN"
+ },
+ "MESH:C036643": {
+  "chembl_id": "CHEMBL445206",
+  "max_phase": null,
+  "pref_name": "ISOEUGENOL"
+ },
+ "MESH:D004928": {
+  "chembl_id": "CHEMBL4594473",
+  "max_phase": 2.0,
+  "pref_name": "ESCIN"
+ },
+ "MESH:D003375": {
+  "chembl_id": "CHEMBL30707",
+  "max_phase": null,
+  "pref_name": "COUMESTROL"
+ },
+ "MESH:C026411": {
+  "chembl_id": "CHEMBL266497",
+  "max_phase": 3.0,
+  "pref_name": "SORBINIL"
+ },
+ "MESH:C067172": {
+  "chembl_id": "CHEMBL10372",
+  "max_phase": 2.0,
+  "pref_name": "ZOPOLRESTAT"
+ },
+ "MESH:D015102": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C118739": {
+  "chembl_id": "CHEMBL27759",
+  "max_phase": 3.0,
+  "pref_name": "ENTINOSTAT"
+ },
+ "MESH:D000077385": {
+  "chembl_id": "CHEMBL9509",
+  "max_phase": 3.0,
+  "pref_name": "SILIBININ"
+ },
+ "MESH:C061133": {
+  "chembl_id": "CHEMBL25202",
+  "max_phase": 4.0,
+  "pref_name": "TAMIBAROTENE"
+ },
+ "MESH:C422175": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C556941": {
+  "chembl_id": "CHEMBL486415",
+  "max_phase": null,
+  "pref_name": "SWERTISIN"
+ },
+ "MESH:C528561": {
+  "chembl_id": "CHEMBL443684",
+  "max_phase": 3.0,
+  "pref_name": "NAVITOCLAX"
+ },
+ "MESH:C581095": {
+  "chembl_id": "CHEMBL146624",
+  "max_phase": 2.0,
+  "pref_name": "MITOGLITAZONE"
+ },
+ "MESH:C424804": {
+  "chembl_id": "CHEMBL449520",
+  "max_phase": null,
+  "pref_name": "ATRACTYLENOLIDE I"
+ },
+ "MESH:C448660": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C555142": {
+  "chembl_id": "CHEMBL1230165",
+  "max_phase": 2.0,
+  "pref_name": "SILMITASERTIB"
+ },
+ "MESH:D019695": {
+  "chembl_id": "CHEMBL441687",
+  "max_phase": 2.0,
+  "pref_name": "GLYCYRRHIZIN"
+ },
+ "MESH:D000077526": {
+  "chembl_id": "CHEMBL56564",
+  "max_phase": 4.0,
+  "pref_name": "TROPISETRON"
+ },
+ "MESH:C073339": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C583359": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C551803": {
+  "chembl_id": "CHEMBL1873475",
+  "max_phase": 4.0,
+  "pref_name": "IBRUTINIB"
+ },
+ "MESH:C000614721": {
+  "chembl_id": "CHEMBL3707394",
+  "max_phase": 2.0,
+  "pref_name": "SEMBRAGILINE"
+ },
+ "MESH:D012822": {
+  "chembl_id": "CHEMBL2108563",
+  "max_phase": 3.0,
+  "pref_name": "SILICON DIOXIDE"
+ },
+ "MESH:C016627": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C016517": {
+  "chembl_id": "CHEMBL155625",
+  "max_phase": 2.0,
+  "pref_name": "INDOLE-3-CARBINOL"
+ },
+ "MESH:D013943": {
+  "chembl_id": "CHEMBL29411",
+  "max_phase": 2.0,
+  "pref_name": "THYMOL"
+ },
+ "MESH:C499823": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C040527": {
+  "chembl_id": "CHEMBL392438",
+  "max_phase": null,
+  "pref_name": "LIPOXIN A4"
+ },
+ "MESH:C016167": {
+  "chembl_id": "CHEMBL1332032",
+  "max_phase": 3.0,
+  "pref_name": "TRIFLUSAL"
+ },
+ "MESH:D003520": {
+  "chembl_id": "CHEMBL1200796",
+  "max_phase": 4.0,
+  "pref_name": "CYCLOPHOSPHAMIDE"
+ },
+ "MESH:C088092": {
+  "chembl_id": "CHEMBL300982",
+  "max_phase": 2.0,
+  "pref_name": "LICOFELONE"
+ },
+ "MESH:C548611": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000431": {
+  "chembl_id": "CHEMBL545",
+  "max_phase": 4.0,
+  "pref_name": "ALCOHOL"
+ },
+ "MESH:D009271": {
+  "chembl_id": "CHEMBL19019",
+  "max_phase": 4.0,
+  "pref_name": "NALTREXONE"
+ },
+ "MESH:C000707859": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C009863": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C020972": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000600251": {
+  "chembl_id": "CHEMBL3809901",
+  "max_phase": 1.0,
+  "pref_name": "MMI-0100"
+ },
+ "MESH:D010419": {
+  "chembl_id": "CHEMBL55",
+  "max_phase": 4.0,
+  "pref_name": "PENTAMIDINE"
+ },
+ "MESH:C000608222": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C496827": {
+  "chembl_id": "CHEMBL180127",
+  "max_phase": null,
+  "pref_name": "SALUBRINAL"
+ },
+ "MESH:C004479": {
+  "chembl_id": "CHEMBL225304",
+  "max_phase": 2.0,
+  "pref_name": "PIMAGEDINE"
+ },
+ "MESH:D008776": {
+  "chembl_id": "CHEMBL1201265",
+  "max_phase": 4.0,
+  "pref_name": "METHYLPREDNISOLONE HEMISUCCINATE"
+ },
+ "MESH:C015527": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C435084": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C022306": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C090365": {
+  "chembl_id": "CHEMBL401207",
+  "max_phase": null,
+  "pref_name": "PONICIDIN"
+ },
+ "MESH:C100058": {
+  "chembl_id": "CHEMBL13883",
+  "max_phase": -1.0,
+  "pref_name": "VANILLIN"
+ },
+ "MESH:C051883": {
+  "chembl_id": "CHEMBL333950",
+  "max_phase": 3.0,
+  "pref_name": "MAXACALCITOL"
+ },
+ "MESH:C526575": {
+  "chembl_id": "CHEMBL1908391",
+  "max_phase": 3.0,
+  "pref_name": "MASITINIB"
+ },
+ "MESH:D017239": {
+  "chembl_id": "CHEMBL428647",
+  "max_phase": 4.0,
+  "pref_name": "PACLITAXEL"
+ },
+ "MESH:C495575": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C553587": {
+  "chembl_id": "CHEMBL2018302",
+  "max_phase": null,
+  "pref_name": "TUBASTATIN A"
+ },
+ "MESH:C473027": {
+  "chembl_id": "CHEMBL59030",
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D002784": {
+  "chembl_id": "CHEMBL112570",
+  "max_phase": 2.0,
+  "pref_name": "CHOLESTEROL"
+ },
+ "MESH:C000722332": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000723819": {
+  "chembl_id": "CHEMBL4297367",
+  "max_phase": 1.0,
+  "pref_name": "CP-609754"
+ },
+ "MESH:C115354": {
+  "chembl_id": "CHEMBL298734",
+  "max_phase": 4.0,
+  "pref_name": "LONAFARNIB"
+ },
+ "MESH:D009640": {
+  "chembl_id": "CHEMBL1162",
+  "max_phase": 4.0,
+  "pref_name": "NORETHINDRONE"
+ },
+ "MESH:D000077483": {
+  "chembl_id": "CHEMBL1349",
+  "max_phase": 4.0,
+  "pref_name": "VALACYCLOVIR"
+ },
+ "MESH:C067527": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D019311": {
+  "chembl_id": "CHEMBL388978",
+  "max_phase": null,
+  "pref_name": "STAUROSPORINE"
+ },
+ "MESH:D009553": {
+  "chembl_id": "CHEMBL1428",
+  "max_phase": 4.0,
+  "pref_name": "NIMODIPINE"
+ },
+ "MESH:C071262": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C583720": {
+  "chembl_id": "CHEMBL3655950",
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C583721": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C572255": {
+  "chembl_id": "CHEMBL2364628",
+  "max_phase": 2.0,
+  "pref_name": "RICOLINOSTAT"
+ },
+ "MESH:C038366": {
+  "chembl_id": "CHEMBL19449",
+  "max_phase": 4.0,
+  "pref_name": "IBUDILAST"
+ },
+ "MESH:D034261": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C114026": {
+  "chembl_id": "CHEMBL96172",
+  "max_phase": 2.0,
+  "pref_name": "EPOTHILONE D"
+ },
+ "MESH:C512715": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D019331": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C510791": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C521494": {
+  "chembl_id": "CHEMBL1182714",
+  "max_phase": 2.0,
+  "pref_name": "CEVIPABULIN"
+ },
+ "MESH:C425904": {
+  "chembl_id": "CHEMBL2103826",
+  "max_phase": 2.0,
+  "pref_name": "DAVUNETIDE"
+ },
+ "MESH:C000707052": {
+  "chembl_id": "CHEMBL3990042",
+  "max_phase": 2.0,
+  "pref_name": "GOSURANEMAB"
+ },
+ "MESH:C016299": {
+  "chembl_id": "CHEMBL13045",
+  "max_phase": null,
+  "pref_name": "CHELERYTHRINE"
+ },
+ "MESH:D000077767": {
+  "chembl_id": "CHEMBL483254",
+  "max_phase": 4.0,
+  "pref_name": "PANOBINOSTAT"
+ },
+ "MESH:C067070": {
+  "chembl_id": "CHEMBL274445",
+  "max_phase": null,
+  "pref_name": "TRAPOXIN A"
+ },
+ "MESH:D014271": {
+  "chembl_id": "CHEMBL1129",
+  "max_phase": 4.0,
+  "pref_name": "TRIFLURIDINE"
+ },
+ "MESH:C000613754": {
+  "chembl_id": "CHEMBL235668",
+  "max_phase": 4.0,
+  "pref_name": "TIPIRACIL"
+ },
+ "MESH:C010680": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D005839": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000069583": {
+  "chembl_id": "CHEMBL1059",
+  "max_phase": 4.0,
+  "pref_name": "PREGABALIN"
+ },
+ "MESH:C000598618": {
+  "chembl_id": "CHEMBL3545125",
+  "max_phase": 3.0,
+  "pref_name": "MIROGABALIN"
+ },
+ "MESH:C075773": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D014196": {
+  "chembl_id": "CHEMBL621",
+  "max_phase": 4.0,
+  "pref_name": "TRAZODONE"
+ },
+ "MESH:C061481": {
+  "chembl_id": "CHEMBL371523",
+  "max_phase": -1.0,
+  "pref_name": "DIBENZOYLMETHANE"
+ },
+ "MESH:D000077334": {
+  "chembl_id": "CHEMBL911",
+  "max_phase": 4.0,
+  "pref_name": "ZOLPIDEM"
+ },
+ "MESH:C576403": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D009828": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000077867": {
+  "chembl_id": "CHEMBL1324",
+  "max_phase": 4.0,
+  "pref_name": "TOLCAPONE"
+ },
+ "MESH:D016190": {
+  "chembl_id": "CHEMBL1351",
+  "max_phase": 4.0,
+  "pref_name": "CARBOPLATIN"
+ },
+ "MESH:D002997": {
+  "chembl_id": "CHEMBL415",
+  "max_phase": 4.0,
+  "pref_name": "CLOMIPRAMINE"
+ },
+ "MESH:C411671": {
+  "chembl_id": "CHEMBL498270",
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D064586": {
+  "chembl_id": "CHEMBL2097002",
+  "max_phase": 3.0,
+  "pref_name": "SELENIC ACID"
+ },
+ "MESH:C492919": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C001277": {
+  "chembl_id": "CHEMBL278315",
+  "max_phase": 2.0,
+  "pref_name": "GELDANAMYCIN"
+ },
+ "MESH:D003523": {
+  "chembl_id": "CHEMBL771",
+  "max_phase": 4.0,
+  "pref_name": "CYCLOSERINE"
+ },
+ "MESH:C514026": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C552256": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D008140": {
+  "chembl_id": "CHEMBL580",
+  "max_phase": 4.0,
+  "pref_name": "LORAZEPAM"
+ },
+ "MESH:D000068180": {
+  "chembl_id": "CHEMBL1112",
+  "max_phase": 4.0,
+  "pref_name": "ARIPIPRAZOLE"
+ },
+ "MESH:D000069348": {
+  "chembl_id": "CHEMBL3188993",
+  "max_phase": 4.0,
+  "pref_name": "QUETIAPINE FUMARATE"
+ },
+ "MESH:D016642": {
+  "chembl_id": "CHEMBL894",
+  "max_phase": 4.0,
+  "pref_name": "BUPROPION"
+ },
+ "MESH:D011280": {
+  "chembl_id": "CHEMBL210952",
+  "max_phase": 2.0,
+  "pref_name": "ELTANOLONE"
+ },
+ "MESH:D014451": {
+  "chembl_id": "CHEMBL454801",
+  "max_phase": 3.0,
+  "pref_name": "UBIDECARENONE"
+ },
+ "MESH:C429014": {
+  "chembl_id": "CHEMBL1229093",
+  "max_phase": 2.0,
+  "pref_name": "MITOQUINONE CATION"
+ },
+ "MESH:C571715": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C005134": {
+  "chembl_id": "CHEMBL43612",
+  "max_phase": null,
+  "pref_name": "JUGLONE"
+ },
+ "MESH:C558317": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C013592": {
+  "chembl_id": "CHEMBL464825",
+  "max_phase": null,
+  "pref_name": "MANGIFERIN"
+ },
+ "MESH:D011691": {
+  "chembl_id": "CHEMBL469912",
+  "max_phase": 2.0,
+  "pref_name": "PUROMYCIN"
+ },
+ "MESH:D009661": {
+  "chembl_id": "CHEMBL445",
+  "max_phase": 4.0,
+  "pref_name": "NORTRIPTYLINE"
+ },
+ "MESH:C064758": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000077236": {
+  "chembl_id": "CHEMBL220492",
+  "max_phase": 4.0,
+  "pref_name": "TOPIRAMATE"
+ },
+ "MESH:C002979": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D004229": {
+  "chembl_id": "CHEMBL406270",
+  "max_phase": null,
+  "pref_name": "DITHIOTHREITOL"
+ },
+ "MESH:D000638": {
+  "chembl_id": "CHEMBL633",
+  "max_phase": 4.0,
+  "pref_name": "AMIODARONE"
+ },
+ "MESH:D010121": {
+  "chembl_id": "CHEMBL395429",
+  "max_phase": 4.0,
+  "pref_name": "OXYTOCIN"
+ },
+ "MESH:D011802": {
+  "chembl_id": "CHEMBL1294",
+  "max_phase": 4.0,
+  "pref_name": "QUINIDINE"
+ },
+ "MESH:C000721055": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D006220": {
+  "chembl_id": "CHEMBL54",
+  "max_phase": 4.0,
+  "pref_name": "HALOPERIDOL"
+ },
+ "MESH:C028513": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D001569": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C520571": {
+  "chembl_id": "CHEMBL3545157",
+  "max_phase": 2.0,
+  "pref_name": "TIDEGLUSIB"
+ },
+ "MESH:C511975": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C000606649": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D004917": {
+  "chembl_id": "CHEMBL532",
+  "max_phase": 4.0,
+  "pref_name": "ERYTHROMYCIN"
+ },
+ "MESH:C103499": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D060172": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C071482": {
+  "chembl_id": "CHEMBL92708",
+  "max_phase": null,
+  "pref_name": "CALPEPTIN"
+ },
+ "MESH:D004640": {
+  "chembl_id": "CHEMBL50588",
+  "max_phase": 4.0,
+  "pref_name": "EMETINE"
+ },
+ "MESH:D004147": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D011078": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D011084": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C111855": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D000072317": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D001564": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:C037184": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ },
+ "MESH:D002746": {
+  "chembl_id": "CHEMBL71",
+  "max_phase": 4.0,
+  "pref_name": "CHLORPROMAZINE"
+ },
+ "MESH:D002998": {
+  "chembl_id": "CHEMBL452",
+  "max_phase": 4.0,
+  "pref_name": "CLONAZEPAM"
+ },
+ "MESH:D006582": {
+  "chembl_id": "CHEMBL496",
+  "max_phase": 4.0,
+  "pref_name": "HEXACHLOROPHENE"
+ },
+ "MESH:C581313": {
+  "chembl_id": "CHEMBL3187723",
+  "max_phase": 4.0,
+  "pref_name": "BINIMETINIB"
+ },
+ "MESH:C000590926": {
+  "chembl_id": "CHEMBL3301572",
+  "max_phase": 4.0,
+  "pref_name": "NUSINERSEN"
+ },
+ "MESH:C000629884": {
+  "chembl_id": "CHEMBL4297528",
+  "max_phase": 4.0,
+  "pref_name": "RISDIPLAM"
+ },
+ "MESH:C531237": {
+  "chembl_id": null,
+  "max_phase": null,
+  "pref_name": null
+ }
+}

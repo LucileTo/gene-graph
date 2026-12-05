@@ -133,7 +133,7 @@ Create a `.env` file (never commit it):
 NCBI_EMAIL=...
 NCBI_API_KEY=...        # optional
 LLM_BASE_URL=https://openrouter.ai/api/v1
-LLM_API_KEY=...         # OpenRouter key
+open_router_api_key=...   # OpenRouter key
 LLM_MODEL=openai/gpt-oss-120b   # must support JSON mode
 NEO4J_URI=bolt://localhost:7687
 NEO4J_USER=neo4j
@@ -158,7 +158,7 @@ articles published before 2021 tested in ALS clinical trials from 2021 more ofte
 Both are approved drugs (ChEMBL max_phase 4) of the pre-2021 graph. Trials are searched with the graph name and the
 ChEMBL preferred name.
 
-The LLM has no command-line option: change it with `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL` in `.env`.
+The LLM has no command-line option: change it with `LLM_BASE_URL`, `open_router_api_key` and `LLM_MODEL` in `.env`.
 
 To run the tests (pure functions only: no network, no LLM, no Neo4j):
 

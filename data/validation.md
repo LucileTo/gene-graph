@@ -1,0 +1,226 @@
+# Validation report
+
+## 1. Pipeline
+
+PubMed queries, one per mechanism (an article found by several queries is downloaded once):
+
+| Mechanism | Articles on PubMed | Articles kept | Query |
+| --- | --- | --- | --- |
+| autophagy | 2414 | 500 | `(("Autophagy"[MeSH] OR autophag*[tiab]) AND (inhibitor*[tiab] OR activator*[tiab] OR inducer*[tiab] OR agonist*[tiab] OR "drug therapy"[Subheading] OR "Drug Therapy"[MeSH]) AND ("Neurodegenerative Diseases"[MeSH] OR neurodegenerat*[tiab])) NOT "Amyotrophic Lateral Sclerosis"[Majr] NOT review[pt] AND hasabstract` |
+| oxidative stress | 7448 | 500 | `(("Oxidative Stress"[MeSH] OR "oxidative stress"[tiab]) AND (inhibitor*[tiab] OR activator*[tiab] OR inducer*[tiab] OR agonist*[tiab] OR "drug therapy"[Subheading] OR "Drug Therapy"[MeSH]) AND ("Neurodegenerative Diseases"[MeSH] OR neurodegenerat*[tiab])) NOT "Amyotrophic Lateral Sclerosis"[Majr] NOT review[pt] AND hasabstract` |
+| excitotoxicity | 978 | 500 | `((excitotoxic*[tiab]) AND (inhibitor*[tiab] OR activator*[tiab] OR inducer*[tiab] OR agonist*[tiab] OR "drug therapy"[Subheading] OR "Drug Therapy"[MeSH]) AND ("Neurodegenerative Diseases"[MeSH] OR neurodegenerat*[tiab])) NOT "Amyotrophic Lateral Sclerosis"[Majr] NOT review[pt] AND hasabstract` |
+| neuroinflammation | 6453 | 500 | `((neuroinflammat*[tiab]) AND (inhibitor*[tiab] OR activator*[tiab] OR inducer*[tiab] OR agonist*[tiab] OR "drug therapy"[Subheading] OR "Drug Therapy"[MeSH]) AND ("Neurodegenerative Diseases"[MeSH] OR neurodegenerat*[tiab])) NOT "Amyotrophic Lateral Sclerosis"[Majr] NOT review[pt] AND hasabstract` |
+| axonal transport | 133 | 133 | `(("Axonal Transport"[MeSH] OR "axonal transport"[tiab]) AND (inhibitor*[tiab] OR activator*[tiab] OR inducer*[tiab] OR agonist*[tiab] OR "drug therapy"[Subheading] OR "Drug Therapy"[MeSH]) AND ("Neurodegenerative Diseases"[MeSH] OR neurodegenerat*[tiab])) NOT "Amyotrophic Lateral Sclerosis"[Majr] NOT review[pt] AND hasabstract` |
+| TDP-43 proteinopathy | 606 | 500 | `(("TDP-43 Proteinopathies"[MeSH] OR "TDP-43"[tiab] OR TARDBP[tiab]) AND (inhibitor*[tiab] OR activator*[tiab] OR inducer*[tiab] OR agonist*[tiab] OR "drug therapy"[Subheading] OR "Drug Therapy"[MeSH]) AND ("Neurodegenerative Diseases"[MeSH] OR neurodegenerat*[tiab])) NOT "Amyotrophic Lateral Sclerosis"[Majr] NOT review[pt] AND hasabstract` |
+
+| Step | Value |
+| --- | --- |
+| Date range | 2005 to 2026 |
+| Articles downloaded | 2489 |
+| Downloaded articles mentioning ALS | 299 |
+| Articles published before 2021 | 1402 |
+| Articles annotated by PubTator | 2480 |
+| Articles sent to the LLM | 2455 |
+| Articles skipped (no entity) | 24 |
+| Articles in error | 1 |
+| LLM model | openai/gpt-oss-120b |
+| Prompt version | v6-model-toxins-formulations |
+| PubMed run date | 2026-12-05 |
+
+## 2. LLM extraction statistics
+
+One relation = one relation extracted by the LLM from one article. Nodes are counted in the merged graph.
+
+| Relations | Count |
+| --- | --- |
+| Accepted | 4953 |
+| Rejected | 1387 |
+| Negated (accepted, not loaded in the graph) | 20 |
+
+### Rejection reasons
+
+| Reason | Count |
+| --- | --- |
+| unnormalized_entity | 1049 |
+| als_excluded | 202 |
+| evidence_not_found | 61 |
+| wrong_entity_types | 53 |
+| unknown_entity | 16 |
+| self_relation | 6 |
+
+### Accepted relations by type
+
+| Relation | Count |
+| --- | --- |
+| involved_in | 1907 |
+| inhibits | 1371 |
+| tested | 1166 |
+| activates | 462 |
+| treatment | 47 |
+
+### Accepted relations by evidence level
+
+| Evidence level | Count |
+| --- | --- |
+| in_vivo | 2474 |
+| not_stated | 1366 |
+| in_vitro | 874 |
+| human | 222 |
+| in_silico | 17 |
+
+### Accepted relations by certainty
+
+| Certainty | Count |
+| --- | --- |
+| established | 4384 |
+| suggested | 569 |
+
+### Nodes by type
+
+| Type | Count |
+| --- | --- |
+| Molecule | 865 |
+| Disease | 97 |
+| Mechanism | 6 |
+
+## 3. Known ALS molecules
+
+Does the graph rediscover molecules already known in ALS, from the literature on other diseases? Searched by MeSH id (KNOWN_ALS_MOLECULES in src/graph_model.py), or else by name, case-insensitive, including the mentions found by PubTator. "Beneficial direction" follows the order of the mechanisms. "Candidate" = at least one effect on a mechanism in the beneficial direction. "Articles mentioning ALS" counts the supporting articles with ALS or motor neuron disease in their MeSH terms, title or abstract, or an ALS entity found by PubTator.
+
+| Molecule | Found | Candidate | Mechanisms | Beneficial direction in ALS | Articles | Articles mentioning ALS |
+| --- | --- | --- | --- | --- | --- | --- |
+| riluzole | yes | yes | inhibits excitotoxicity; inhibits TDP-43 proteinopathy; inhibits neuroinflammation | yes; yes; yes | 10 | 6 |
+| edaravone | yes | yes | inhibits oxidative stress; inhibits neuroinflammation | yes; yes | 5 | 2 |
+| sodium phenylbutyrate | yes | no |  |  | 1 | 1 |
+| tauroursodeoxycholic acid | yes | yes | activates autophagy; inhibits neuroinflammation | yes; yes | 2 | 0 |
+| masitinib | yes | yes | inhibits neuroinflammation | yes | 1 | 0 |
+| ibudilast | yes | yes | inhibits neuroinflammation; activates axonal transport; activates autophagy; inhibits TDP-43 proteinopathy | yes; yes; yes; yes | 2 | 1 |
+| sirolimus | yes | yes | activates autophagy; inhibits neuroinflammation; inhibits oxidative stress; inhibits TDP-43 proteinopathy | yes; yes; yes; yes | 36 | 4 |
+| lithium | yes | yes | activates autophagy; activates autophagy; inhibits oxidative stress; inhibits excitotoxicity; inhibits excitotoxicity | yes; yes; yes; yes; yes | 13 | 0 |
+| ceftriaxone | yes | yes | inhibits excitotoxicity | yes | 4 | 0 |
+| minocycline | yes | yes | inhibits oxidative stress; inhibits neuroinflammation; activates axonal transport | yes; yes; yes | 10 | 2 |
+| memantine | yes | yes | inhibits oxidative stress; inhibits excitotoxicity; inhibits neuroinflammation | yes; yes; yes | 42 | 0 |
+| coenzyme Q10 | yes | yes | activates autophagy; inhibits oxidative stress; inhibits oxidative stress | yes; yes; yes | 7 | 1 |
+| pioglitazone | yes | yes | inhibits oxidative stress; inhibits neuroinflammation | yes; yes | 4 | 0 |
+| tamoxifen | yes | yes | activates autophagy | yes | 2 | 1 |
+| dexpramipexole | found by name | yes | activates autophagy; inhibits neuroinflammation; inhibits oxidative stress | yes; yes; yes | 11 | 0 |
+| creatine | yes | yes | inhibits excitotoxicity; inhibits oxidative stress; inhibits neuroinflammation | yes; yes; yes | 4 | 1 |
+| vitamin E | yes | yes | inhibits oxidative stress; inhibits oxidative stress; inhibits neuroinflammation | yes; yes; yes | 10 | 0 |
+| celecoxib | yes | yes | inhibits neuroinflammation | yes | 2 | 1 |
+| talampanel | no | no |  |  | 0 | 0 |
+| methylcobalamin | no | no |  |  | 0 | 0 |
+
+**17 / 20 found as candidates (beneficial direction)**
+
+18 / 20 present in the graph
+
+## 4. Manual check sample
+
+20 relations drawn at random (seed 42) among the relations accepted per article.
+
+| # | PMID | Year | Subject | Relation | Object | Evidence level | Evidence sentence | Correct (yes / partly / no) | Comment |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | [24938171](https://pubmed.ncbi.nlm.nih.gov/24938171/) | 2014 | Caffeine | activates | autophagy | in_vitro | The protein expression of the autophagosomal marker, LC3‑II, was increased by caffeine in a dose‑dependent manner, and the autophagy induced by caffeine protected the neuronal cells against PrP(106‑126)‑induced cell death. |  |  |
+| 2 | [34199295](https://pubmed.ncbi.nlm.nih.gov/34199295/) | 2021 | butylidenephthalide | activates | autophagy | in_vivo | n-BP-promoted autophagy protected the loss of Purkinje cell in the cerebellum that regulates the network associated with motor functions. |  |  |
+| 3 | [27230386](https://pubmed.ncbi.nlm.nih.gov/27230386/) | 2016 | oxidative stress | involved_in | Alzheimer Disease | not_stated | Alzheimer's disease is a multifactorial disease that is characterized mainly by Amyloid-beta (A-beta) deposits, cholinergic deficit and extensive metal (copper, iron)-induced oxidative stress. |  |  |
+| 4 | [37658797](https://pubmed.ncbi.nlm.nih.gov/37658797/) | 2024 | naringin | inhibits | oxidative stress | in_vivo | The neuro-protective effect of Citrus trifoliata extract was achieved through the antioxidant and anti-inflammatory activities of its flavonoids, particularly hesperidin and naringin. |  |  |
+| 5 | [31430865](https://pubmed.ncbi.nlm.nih.gov/31430865/) | 2019 | neuroinflammation | involved_in | Parkinson Disease | not_stated | These conditions lead to neuronal cell death in aging-related neurodegenerative disorders such as Alzheimer's disease (AD) and Parkinson's disease. |  |  |
+| 6 | [40316879](https://pubmed.ncbi.nlm.nih.gov/40316879/) | 2025 | Docosahexaenoic Acids | inhibits | oxidative stress | in_vitro | DHA treatment reduced PAD4 expression, enhanced autophagy-related gene expression, and attenuated inflammatory and oxidative stress markers. |  |  |
+| 7 | [31180515](https://pubmed.ncbi.nlm.nih.gov/31180515/) | 2019 | autophagy | involved_in | Parkinson Disease | in_vitro | Furthermore, the results suggested that the underlying mechanism for the SAL-induced protection of PD model neurons may involve the preservation of autophagy, which attenuates the phosphorylation of alpha-syn in neurons predominantly via mTOR/p70S6K, and is independent of the PI3K/Akt signaling pathway. |  |  |
+| 8 | [36379926](https://pubmed.ncbi.nlm.nih.gov/36379926/) | 2022 | neuroinflammation | involved_in | Glaucoma | in_vivo | Peptains block RGC somal and axonal damage and neuroinflammation in animal models of glaucoma. |  |  |
+| 9 | [40619245](https://pubmed.ncbi.nlm.nih.gov/40619245/) | 2025 | PNU-282987 | tested | Alzheimer Disease | in_vivo | PNU282987 injection reduced Abeta accumulation in the brain of a mouse model. |  |  |
+| 10 | [41571758](https://pubmed.ncbi.nlm.nih.gov/41571758/) | 2026 | TDP-43 proteinopathy | involved_in | Neurodegenerative Diseases | not_stated | TDP-43 proteinopathies, such as amyotrophic lateral sclerosis (ALS) and frontotemporal dementia (FTD), are marked by the pathological cytoplasmic accumulation of TAR DNA-binding protein 43 (TDP-43), leading to progressive neuronal dysfunction and degeneration. |  |  |
+| 11 | [26930443](https://pubmed.ncbi.nlm.nih.gov/26930443/) | 2016 | neuroinflammation | involved_in | Neuroinflammatory Diseases | in_vivo | The lesion was accompanied by severe and progressive neuroinflammation |  |  |
+| 12 | [37494840](https://pubmed.ncbi.nlm.nih.gov/37494840/) | 2023 | autophagy | involved_in | Tauopathies | in_vivo | clemastine fumarate indeed triggered autophagy and promoted the degradation of Tau protein |  |  |
+| 13 | [31783699](https://pubmed.ncbi.nlm.nih.gov/31783699/) | 2019 | Verapamil | tested | CLN3 disease | in_vitro | Follow-up analysis on fluspirilene, nicardipine, and verapamil, in particular, confirmed activity in reducing GFP-LC3 vesicle burden, while also demonstrating activity in normalizing lysosomal positioning and, for verapamil, in promoting storage material clearance in CLN3 disease neuronal cells. |  |  |
+| 14 | [32568105](https://pubmed.ncbi.nlm.nih.gov/32568105/) | 2020 | fasudil | tested | Parkinson Disease | in_vivo | treatment with Fasudil (5 mg/kg rat weight/day) for 8 weeks significantly improved the motor deficits in the Cylinder and Rotarod tests. |  |  |
+| 15 | [27055779](https://pubmed.ncbi.nlm.nih.gov/27055779/) | 2017 | oxidative stress | involved_in | Neurodegenerative Diseases | not_stated | oxidative stress is the cause of neurodegeneration in numerous neurodegenerative or inflammatory disease situations. |  |  |
+| 16 | [24266731](https://pubmed.ncbi.nlm.nih.gov/24266731/) | 2013 | oxidative stress | involved_in | Neurodegenerative Diseases | in_vivo | Here, we report the in vivo characteristics of custom-synthesized cerium oxide nanoparticles (CeNPs) in an animal model of immunological and free-radical mediated oxidative injury leading to neurodegenerative disease. |  |  |
+| 17 | [41520885](https://pubmed.ncbi.nlm.nih.gov/41520885/) | 2026 | swertisin | inhibits | neuroinflammation | in_vivo | Swertisin improved learning and memory in 5XFAD mice while reducing Abeta deposition and neuroinflammation. |  |  |
+| 18 | [25624003](https://pubmed.ncbi.nlm.nih.gov/25624003/) | 2015 | binimetinib | tested | Frontotemporal Lobar Degeneration | in_vitro | In this work, we have investigated the effects of PGRN enhancers drugs and ERK1/2 inhibitors, in these cellular models of PGRN-deficient FTLD. |  |  |
+| 19 | [27695292](https://pubmed.ncbi.nlm.nih.gov/27695292/) | 2016 | autophagy | involved_in | Nerve Degeneration | in_vitro | Autophagic clearance of the insoluble aggregates demonstrated the feasibility of OC-13 in alleviating neuronal disorders because of expanded glutamine stretches. |  |  |
+| 20 | [39589168](https://pubmed.ncbi.nlm.nih.gov/39589168/) | 2026 | axonal transport | involved_in | Glaucoma | in_vivo | Glaucoma directly impairs retinal ganglion cells and their axons, leading to axonal transport dysfuntion, subsequently causing secondary damage to anterior or posterior ends of the visual system. |  |  |
+
+Correct = right entities, right relation and direction, right evidence level, and the sentence really supports the relation.
+
+## 5. Objective 3: pre-2021 candidates and later ALS clinical trials
+
+Graph rebuilt from the articles published from 2005 to 2020 only. Top candidates and random molecules are both approved drugs (ChEMBL max_phase 4) of this graph. Top 30 candidates (same rule and ranking as the Candidates page) compared with 30 molecules drawn at random (seed 42) among the other approved drugs of this graph. ALS trials searched on ClinicalTrials.gov (condition: amyotrophic lateral sclerosis, intervention: graph name and ChEMBL preferred name, merged without duplicate NCT ids) and split by start date; trials without a start date are left out.
+
+Articles published before 2021: **1402**. Approved drugs in the pre-2021 graph: **181**
+
+### Top 30 candidates
+
+| Rank | Molecule | Trials before 2021 | Trials from 2021 | NCT ids |
+| --- | --- | --- | --- | --- |
+| 1 | Sirolimus | 1 | 0 | [NCT03359538](https://clinicaltrials.gov/study/NCT03359538) |
+| 2 | Memantine | 5 | 0 | [NCT00353665](https://clinicaltrials.gov/study/NCT00353665), [NCT00409721](https://clinicaltrials.gov/study/NCT00409721), [NCT01020331](https://clinicaltrials.gov/study/NCT01020331), [NCT02118727](https://clinicaltrials.gov/study/NCT02118727), [NCT04302870](https://clinicaltrials.gov/study/NCT04302870) |
+| 3 | Minocycline | 2 | 0 | [NCT00047723](https://clinicaltrials.gov/study/NCT00047723), [NCT00355576](https://clinicaltrials.gov/study/NCT00355576) |
+| 4 | Vitamin E | 2 | 1 | [NCT00372879](https://clinicaltrials.gov/study/NCT00372879), [NCT04140136](https://clinicaltrials.gov/study/NCT04140136), [NCT04244630](https://clinicaltrials.gov/study/NCT04244630) |
+| 5 | Deferoxamine | 0 | 0 |  |
+| 6 | Progesterone | 0 | 0 |  |
+| 7 | Dexamethasone | 0 | 1 | [NCT07539662](https://clinicaltrials.gov/study/NCT07539662) |
+| 8 | Nicotine | 0 | 0 |  |
+| 9 | rofecoxib | 0 | 0 |  |
+| 10 | Atorvastatin | 0 | 0 |  |
+| 11 | Pramipexole | 11 | 0 | [NCT00140218](https://clinicaltrials.gov/study/NCT00140218), [NCT00600873](https://clinicaltrials.gov/study/NCT00600873), [NCT00647296](https://clinicaltrials.gov/study/NCT00647296), [NCT00931944](https://clinicaltrials.gov/study/NCT00931944), [NCT01281189](https://clinicaltrials.gov/study/NCT01281189), [NCT01424163](https://clinicaltrials.gov/study/NCT01424163), [NCT01424176](https://clinicaltrials.gov/study/NCT01424176), [NCT01449578](https://clinicaltrials.gov/study/NCT01449578), [NCT01511029](https://clinicaltrials.gov/study/NCT01511029), [NCT01536249](https://clinicaltrials.gov/study/NCT01536249), [NCT01622088](https://clinicaltrials.gov/study/NCT01622088) |
+| 12 | Berberine | 0 | 0 |  |
+| 13 | temsirolimus | 1 | 0 | [NCT03359538](https://clinicaltrials.gov/study/NCT03359538) |
+| 14 | Edaravone | 12 | 5 | [NCT00330681](https://clinicaltrials.gov/study/NCT00330681), [NCT00415519](https://clinicaltrials.gov/study/NCT00415519), [NCT00424463](https://clinicaltrials.gov/study/NCT00424463), [NCT01492686](https://clinicaltrials.gov/study/NCT01492686), [NCT03272802](https://clinicaltrials.gov/study/NCT03272802), [NCT04097158](https://clinicaltrials.gov/study/NCT04097158), [NCT04176224](https://clinicaltrials.gov/study/NCT04176224), [NCT04254913](https://clinicaltrials.gov/study/NCT04254913), [NCT04259255](https://clinicaltrials.gov/study/NCT04259255), [NCT04391361](https://clinicaltrials.gov/study/NCT04391361), [NCT04569084](https://clinicaltrials.gov/study/NCT04569084), [NCT04577404](https://clinicaltrials.gov/study/NCT04577404), [NCT05151471](https://clinicaltrials.gov/study/NCT05151471), [NCT05178810](https://clinicaltrials.gov/study/NCT05178810), [NCT05568615](https://clinicaltrials.gov/study/NCT05568615), [NCT07138014](https://clinicaltrials.gov/study/NCT07138014), [NCT07467746](https://clinicaltrials.gov/study/NCT07467746) |
+| 15 | Acetylcysteine | 1 | 1 | [NCT04557410](https://clinicaltrials.gov/study/NCT04557410), [NCT07414212](https://clinicaltrials.gov/study/NCT07414212) |
+| 16 | Metformin | 1 | 0 | [NCT04220021](https://clinicaltrials.gov/study/NCT04220021) |
+| 17 | Probucol | 0 | 0 |  |
+| 18 | Verapamil | 0 | 0 |  |
+| 19 | ursodoxicoltaurine | 5 | 5 | [NCT00877604](https://clinicaltrials.gov/study/NCT00877604), [NCT03127514](https://clinicaltrials.gov/study/NCT03127514), [NCT03488524](https://clinicaltrials.gov/study/NCT03488524), [NCT03800524](https://clinicaltrials.gov/study/NCT03800524), [NCT04516096](https://clinicaltrials.gov/study/NCT04516096), [NCT04244630](https://clinicaltrials.gov/study/NCT04244630), [NCT04987671](https://clinicaltrials.gov/study/NCT04987671), [NCT05021536](https://clinicaltrials.gov/study/NCT05021536), [NCT05619783](https://clinicaltrials.gov/study/NCT05619783), [NCT05753852](https://clinicaltrials.gov/study/NCT05753852) |
+| 20 | Etoricoxib | 0 | 0 |  |
+| 21 | Melatonin | 0 | 1 | [NCT06429059](https://clinicaltrials.gov/study/NCT06429059) |
+| 22 | Testosterone | 1 | 0 | [NCT00004771](https://clinicaltrials.gov/study/NCT00004771) |
+| 23 | Riluzole | 33 | 13 | [NCT00231140](https://clinicaltrials.gov/study/NCT00231140), [NCT00353665](https://clinicaltrials.gov/study/NCT00353665), [NCT00403104](https://clinicaltrials.gov/study/NCT00403104), [NCT00542412](https://clinicaltrials.gov/study/NCT00542412), [NCT00560287](https://clinicaltrials.gov/study/NCT00560287), [NCT00635960](https://clinicaltrials.gov/study/NCT00635960), [NCT00690118](https://clinicaltrials.gov/study/NCT00690118), [NCT00694941](https://clinicaltrials.gov/study/NCT00694941), [NCT00818389](https://clinicaltrials.gov/study/NCT00818389), [NCT00868166](https://clinicaltrials.gov/study/NCT00868166), [NCT00876772](https://clinicaltrials.gov/study/NCT00876772), [NCT01020331](https://clinicaltrials.gov/study/NCT01020331), [NCT01277315](https://clinicaltrials.gov/study/NCT01277315), [NCT01285583](https://clinicaltrials.gov/study/NCT01285583), [NCT01378676](https://clinicaltrials.gov/study/NCT01378676), [NCT01486849](https://clinicaltrials.gov/study/NCT01486849), [NCT01709149](https://clinicaltrials.gov/study/NCT01709149), [NCT01879241](https://clinicaltrials.gov/study/NCT01879241), [NCT02166944](https://clinicaltrials.gov/study/NCT02166944), [NCT02238626](https://clinicaltrials.gov/study/NCT02238626), [NCT02588677](https://clinicaltrials.gov/study/NCT02588677), [NCT02645461](https://clinicaltrials.gov/study/NCT02645461), [NCT03039673](https://clinicaltrials.gov/study/NCT03039673), [NCT03272802](https://clinicaltrials.gov/study/NCT03272802), [NCT03359538](https://clinicaltrials.gov/study/NCT03359538), [NCT03457753](https://clinicaltrials.gov/study/NCT03457753), [NCT03520517](https://clinicaltrials.gov/study/NCT03520517), [NCT03679975](https://clinicaltrials.gov/study/NCT03679975), [NCT03693781](https://clinicaltrials.gov/study/NCT03693781), [NCT04326283](https://clinicaltrials.gov/study/NCT04326283), [NCT04454840](https://clinicaltrials.gov/study/NCT04454840), [NCT04518540](https://clinicaltrials.gov/study/NCT04518540), [NCT04950933](https://clinicaltrials.gov/study/NCT04950933), [NCT03127267](https://clinicaltrials.gov/study/NCT03127267), [NCT04745299](https://clinicaltrials.gov/study/NCT04745299), [NCT04820478](https://clinicaltrials.gov/study/NCT04820478), [NCT05508074](https://clinicaltrials.gov/study/NCT05508074), [NCT06676423](https://clinicaltrials.gov/study/NCT06676423), [NCT07093268](https://clinicaltrials.gov/study/NCT07093268), [NCT07138014](https://clinicaltrials.gov/study/NCT07138014), [NCT07142291](https://clinicaltrials.gov/study/NCT07142291), [NCT07174492](https://clinicaltrials.gov/study/NCT07174492), [NCT07414212](https://clinicaltrials.gov/study/NCT07414212), [NCT07467746](https://clinicaltrials.gov/study/NCT07467746), [NCT07813858](https://clinicaltrials.gov/study/NCT07813858), [NCT07834450](https://clinicaltrials.gov/study/NCT07834450) |
+| 24 | Caffeine | 1 | 2 | [NCT02655614](https://clinicaltrials.gov/study/NCT02655614), [NCT05292690](https://clinicaltrials.gov/study/NCT05292690), [NCT07883590](https://clinicaltrials.gov/study/NCT07883590) |
+| 25 | Methylene Blue | 0 | 0 |  |
+| 26 | ibudilast | 3 | 0 | [NCT02238626](https://clinicaltrials.gov/study/NCT02238626), [NCT02714036](https://clinicaltrials.gov/study/NCT02714036), [NCT04057898](https://clinicaltrials.gov/study/NCT04057898) |
+| 27 | Celecoxib | 3 | 1 | [NCT00355576](https://clinicaltrials.gov/study/NCT00355576), [NCT04090684](https://clinicaltrials.gov/study/NCT04090684), [NCT04165850](https://clinicaltrials.gov/study/NCT04165850), [NCT05357950](https://clinicaltrials.gov/study/NCT05357950) |
+| 28 | Fluoxetine | 0 | 0 |  |
+| 29 | Galantamine | 0 | 0 |  |
+| 30 | Ibuprofen | 0 | 0 |  |
+
+### Random molecules
+
+| Rank | Molecule | Trials before 2021 | Trials from 2021 | NCT ids |
+| --- | --- | --- | --- | --- |
+| 1 | Pioglitazone | 2 | 0 | [NCT00690118](https://clinicaltrials.gov/study/NCT00690118), [NCT00919555](https://clinicaltrials.gov/study/NCT00919555) |
+| 2 | plerixafor | 0 | 0 |  |
+| 3 | Cysteine | 1 | 2 | [NCT04557410](https://clinicaltrials.gov/study/NCT04557410), [NCT04244630](https://clinicaltrials.gov/study/NCT04244630), [NCT07414212](https://clinicaltrials.gov/study/NCT07414212) |
+| 4 | Carbidopa | 1 | 0 | [NCT03929068](https://clinicaltrials.gov/study/NCT03929068) |
+| 5 | Auranofin | 0 | 0 |  |
+| 6 | Zolpidem | 0 | 0 |  |
+| 7 | Olive Oil | 0 | 2 | [NCT07178067](https://clinicaltrials.gov/study/NCT07178067), [NCT07625605](https://clinicaltrials.gov/study/NCT07625605) |
+| 8 | Bupropion | 0 | 0 |  |
+| 9 | Sitagliptin Phosphate | 0 | 0 |  |
+| 10 | Piracetam | 0 | 0 |  |
+| 11 | abacavir | 1 | 2 | [NCT02868580](https://clinicaltrials.gov/study/NCT02868580), [NCT05193994](https://clinicaltrials.gov/study/NCT05193994), [NCT06658977](https://clinicaltrials.gov/study/NCT06658977) |
+| 12 | montelukast | 0 | 0 |  |
+| 13 | Rituximab | 0 | 0 |  |
+| 14 | Ascorbic Acid | 0 | 0 |  |
+| 15 | Betaine | 0 | 0 |  |
+| 16 | Vitamin D | 2 | 0 | [NCT01823380](https://clinicaltrials.gov/study/NCT01823380), [NCT02893605](https://clinicaltrials.gov/study/NCT02893605) |
+| 17 | Sodium Benzoate | 0 | 0 |  |
+| 18 | Allopurinol | 0 | 0 |  |
+| 19 | Phenacetin | 0 | 0 |  |
+| 20 | Aspirin | 0 | 0 |  |
+| 21 | Spironolactone | 0 | 0 |  |
+| 22 | Dantrolene | 0 | 0 |  |
+| 23 | vinpocetine | 0 | 0 |  |
+| 24 | Alitretinoin | 0 | 0 |  |
+| 25 | Ketoprofen | 0 | 0 |  |
+| 26 | Apomorphine | 0 | 0 |  |
+| 27 | Panobinostat | 0 | 0 |  |
+| 28 | beta Carotene | 0 | 0 |  |
+| 29 | Rivastigmine | 0 | 0 |  |
+| 30 | Rosiglitazone | 0 | 0 |  |
+
+**Top 30: 2 / 15 (13%)** of the molecules not tested in ALS before 2021 were tested from 2021.
+
+**Random molecules: 1 / 25 (4%)** of the molecules not tested in ALS before 2021 were tested from 2021.
+
+The NCT ids must be checked by hand: the search by name can match a trial where the molecule is only a comparator or part of a combination.
