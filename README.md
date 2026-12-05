@@ -92,11 +92,13 @@ mainly about ALS are not downloaded, and any relation that mentions ALS is rejec
 - **What it does:** gives an **LLM** each abstract, its diseases and molecules, and the 6 mechanisms
   (with a description of what each one covers), and asks which of them are connected, how, and at
   which evidence level.
-- **Prompt rules:** only results shown by this article (not cited from other studies); toxins used to
-  build a disease model (rotenone, MPTP, LPS…) and molecules that are part of the mechanism itself
-  (ROS, ATP…) are never used as molecules; a molecule used only as an experimental tool or a positive
-  control to switch a mechanism on or off (3-methyladenine, chloroquine, bafilomycin A1…) does not act on it:
-  only molecules studied as a potential treatment are kept.
+- **Prompt rules:** only results shown by this article (not cited from other studies); any compound used
+  to create, induce or worsen a disease model, whatever its name (rotenone, MPTP, LPS… are only examples),
+  and molecules that are part of the mechanism itself (ROS, ATP…) are never used as molecules; a molecule
+  used only as an experimental tool or a positive control to switch a mechanism on or off (3-methyladenine,
+  chloroquine, bafilomycin A1…) does not act on it: only molecules studied as a potential treatment are kept.
+  For a formulation (nanoparticle, liposome, extract…), the molecule is its active compound, never the
+  formulation itself.
 - **Safety checks:** every answer is verified. IDs must come from the list (so an unknown mechanism is
   rejected), the types must fit the relation (a molecule cannot be `involved_in` a disease), and the
   sentence the LLM quotes as proof must really be in the abstract. Bad answers are thrown away.

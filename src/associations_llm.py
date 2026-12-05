@@ -37,7 +37,7 @@ logger = logging.getLogger("associations_llm")
 # ------------------------------------------------------------------ prompt
 
 # Change the version every time you edit the prompt: it is saved with each relation.
-PROMPT_VERSION = "v5-tools-excluded"
+PROMPT_VERSION = "v6-model-toxins-formulations"
 PROMPT = """\
 You are a biomedical curator building a knowledge graph of mechanisms of action in neurodegenerative diseases, from PubMed abstracts.
 
@@ -67,10 +67,11 @@ STRICT RULES:
 6. Do not report relations that are only background knowledge not stated in this text, side effects, or adverse events.
 7. If there is no relation, return {"relations": []}.
 8. "activates" and "inhibits" describe the effect on the process named by the mechanism, as described in its "covers" field. Oxidative stress, excitotoxicity, neuroinflammation and TDP-43 proteinopathy are harmful processes: a molecule that boosts antioxidant defenses (e.g. activates Nrf2) INHIBITS oxidative stress, an anti-inflammatory effect INHIBITS neuroinflammation, clearing TDP-43 aggregates or restoring nuclear TDP-43 INHIBITS TDP-43 proteinopathy. Autophagy and axonal transport are protective processes: a molecule that enhances or restores them ACTIVATES them (e.g. rapamycin activates autophagy), a molecule that impairs or blocks them INHIBITS them.
-9. Never use as a molecule a toxin or inducer used to create a disease model (e.g. rotenone, MPTP, 6-OHDA, LPS, kainate, H2O2, scopolamine), nor an endogenous molecule that is part of the mechanism itself (e.g. ROS, nitric oxide, ATP). Example: "X attenuated rotenone-induced oxidative stress" gives only "X inhibits oxidative stress".
+9. Never use as a molecule a compound used to create, induce or worsen the disease model, whatever its name (examples: rotenone, MPTP, 6-OHDA, LPS, kainate, 3-nitropropionic acid, BMAA, H2O2, scopolamine), nor an endogenous molecule that is part of the mechanism itself (e.g. ROS, nitric oxide, ATP). A compound given as a treatment against the model is a molecule, even when it is also a toxin at another dose. Example: "X attenuated rotenone-induced oxidative stress" gives only "X inhibits oxidative stress".
 10. Do not extract a Molecule -> Mechanism relation when the molecule is only used as an experimental tool or a positive control to switch the mechanism on or off (e.g. 3-methyladenine, chloroquine, bafilomycin A1 or wortmannin used to block autophagy, or rapamycin used only to induce autophagy as a control). Extract it only when the molecule itself is studied as a potential treatment.
 11. "evidence_level": the model in which THIS article shows the relation: "in_silico" (docking, network pharmacology), "in_vitro" (cell lines, primary cultures, organoids), "in_vivo" (any animal), "human" (clinical trial or observational study), "not_stated" (the text does not say). If the same relation is shown at several levels, return one relation per level, each with its own evidence sentence. Do not extract results only cited from other studies.
 12. "tested" is never "in_silico". "treatment" is always "human".
+13. When the article studies a formulation (nanoparticle, liposome, nanoemulsion, solid lipid nanoparticle, conjugate, plant extract standardized to one compound), use the active compound of the entity list as the molecule, not the name of the formulation. If the active compound is not in the entity list, do not report the relation.
 
 OUTPUT: return only a JSON object, with no text before or after, in this exact format:
 {
