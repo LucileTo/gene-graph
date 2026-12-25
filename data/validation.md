@@ -173,7 +173,7 @@ Articles published before 2021: **1402**. Approved drugs in the pre-2021 graph: 
 | 4 | Vitamin E | 2 | 1 | [NCT00372879](https://clinicaltrials.gov/study/NCT00372879), [NCT04140136](https://clinicaltrials.gov/study/NCT04140136), [NCT04244630](https://clinicaltrials.gov/study/NCT04244630) |
 | 5 | Deferoxamine | 0 | 0 |  |
 | 6 | Progesterone | 0 | 0 |  |
-| 7 | Dexamethasone | 0 | 1 | [NCT07539662](https://clinicaltrials.gov/study/NCT07539662) |
+| 7 | Dexamethasone | 0 | 0 |  |
 | 8 | Nicotine | 0 | 0 |  |
 | 9 | rofecoxib | 0 | 0 |  |
 | 10 | Atorvastatin | 0 | 0 |  |
@@ -208,7 +208,7 @@ Articles published before 2021: **1402**. Approved drugs in the pre-2021 graph: 
 | 4 | Carbidopa | 1 | 0 | [NCT03929068](https://clinicaltrials.gov/study/NCT03929068) |
 | 5 | Auranofin | 0 | 0 |  |
 | 6 | Zolpidem | 0 | 0 |  |
-| 7 | Olive Oil | 0 | 2 | [NCT07178067](https://clinicaltrials.gov/study/NCT07178067), [NCT07625605](https://clinicaltrials.gov/study/NCT07625605) |
+| 7 | Olive Oil | 0 | 0 |  |
 | 8 | Bupropion | 0 | 0 |  |
 | 9 | Sitagliptin Phosphate | 0 | 0 |  |
 | 10 | Piracetam | 0 | 0 |  |
@@ -233,9 +233,9 @@ Articles published before 2021: **1402**. Approved drugs in the pre-2021 graph: 
 | 29 | Rivastigmine | 0 | 0 |  |
 | 30 | Rosiglitazone | 0 | 0 |  |
 
-**Fisher exact test, two-sided:** tested from 2021 / not tested from 2021 = 2 / 13 (top 30) against 1 / 24 (random molecules): **p = 0.545**.
+**Fisher exact test, two-sided:** 1 / 15 (top 30) against 0 / 25 (random molecules) of the molecules not tested in ALS before 2021 were tested from 2021: **p = 0.375**.
 
-Detection threshold: with the random molecules kept at 1 / 25, the top 30 would need at least 5 / 15 molecules tested from 2021 for p < 0.05.
+Detection threshold: with the random molecules kept at 0 / 25, the top 30 would need at least 3 / 15 molecules tested from 2021 for p < 0.05.
 
 ### Verification of the deciding trials
 

@@ -30,6 +30,17 @@ SEED = 42
 # Objective 3: candidates found with the articles published before 2021 only
 PRE_2021_YEARS = (2005, 2020)
 TOP_N = 30
+# Temporary manual fix: trials matched by name where the molecule is not what the trial tests,
+# checked by hand on ClinicalTrials.gov on 25 Dec 2026. To be replaced by a filter on the structured
+# `interventions` field (type DRUG), not done yet.
+FALSE_POSITIVE_TRIALS = {
+    # Dexamethasone: premedication before an umbilical cord blood transplant
+    "NCT07539662",
+    # Olive Oil: the intervention is "Mediterranean diet", type OTHER
+    "NCT07178067",
+    # Olive Oil: the intervention is "The MIND diet", type BEHAVIORAL
+    "NCT07625605",
+}
 
 # An article mentions ALS when one of these MeSH terms or words is in it, or a PubTator entity with an ALS id
 ALS_MESH_TERMS = {"Amyotrophic Lateral Sclerosis", "Motor Neuron Disease"}
@@ -218,7 +229,8 @@ def trial_search_names(name: str, pref_name: str | None) -> list[str]:
 def trials_rows(molecules: list[tuple], trials: dict) -> list[list]:
     rows = []
     for rank, (molecule_id, name) in enumerate(molecules, 1):
-        before, after = split_trials_at_2021(trials[molecule_id])
+        checked_trials = [trial for trial in trials[molecule_id] if trial["nct_id"] not in FALSE_POSITIVE_TRIALS]
+        before, after = split_trials_at_2021(checked_trials)
         links = ", ".join(f"[{nct_id}](https://clinicaltrials.gov/study/{nct_id})" for nct_id in before + after)
         rows.append([rank, name, len(before), len(after), links])
     return rows
@@ -251,8 +263,9 @@ def fisher_test(top_rows: list[list], random_rows: list[list]) -> str:
     needed = (f"at least {threshold} / {n_top}" if threshold is not None else
               f"more than {n_top} / {n_top}, which is impossible,")
     return "\n\n".join([
-        f"**Fisher exact test, two-sided:** tested from 2021 / not tested from 2021 = {top[0]} / {top[1]} "
-        f"(top {TOP_N}) against {other[0]} / {other[1]} (random molecules): **p = {p_value:.3f}**.",
+        f"**Fisher exact test, two-sided:** {top[0]} / {n_top} (top {TOP_N}) against {other[0]} / {sum(other)} "
+        "(random molecules) of the molecules not tested in ALS before 2021 were tested from 2021: "
+        f"**p = {p_value:.3f}**.",
         f"Detection threshold: with the random molecules kept at {other[0]} / {sum(other)}, the top {TOP_N} would "
         f"need {needed} molecules tested from 2021 for p < 0.05.",
     ])
