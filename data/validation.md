@@ -233,6 +233,8 @@ Articles published before 2021: **1402**. Approved drugs in the pre-2021 graph: 
 | 29 | Rivastigmine | 0 | 0 |  |
 | 30 | Rosiglitazone | 0 | 0 |  |
 
+Trials matched by name and excluded after manual checking on ClinicalTrials.gov (25 Dec 2026), 3: NCT07539662 (dexamethasone, premedication before an umbilical cord blood transplant), NCT07178067 (olive oil, the intervention is "Mediterranean diet", type OTHER), NCT07625605 (olive oil, the intervention is "The MIND diet", type BEHAVIORAL).
+
 **Fisher exact test, two-sided:** 1 / 15 (top 30) against 0 / 25 (random molecules) of the molecules not tested in ALS before 2021 were tested from 2021: **p = 0.375**.
 
 Detection threshold: with the random molecules kept at 0 / 25, the top 30 would need at least 3 / 15 molecules tested from 2021 for p < 0.05.

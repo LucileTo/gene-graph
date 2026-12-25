@@ -33,13 +33,11 @@ TOP_N = 30
 # Temporary manual fix: trials matched by name where the molecule is not what the trial tests,
 # checked by hand on ClinicalTrials.gov on 25 Dec 2026. To be replaced by a filter on the structured
 # `interventions` field (type DRUG), not done yet.
+# Only the trials that decide the comparison were checked: all other trial records are unverified.
 FALSE_POSITIVE_TRIALS = {
-    # Dexamethasone: premedication before an umbilical cord blood transplant
-    "NCT07539662",
-    # Olive Oil: the intervention is "Mediterranean diet", type OTHER
-    "NCT07178067",
-    # Olive Oil: the intervention is "The MIND diet", type BEHAVIORAL
-    "NCT07625605",
+    "NCT07539662": "dexamethasone, premedication before an umbilical cord blood transplant",
+    "NCT07178067": "olive oil, the intervention is \"Mediterranean diet\", type OTHER",
+    "NCT07625605": "olive oil, the intervention is \"The MIND diet\", type BEHAVIORAL",
 }
 
 # An article mentions ALS when one of these MeSH terms or words is in it, or a PubTator entity with an ALS id
@@ -252,6 +250,12 @@ def tested_from_2021_counts(rows: list[list]) -> list[int]:
     return [tested_later, len(not_tested) - tested_later]
 
 
+def excluded_trials_sentence() -> str:
+    trials = ", ".join(f"{nct_id} ({reason})" for nct_id, reason in FALSE_POSITIVE_TRIALS.items())
+    return (f"Trials matched by name and excluded after manual checking on ClinicalTrials.gov (25 Dec 2026), "
+            f"{len(FALSE_POSITIVE_TRIALS)}: {trials}.")
+
+
 # Two-sided Fisher exact test, top candidates against random molecules, and its detection threshold
 def fisher_test(top_rows: list[list], random_rows: list[list]) -> str:
     top, other = tested_from_2021_counts(top_rows), tested_from_2021_counts(random_rows)
@@ -290,6 +294,7 @@ def objective_3_section(edges: list, n_pre_2021: int) -> str:
         f"Articles published before 2021: **{n_pre_2021}**. Approved drugs in the pre-2021 graph: **{n_approved}**",
         f"### Top {TOP_N} candidates", table(header, top_rows),
         "### Random molecules", table(header, random_rows),
+        *([excluded_trials_sentence()] if FALSE_POSITIVE_TRIALS else []),
         share_tested_from_2021(f"Top {TOP_N}", top_rows),
         share_tested_from_2021("Random molecules", random_rows),
         fisher_test(top_rows, random_rows),
