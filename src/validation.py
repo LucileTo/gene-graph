@@ -252,8 +252,8 @@ def tested_from_2021_counts(rows: list[list]) -> list[int]:
 
 def excluded_trials_sentence() -> str:
     trials = ", ".join(f"{nct_id} ({reason})" for nct_id, reason in FALSE_POSITIVE_TRIALS.items())
-    return (f"Trials matched by name and excluded after manual checking on ClinicalTrials.gov (25 Dec 2026), "
-            f"{len(FALSE_POSITIVE_TRIALS)}: {trials}.")
+    return (f"{len(FALSE_POSITIVE_TRIALS)} trials matched by name were excluded after manual "
+            f"checking on ClinicalTrials.gov (25 Dec 2026): {trials}.")
 
 
 # Two-sided Fisher exact test, top candidates against random molecules, and its detection threshold
@@ -328,6 +328,7 @@ def run(force: bool) -> None:
         known_molecules_section(edges, molecule_names(keywords, edges), als_pmids),
         sample_section(triplets, {a["pmid"]: a["year"] for a in articles}, read_answers()),
         objective_3_section(edges, n_pre_2021),
+        "The manual analysis of this report is in data/validation-notes.md.",
     ]
     VALIDATION_FILE.write_text("# Validation report\n\n" + "\n\n".join(sections) + "\n", encoding="utf-8")
     print(f"Report written to {VALIDATION_FILE}")
