@@ -4,6 +4,7 @@
 import argparse
 import json
 import random
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -21,7 +22,7 @@ KEYWORDS_FILE = ROOT / "data" / "keywords.json"
 ASSOCIATION_FILE = ROOT / "data" / "association.json"
 VALIDATION_FILE = ROOT / "data" / "validation.md"
 
-SAMPLE_SIZE = 20
+SAMPLE_SIZE = 30
 # Fixed seed: the same association.json always gives the same sample
 SEED = 42
 
@@ -158,12 +159,29 @@ def known_molecules_section(edges: list, names: dict, als_pmids: set) -> str:
     ])
 
 
-def sample_section(triplets: list, years: dict) -> str:
+# Correct and Comment of the rows already in section 4, by (pmid, subject, relation, object)
+def read_answers() -> dict[tuple, tuple]:
+    if not VALIDATION_FILE.exists():
+        return {}
+    section = VALIDATION_FILE.read_text("utf-8").split("## 4. Manual check sample")[1].split("## 5.")[0]
+    answers = {}
+    for line in section.splitlines():
+        cells = [value.strip().replace("\\|", "|") for value in re.split(r"(?<!\\)\|", line)[1:-1]]
+        if cells and cells[0].isdigit():
+            pmid = re.search(r"\[(\d+)\]", cells[1]).group(1)
+            answers[(pmid, cells[3], cells[4], cells[5])] = (cells[8], cells[9])
+    return answers
+
+
+def sample_section(triplets: list, years: dict, answers: dict) -> str:
     sample = random.Random(SEED).sample(triplets, min(SAMPLE_SIZE, len(triplets)))
-    rows = [[number, f"[{t['pmid']}](https://pubmed.ncbi.nlm.nih.gov/{t['pmid']}/)", years.get(t["pmid"]),
-             t["subject"]["text"], t["relation"] + (" (negated)" if t["negated"] else ""), t["object"]["text"],
-             t["evidence_level"], t["evidence"], "", ""]
-            for number, t in enumerate(sample, 1)]
+    rows = []
+    for number, t in enumerate(sample, 1):
+        relation = t["relation"] + (" (negated)" if t["negated"] else "")
+        key = (t["pmid"], t["subject"]["text"], relation, t["object"]["text"])
+        rows.append([number, f"[{t['pmid']}](https://pubmed.ncbi.nlm.nih.gov/{t['pmid']}/)", years.get(t["pmid"]),
+                     t["subject"]["text"], relation, t["object"]["text"], t["evidence_level"], t["evidence"],
+                     *answers.get(key, ("", ""))])
     header = ["#", "PMID", "Year", "Subject", "Relation", "Object", "Evidence level", "Evidence sentence",
               "Correct (yes / partly / no)", "Comment"]
     return "\n\n".join([
@@ -263,7 +281,7 @@ def run(force: bool) -> None:
         pipeline_section(pubmed_run, len(articles), len(als_pmids), n_pre_2021, results, stats, triplets),
         llm_section(results, stats, triplets),
         known_molecules_section(edges, molecule_names(keywords, edges), als_pmids),
-        sample_section(triplets, {a["pmid"]: a["year"] for a in articles}),
+        sample_section(triplets, {a["pmid"]: a["year"] for a in articles}, read_answers()),
         objective_3_section(edges, n_pre_2021),
     ]
     VALIDATION_FILE.write_text("# Validation report\n\n" + "\n\n".join(sections) + "\n", encoding="utf-8")
@@ -272,6 +290,7 @@ def run(force: bool) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--force", action="store_true", help="Overwrite data/validation.md (your answers are lost)")
+    parser.add_argument("--force", action="store_true",
+                        help="Overwrite data/validation.md (the Correct and Comment columns of section 4 are kept)")
     args = parser.parse_args()
     run(force=args.force)
