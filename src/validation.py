@@ -298,7 +298,7 @@ def objective_3_section(edges: list, n_pre_2021: int) -> str:
         share_tested_from_2021(f"Top {TOP_N}", top_rows),
         share_tested_from_2021("Random molecules", random_rows),
         fisher_test(top_rows, random_rows),
-        "The NCT ids must be checked by hand: the search by name can match a trial where the molecule is only "
+        "The remaining NCT ids must be checked by hand: the search by name can match a trial where the molecule is only "
         "a comparator or part of a combination.",
     ])
 
