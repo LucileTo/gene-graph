@@ -233,6 +233,10 @@ Articles published before 2021: **1402**. Approved drugs in the pre-2021 graph: 
 | 29 | Rivastigmine | 0 | 0 |  |
 | 30 | Rosiglitazone | 0 | 0 |  |
 
+**Fisher exact test, two-sided:** tested from 2021 / not tested from 2021 = 2 / 13 (top 30) against 1 / 24 (random molecules): **p = 0.545**.
+
+Detection threshold: with the random molecules kept at 1 / 25, the top 30 would need at least 5 / 15 molecules tested from 2021 for p < 0.05.
+
 ### Verification of the deciding trials
 
 The headline comparison rests on only three molecules: the ones with no ALS trial before 2021 but at least one from 2021. Each of their trial records was opened on ClinicalTrials.gov (25 Dec 2026) and checked for whether the molecule is an actual intervention rather than an incidental mention.

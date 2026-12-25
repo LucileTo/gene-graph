@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import pandas as pd
+from scipy.stats import fisher_exact
 
 from src.candidates import candidate_relations, recompute_relation, summarize_candidates
 from src.clinical_trials import als_trials, split_trials_at_2021
@@ -232,6 +233,31 @@ def share_tested_from_2021(label: str, rows: list[list]) -> str:
             "before 2021 were tested from 2021.")
 
 
+# [tested from 2021, not tested from 2021], among the molecules without an ALS trial before 2021
+def tested_from_2021_counts(rows: list[list]) -> list[int]:
+    not_tested = [row for row in rows if row[2] == 0]
+    tested_later = sum(row[3] > 0 for row in not_tested)
+    return [tested_later, len(not_tested) - tested_later]
+
+
+# Two-sided Fisher exact test, top candidates against random molecules, and its detection threshold
+def fisher_test(top_rows: list[list], random_rows: list[list]) -> str:
+    top, other = tested_from_2021_counts(top_rows), tested_from_2021_counts(random_rows)
+    p_value = fisher_exact([top, other])[1]
+    n_top = sum(top)
+    # Fewest top hits above the random share giving p < 0.05, the random molecules kept as observed
+    threshold = next((hits for hits in range(n_top + 1) if hits * sum(other) > other[0] * n_top
+                      and fisher_exact([[hits, n_top - hits], other])[1] < 0.05), None)
+    needed = (f"at least {threshold} / {n_top}" if threshold is not None else
+              f"more than {n_top} / {n_top}, which is impossible,")
+    return "\n\n".join([
+        f"**Fisher exact test, two-sided:** tested from 2021 / not tested from 2021 = {top[0]} / {top[1]} "
+        f"(top {TOP_N}) against {other[0]} / {other[1]} (random molecules): **p = {p_value:.3f}**.",
+        f"Detection threshold: with the random molecules kept at {other[0]} / {sum(other)}, the top {TOP_N} would "
+        f"need {needed} molecules tested from 2021 for p < 0.05.",
+    ])
+
+
 def objective_3_section(edges: list, n_pre_2021: int) -> str:
     phases = json.loads(DRUG_PHASE_FILE.read_text("utf-8"))
     top, random_molecules, n_approved = pre_2021_molecules(edges, phases)
@@ -253,6 +279,7 @@ def objective_3_section(edges: list, n_pre_2021: int) -> str:
         "### Random molecules", table(header, random_rows),
         share_tested_from_2021(f"Top {TOP_N}", top_rows),
         share_tested_from_2021("Random molecules", random_rows),
+        fisher_test(top_rows, random_rows),
         "The NCT ids must be checked by hand: the search by name can match a trial where the molecule is only "
         "a comparator or part of a combination.",
     ])
