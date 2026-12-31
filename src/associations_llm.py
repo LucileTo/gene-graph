@@ -225,6 +225,8 @@ def evidence_score(evidence: str, text: str) -> float:
 
 
 # Returns (relation, rejection reason or None, evidence score)
+# A reversed subject/object pair (the mirror of the types the relation expects) is swapped back,
+# not rejected: the returned relation is then the corrected one
 def check_relation(relation, entities: dict, text: str, min_score: float):
     score = evidence_score(relation.evidence, text)
     if relation.subject.id not in entities or relation.object.id not in entities:

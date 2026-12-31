@@ -102,6 +102,8 @@ mainly about ALS are not downloaded, and any relation that mentions ALS is rejec
 - **Safety checks:** every answer is verified. IDs must come from the list (so an unknown mechanism is
   rejected), the types must fit the relation (a molecule cannot be `involved_in` a disease), and the
   sentence the LLM quotes as proof must really be in the abstract. Bad answers are thrown away.
+  One exception: when the subject and object are reversed (a disease `involved_in` a mechanism), the
+  pair is swapped back and the relation is kept, corrected rather than discarded.
   Relations that mention ALS are rejected too, and so are molecules and diseases without a PubTator
   identifier (`TEXT:` ids).
 - **Normalization:** synonyms are merged across the whole corpus (one node per molecule or disease).
